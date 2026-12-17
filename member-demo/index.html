@@ -65,9 +65,9 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;fl
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
 .sp{flex:1}
 .list{display:grid;gap:8px}
-.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.2fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;text-align:left;width:100%}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.2fr) 5.5em;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;text-align:left;width:100%}
 .row:hover{border-color:#B9C9BE}
-.row b{font-size:16px}.row small{display:block;color:var(--mut);font-size:13px}
+.row>div:last-child{text-align:right}.row b{font-size:16px}.row small{display:block;color:var(--mut);font-size:13px}
 .prog{height:8px;border-radius:6px;background:var(--k2);overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:var(--k)}
 /* schedule */
 .days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
@@ -91,7 +91,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;fl
 .form{display:grid;gap:12px}
 .form .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;z-index:30}
-@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.days{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr) auto}.row .c2,.row .c3{display:none}}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.days{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr) 5.5em}.row .c2,.row .c3{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
