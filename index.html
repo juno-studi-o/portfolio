@@ -39,8 +39,8 @@ footer{padding:28px 20px 56px;color:var(--mut);font-size:14px}
 <body>
 <header><div class="wrap">
 <h1>목적에 딱 맞는 웹사이트를 만듭니다</h1>
-<p>피트니스 트레이너 출신으로, 사람들이 실제로 들어와서 쓰는 웹사이트를 직접 기획·디자인·개발합니다. 이벤트를 열고, 사람을 모으고, 규칙을 설명하고, 프로그램을 알리는 사이트까지 — 아래 작업을 보시고 원하시는 걸 말씀해 주세요.</p>
-<nav aria-label="종류별 보기"><a href="#challenge">이벤트·챌린지</a><a href="#apply">모집·신청</a><a href="#guide">안내·가이드</a><a href="#promo">프로모션·소개</a></nav>
+<p>피트니스·필라테스 강사 출신으로, 사람들이 실제로 들어와서 쓰는 웹사이트를 직접 기획·디자인·개발합니다. 이벤트를 열고, 사람을 모으고, 규칙을 설명하고, 프로그램을 알리는 사이트까지 — 아래 작업을 보시고 원하시는 걸 말씀해 주세요.</p>
+<nav aria-label="종류별 보기"><a href="#challenge">이벤트·챌린지</a><a href="#apply">모집·신청·회원관리</a><a href="#guide">안내·가이드</a><a href="#promo">프로모션·소개</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -85,8 +85,8 @@ footer{padding:28px 20px 56px;color:var(--mut);font-size:14px}
 </section>
 
 <section id="apply">
-<h2>모집·신청</h2>
-<p class="sub">사람을 모으고, 신청을 받고, 운영진이 관리하는 사이트</p>
+<h2>모집·신청·회원관리</h2>
+<p class="sub">사람을 모으고, 신청을 받고, 회원을 관리하는 사이트</p>
 <div class="grid">
 <article>
 <div class="top"><span class="tag">참가 신청</span><span class="own">개인 작품</span></div>
@@ -103,6 +103,14 @@ footer{padding:28px 20px 56px;color:var(--mut);font-size:14px}
 <ul><li>관리자 로그인 (체험 계정 미리 입력)</li><li>대시보드: 신청 수, 성별·경험·사이즈 통계, 최근 14일 추이</li><li>상태 변경(신규·연락 완료·확정·보류), 운영진 메모</li><li>이름·연락처 검색, 엑셀(CSV) 받기</li></ul>
 <span class="tech">HTML · CSS · JavaScript · 실제 버전은 Supabase 로그인 + 데이터 접근 보안(RLS)</span>
 <a href="admin-demo/">관리자 화면 체험하기</a>
+</article>
+<article>
+<div class="top"><span class="tag">회원관리 · 강사용</span><span class="own">체험판 · 가짜 데이터</span></div>
+<h3>PT·필라테스 회원관리</h3>
+<p>1인 PT·필라테스 강사가 매일 쓰는 회원관리 화면입니다. 강사로 일하며 직접 겪은 불편함을 바탕으로, 잔여 횟수와 만료일, 수업 기록을 한곳에서 관리하도록 만들었습니다.</p>
+<ul><li>대시보드: 오늘 수업, 만료 임박 회원, 주간 수업 수</li><li>수업 완료하면 잔여 횟수 1회 자동 차감</li><li>재등록, 회원별 수업 기록·강사 메모</li><li>이번 주 일정, 검색·필터, 엑셀(CSV) 받기</li></ul>
+<span class="tech">HTML · CSS · JavaScript · 실제 버전은 로그인 + 데이터베이스 연동</span>
+<a href="member-demo/">회원관리 체험하기</a>
 </article>
 </div>
 </section>
