@@ -1,0 +1,1594 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DAILY FIT 7F · Morning Call & Turndown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Pinyon+Script&family=Noto+Sans+KR:wght@400;500;700&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   1. 색과 글꼴 (여기 값만 바꾸면 사이트 전체 분위기가 바뀝니다)
+   ========================================================= */
+:root{
+  /* 월넛 나무 (로비) */
+  --walnut-900:#170d08;
+  --walnut-800:#22140c;
+  --walnut-700:#352013;
+  --walnut-600:#55331e;
+  /* 버건디 카펫 · 벨벳 */
+  --burgundy:#6a1d27;
+  --burgundy-deep:#3e0f16;
+  /* 황동 */
+  --brass:#c9a45c;
+  --brass-light:#e9cf96;
+  --brass-dark:#74561f;
+  /* 크림 종이 (객실 안) */
+  --paper:#f6efe2;
+  --card:#fffaf1;
+  --line:#e2d2b4;
+  --ink:#2b1b12;
+  --muted:#6a5644;
+  --lamp:#f3d6a8;
+
+  --en:'Cinzel',serif;                       /* 영문 제목 · 숫자 */
+  --script:'Pinyon Script',cursive;          /* Merci 손글씨 */
+  --serif:'Gowun Batang',serif;             /* 한글 제목 */
+  --sans:'Noto Sans KR',-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;-webkit-font-smoothing:antialiased;transition:background .5s}
+body.dark{background:var(--walnut-900);color:var(--lamp)}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:480px;margin:0 auto;padding:24px 20px 56px}
+.screen{display:none}
+.screen.on{display:block;animation:fadeIn .5s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h1,h2,h3{margin:0;line-height:1.25;font-weight:600}
+p{margin:0;line-height:1.7}
+/* 2안: 한글은 모두 명조(고운바탕)로 통일. 입력칸·시간·날짜 숫자만 또렷한 고딕 */
+body,button{font-family:var(--serif)}
+input,select,.times,.slot b,.slot .small,.banner{font-family:var(--sans)}
+.btn{letter-spacing:.02em}
+/* 한글이 단어 중간에서 끊기지 않게, 줄 길이는 고르게 */
+body{word-break:keep-all;overflow-wrap:break-word}
+p,h1,h2,h3,label,.status{text-wrap:balance}
+.nl{white-space:pre-line}
+.en{font-family:var(--en);font-weight:600;letter-spacing:.01em}
+.ko-title{font-family:var(--serif);font-weight:700}
+.eyebrow{font-family:var(--en);font-size:13.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--brass-dark);font-weight:600}
+.dark .eyebrow{color:var(--brass)}
+.muted{color:var(--muted)}
+.dark .muted{color:rgba(243,214,168,.78);font-weight:400}
+.small{font-size:15px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:10px;align-items:center}
+.center{text-align:center}
+/* 황동 장식선: ─── ◆ ─── */
+.rule{display:flex;align-items:center;gap:10px;color:var(--brass);font-size:9px}
+.rule::before,.rule::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--brass),transparent)}
+.head .en{font-size:27px;color:var(--ink)}
+.dark .head .en{color:var(--brass-light)}
+.head .ko-title{font-size:17px;margin-top:4px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;position:relative}
+.card.framed::after{content:'';position:absolute;inset:5px;border:1px solid rgba(201,164,92,.45);border-radius:3px;pointer-events:none}
+.btn{display:block;width:100%;border:0;border-radius:4px;padding:17px;font-weight:700;font-size:16px;cursor:pointer;text-align:center;text-decoration:none;
+  background:linear-gradient(180deg,#d8b670,var(--brass) 55%,#b08a45);color:var(--walnut-900);letter-spacing:.04em;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 18px rgba(0,0,0,.18)}
+.btn small{display:block;font-family:var(--en);font-size:12px;letter-spacing:.3em;font-weight:600;opacity:.75;margin-bottom:2px}
+/* 골든 티켓 버튼: 오목하게 파인 모서리 · 안쪽 금선 · 브러시드 금속 광택 · 새긴 듯한 글씨 */
+.btn:not(.wine):not(.ghost){position:relative;border-radius:0;padding:18px 20px;overflow:hidden;color:#3f2a0c;text-shadow:0 1px 0 rgba(255,244,210,.7),0 -1px 0 rgba(90,60,15,.25);
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,rgba(0,0,0,.015) 1px 4px),
+    linear-gradient(115deg,#a8782e 0%,#e9c97e 18%,#fbe8b2 30%,#d2a95a 46%,#f3dc9c 60%,#b8893a 78%,#e2bf74 100%);
+  box-shadow:0 8px 20px rgba(60,35,10,.28);
+  -webkit-mask:radial-gradient(circle at 0 0,transparent 11px,#000 11.5px) top left/51% 51% no-repeat,radial-gradient(circle at 100% 0,transparent 11px,#000 11.5px) top right/51% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 11px,#000 11.5px) bottom left/51% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 11px,#000 11.5px) bottom right/51% 51% no-repeat;
+          mask:radial-gradient(circle at 0 0,transparent 11px,#000 11.5px) top left/51% 51% no-repeat,radial-gradient(circle at 100% 0,transparent 11px,#000 11.5px) top right/51% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 11px,#000 11.5px) bottom left/51% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 11px,#000 11.5px) bottom right/51% 51% no-repeat}
+.btn:not(.wine):not(.ghost)::before{content:'';position:absolute;inset:6px;border:1px solid rgba(110,75,20,.55);box-shadow:inset 0 0 0 1px rgba(255,240,200,.35);pointer-events:none;
+  -webkit-mask:radial-gradient(circle at 0 0,transparent 9px,#000 9.5px) top left/51% 51% no-repeat,radial-gradient(circle at 100% 0,transparent 9px,#000 9.5px) top right/51% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 9px,#000 9.5px) bottom left/51% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 9px,#000 9.5px) bottom right/51% 51% no-repeat;
+          mask:radial-gradient(circle at 0 0,transparent 9px,#000 9.5px) top left/51% 51% no-repeat,radial-gradient(circle at 100% 0,transparent 9px,#000 9.5px) top right/51% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 9px,#000 9.5px) bottom left/51% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 9px,#000 9.5px) bottom right/51% 51% no-repeat}
+.btn:not(.wine):not(.ghost)::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,250,230,.55),transparent);transform:skewX(-18deg);animation:sheen 5s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%,70%{left:-60%}100%{left:130%}}
+.btn:not(.wine):not(.ghost) small{color:#5a3c10;opacity:.9}
+.btn:not(.wine):not(.ghost) small::before,.btn:not(.wine):not(.ghost) small::after{content:'◆';font-size:6px;vertical-align:2px;margin:0 8px;opacity:.7}
+.btn:not(.wine):not(.ghost):active{transform:translateY(1px);filter:brightness(.97)}
+.btn:not(.wine):not(.ghost):disabled{filter:grayscale(.4);opacity:.55}
+.btn.wine{background:var(--burgundy);color:var(--brass-light);box-shadow:inset 0 0 0 1px rgba(201,164,92,.5)}
+.btn.ghost{background:transparent;color:inherit;border:1px solid var(--brass);box-shadow:none}
+.btn:disabled{opacity:.4;cursor:default}
+.link{background:none;border:0;color:var(--brass-dark);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 0;font-size:14px}
+.dark .link{color:var(--brass)}
+.tag{display:inline-block;font-family:var(--en);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--brass-dark)}
+footer{text-align:center;font-family:var(--en);font-size:13px;color:var(--muted);padding:36px 0 8px;letter-spacing:.24em;text-transform:uppercase}
+footer i{font-style:normal;text-transform:none;letter-spacing:.08em;font-size:12px}
+.dark footer{color:var(--brass)}
+.banner{background:#fff3d9;border:1px solid #ecd6a6;border-radius:4px;padding:10px 14px;font-size:14px;color:#6b4a12}
+
+/* 종이 질감: 고운 입자 · 섬유결 · 얼룩진 색 번짐 (아이보리 화면과 카드) */
+:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .22 0 0 0 0 .12 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");--fiber:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .04' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .18 0 0 0 .19 -.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23f%29'/%3E%3C/svg%3E");--mottle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .25 0 0 0 .34 -.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23m%29'/%3E%3C/svg%3E")}
+/* 아이보리 화면의 호텔 조명 */
+body:not(.dark){background:var(--grain),var(--fiber),var(--mottle),radial-gradient(ellipse 60% 420px at 12% 0,rgba(255,196,120,.16),transparent),radial-gradient(ellipse 60% 420px at 88% 0,rgba(255,196,120,.16),transparent),radial-gradient(ellipse at 50% 40%,var(--paper),#efe4cf);background-attachment:scroll}
+.card,.merci,.gift,.scenes button .t{background-image:var(--grain),var(--fiber)}
+.card{box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 2px 8px rgba(80,50,20,.08)}
+#ceiling{height:150px;margin-bottom:-36px;overflow:hidden;position:relative;pointer-events:none;-webkit-mask-image:linear-gradient(#000 35%,transparent 92%);mask-image:linear-gradient(#000 35%,transparent 92%)}
+body:not(.dark) .wrap{position:relative;z-index:1;padding-top:0}
+#ceiling svg{width:100%;height:100%;display:block}
+body.dark #ceiling{display:none}
+.sconce-glow{animation:flicker 5s ease-in-out infinite}
+
+/* ---------------------------------------------------------
+   엘리베이터 입장 (처음 접속할 때 1층 → 7층)
+   --------------------------------------------------------- */
+#lift{position:fixed;inset:0;z-index:30;overflow:hidden;cursor:pointer;
+  background:radial-gradient(circle at 12% 34%,rgba(255,200,120,.35),transparent 22%),radial-gradient(circle at 88% 34%,rgba(255,200,120,.35),transparent 22%),
+  linear-gradient(180deg,var(--walnut-700),var(--walnut-800));transition:opacity .6s;
+  --t:24px;--l:20px;--w:calc(100% - 40px);--h:calc((100vw - 40px) * 1.25)}
+/* 첫 화면 위쪽 샹들리에 (엘리베이터 층수 표시가 있던 자리) */
+.chand{height:150px;margin:-24px -20px -10px;position:relative;pointer-events:none}
+.chand svg{width:100%;height:100%;display:block;overflow:visible}
+.chand .sway{transform-origin:200px 0;animation:chSway 6s ease-in-out infinite}
+@keyframes chSway{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.6deg)}}
+.chand .fl{animation:flicker 3.5s ease-in-out infinite}
+/* 엘리베이터 문 = 첫 화면 프런트 데스크와 똑같은 자리·크기 → 문이 열리면 그대로 로비로 이어짐 */
+.shaft{position:absolute;top:var(--t);left:var(--l);width:var(--w);height:var(--h);overflow:hidden;border-radius:6px;z-index:2;
+  box-shadow:0 0 0 1px rgba(201,164,92,.35),0 0 0 6px var(--walnut-800),0 0 0 8px var(--brass-dark),0 20px 50px rgba(0,0,0,.5)}
+#lift.open .shaft{box-shadow:0 0 0 1px rgba(201,164,92,.35),0 20px 50px rgba(0,0,0,.5);transition:box-shadow 1s}
+#lift.out{opacity:0;pointer-events:none}
+.lift-floor{position:absolute;left:0;right:0;bottom:0;top:calc(var(--t) + var(--h) + 8px);background:radial-gradient(circle,rgba(201,164,92,.35) 1.5px,transparent 2px) 0 0/26px 26px,var(--burgundy-deep)}
+.lift-ind{position:absolute;top:calc(var(--t) / 2);left:50%;transform:translate(-50%,-50%);z-index:3;transition:opacity .5s;text-align:center;font-family:var(--en);color:var(--brass-light)}
+.lift-ind .box{width:92px;height:62px;margin:0 auto;border-radius:6px;background:#140a06;border:2px solid var(--brass);display:flex;align-items:center;justify-content:center;gap:8px;font-size:40px;line-height:1;box-shadow:0 0 0 4px #3a2214,inset 0 0 14px rgba(0,0,0,.8)}
+.lift-ind .box span{color:#ffb36b;text-shadow:0 0 10px rgba(255,140,60,.8);font-variant-numeric:tabular-nums}
+.lift-ind .box em{font-style:normal;font-size:16px;color:#ffb36b}
+.lift-ind.ding .box{box-shadow:0 0 0 4px #3a2214,0 0 28px rgba(255,190,110,.75),inset 0 0 14px rgba(0,0,0,.8)}
+.lift-ind p{font-size:14px;letter-spacing:.4em;margin-top:12px}
+.door{position:absolute;top:0;bottom:0;width:50%;z-index:2;transition:transform 1.2s cubic-bezier(.6,0,.3,1);
+  background:linear-gradient(90deg,rgba(0,0,0,.25),transparent 30%,transparent 70%,rgba(0,0,0,.2)),var(--walnut-600);
+  box-shadow:inset 0 0 0 10px var(--walnut-700),inset 0 0 0 11px var(--brass-dark)}
+.door::after{content:'';position:absolute;inset:16% 18%;border:2px solid rgba(201,164,92,.5);border-radius:2px;box-shadow:inset 0 0 30px rgba(0,0,0,.35)}
+.door.l{left:0;border-right:2px solid var(--brass)}
+.door.r{right:0;border-left:2px solid var(--brass)}
+#lift.open .door.l{transform:translateX(-100%)}
+#lift.open .door.r{transform:translateX(100%)}
+.lift-behind{position:absolute;inset:0;z-index:1;background:var(--walnut-800);overflow:hidden}
+.lift-behind svg{width:100%;height:100%;display:block}
+.skip{position:absolute;right:16px;bottom:max(18px,env(safe-area-inset-bottom));z-index:4;font-family:var(--en);letter-spacing:.2em;font-size:13px;color:var(--brass-light);background:rgba(0,0,0,.35);border:1px solid rgba(201,164,92,.5);border-radius:99px;padding:8px 16px;cursor:pointer}
+
+/* ---------------------------------------------------------
+   프런트 데스크 (첫 화면 + 체크인 모션)
+   --------------------------------------------------------- */
+.desk{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:4/5;background:var(--walnut-800);box-shadow:0 0 0 1px rgba(201,164,92,.35),0 20px 50px rgba(0,0,0,.5)}
+.desk svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lamp-glow{opacity:.95;animation:flicker 4s ease-in-out infinite}
+@keyframes flicker{0%,100%{opacity:.95}45%{opacity:.82}60%{opacity:1}}
+.hero-copy{text-align:center;padding:26px 6px 4px}
+.hero-copy>p{font-size:17px;font-weight:400;color:rgba(246,233,212,.9)!important;line-height:1.75}
+.hero-copy h1{font-family:var(--en);font-weight:600;font-size:34px;line-height:1.15;color:var(--brass-light);margin:12px 0 14px}
+.hero-copy h1 i{font-style:normal;font-weight:500;font-size:24px;color:var(--brass)}
+.plate{display:inline-block;font-family:var(--en);font-weight:600;letter-spacing:.32em;font-size:12px;color:var(--walnut-900);padding:6px 12px 6px 16px;border-radius:2px;
+  background:linear-gradient(180deg,#e7cd92,#b8924a);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 6px rgba(0,0,0,.4)}
+.svc-list{border-top:1px solid rgba(201,164,92,.35)}
+.svc p{font-size:15.5px;line-height:1.7;letter-spacing:-.01em}
+.svc{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:18px 2px;border-bottom:1px solid rgba(201,164,92,.35)}
+.svc{grid-template-columns:56px 1fr!important}
+.svc .ico{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,206,130,.36),rgba(255,206,130,0) 72%)}
+.svc .ico svg{width:52px;height:52px;overflow:visible;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+.svc h3{font-family:var(--en);font-size:17px;color:var(--brass-light);font-weight:600}
+.svc h3 span{font-family:var(--serif);font-size:14px;color:var(--brass);margin-left:6px;font-weight:500}
+.gift-note{border:1px solid rgba(201,164,92,.45);border-radius:4px;padding:18px;text-align:center}
+
+/* 체크인 완료 화면 배경: 프런트 데스크가 보이다가 검은 막(60%)이 서서히 내려앉음 */
+#wbg{position:fixed;inset:0;z-index:-1;display:none;background:var(--walnut-900);flex-direction:column;align-items:center;justify-content:center;padding:20px}
+#wbg .desk{width:min(440px,100%);box-shadow:none}
+#wbg .msg{visibility:hidden}
+#wbg::after{content:'';position:absolute;inset:0;z-index:2;background:#000;opacity:0}
+body.lobby #wbg{display:flex}
+body.lobby #wbg::after{animation:dimIn 2.4s .3s ease forwards}
+@keyframes dimIn{to{opacity:.75}}
+body.lobby #s-welcome :is(p,h2){text-shadow:0 1px 3px rgba(0,0,0,.9),0 2px 14px rgba(0,0,0,.8)}
+
+/* 체크인 모션 화면 */
+#checkin{position:fixed;inset:0;z-index:25;background:var(--walnut-900);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;cursor:pointer}
+#checkin.on{display:flex;animation:fadeIn .4s}
+#checkin .desk{width:min(440px,100%);box-shadow:none}
+#checkin .msg,#wbg .msg{font-family:var(--en);color:var(--brass-light);font-size:19px;letter-spacing:.06em;margin-top:18px;min-height:30px;text-align:center}
+#checkin .msg small,#wbg .msg small{display:block;font-family:var(--sans);font-size:15px;font-weight:500;color:var(--lamp);letter-spacing:0;margin-top:4px}
+.cubby-hl{opacity:0}
+#checkin.go .cubby-hl{animation:cubby 1.4s .5s ease forwards}
+@keyframes cubby{0%{opacity:0}40%,100%{opacity:1}}
+.fly{position:absolute;left:55%;top:57%;width:7%;aspect-ratio:5/7;transform:translate(-50%,-50%);border-radius:3px;opacity:0;z-index:2;
+  background:linear-gradient(160deg,#7d2531,var(--burgundy-deep));box-shadow:0 0 0 1px var(--brass),0 8px 20px rgba(0,0,0,.6);
+  display:flex;align-items:center;justify-content:center;font-family:var(--en);color:var(--brass-light);font-weight:600;font-size:clamp(4px,1.2vw,7px);letter-spacing:.1em}
+#checkin.go .fly{animation:fly 2.6s 1.2s cubic-bezier(.5,0,.2,1) forwards}
+@keyframes fly{
+  0%{opacity:0;left:55%;top:57%;width:4%}
+  12%{opacity:1;left:55%;top:57%;width:5%}
+  45%{opacity:1;left:50%;top:76%;width:11%;transform:translate(-50%,-50%) rotate(-8deg)}
+  100%{opacity:1;left:50%;top:50%;width:62%;transform:translate(-50%,-50%) rotate(0deg);font-size:22px}
+}
+
+/* ---------------------------------------------------------
+   신청서 (Registration Card)
+   --------------------------------------------------------- */
+label.f{display:flex;flex-direction:column;gap:4px;font-size:15px;font-weight:400;color:var(--ink)}
+label.f b{font-family:var(--en);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--brass-dark);font-weight:600}
+input[type=text],input[type=tel],select{border:0;border-bottom:1px solid var(--brass);background:transparent;border-radius:0;padding:10px 2px;font-size:17px;width:100%;color:var(--ink)}
+input:focus,select:focus{outline:none;border-bottom:2px solid var(--burgundy)}
+.choices{display:flex;gap:8px;flex-wrap:wrap}
+/* 모닝콜 시간 휠 (시 · 분을 위아래로 밀어서 선택) */
+.wheel{position:relative;display:flex;justify-content:center;align-items:center;gap:4px;height:150px;border:1px solid var(--brass);border-radius:4px;background:#fff;overflow:hidden}
+.wheel::before{content:'';position:absolute;left:14px;right:14px;top:50px;height:50px;border-top:1px solid var(--brass);border-bottom:1px solid var(--brass);background:rgba(106,29,39,.06);pointer-events:none}
+.wheel::after{content:'';position:absolute;inset:0;background:linear-gradient(#fff,rgba(255,255,255,0) 34%,rgba(255,255,255,0) 66%,#fff);pointer-events:none}
+.wcol{height:150px;width:86px;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline:none}
+.wcol::-webkit-scrollbar{display:none}
+.wcol div{height:50px;line-height:50px;text-align:center;scroll-snap-align:center;font-family:var(--en);font-size:30px;font-weight:600;color:#a8957f;cursor:pointer;transition:color .2s}
+.wcol div.sp{scroll-snap-align:none;cursor:default}
+.wcol div.on{color:var(--burgundy)}
+.wsep{font-family:var(--en);font-size:30px;font-weight:700;color:var(--burgundy);padding-bottom:4px}
+.choice{flex:1;min-width:88px;border:1px solid var(--brass);background:transparent;border-radius:3px;padding:12px 8px;text-align:center;cursor:pointer;font-size:15px}
+.choice[aria-pressed=true]{background:var(--burgundy);border-color:var(--burgundy);color:var(--brass-light);font-weight:700}
+.agree{display:flex;gap:10px;font-size:14.5px;align-items:flex-start;line-height:1.55;color:var(--muted)}
+.agree input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--burgundy)}
+.err{color:#a3262e;font-size:14px;min-height:20px}
+
+/* ---------------------------------------------------------
+   키카드 슬리브 (체크인 완료)
+   --------------------------------------------------------- */
+.keyset{position:relative;width:min(300px,82%);margin:8px auto 0;aspect-ratio:300/440}
+.keycard{position:absolute;left:8%;right:8%;top:0;height:66%;border-radius:12px;padding:16px 16px;
+  background:linear-gradient(170deg,#3a121a,#22080d);box-shadow:0 0 0 1px rgba(201,164,92,.5),0 10px 30px rgba(0,0,0,.5);color:var(--brass-light);text-align:center;
+  animation:rise 1.1s .3s cubic-bezier(.3,0,.2,1) both}
+@keyframes rise{from{transform:translateY(34%)}to{transform:none}}
+.keycard .kc-top{display:flex;justify-content:space-between;font-family:var(--en);font-size:11px;letter-spacing:.24em;color:var(--brass)}
+.keycard .kc-top b{font-weight:600;color:var(--brass-light);line-height:1.1}
+.keycard .room{font-family:var(--en);font-size:14px;letter-spacing:.3em;margin-top:12px;color:var(--brass)}
+.keycard .room b{display:block;font-size:46px;letter-spacing:.04em;margin-top:4px;color:var(--brass-light);font-weight:600;line-height:1.05}
+.keycard .kc-checkin{display:inline-flex;align-items:baseline;gap:10px;margin-top:12px;padding:6px 14px;border-top:1px solid rgba(201,164,92,.45);border-bottom:1px solid rgba(201,164,92,.45)}
+.keycard .kc-checkin span{font-family:var(--en);font-size:11px;letter-spacing:.2em;color:var(--brass-light)}
+.keycard .kc-checkin b{font-family:var(--en);font-size:18px;letter-spacing:.14em;color:#fff3dc;font-weight:600}
+.keycard .code{font-family:var(--en);font-size:24px;letter-spacing:.32em;font-weight:600;margin-top:8px;color:#fff3dc}
+.sleeve{position:absolute;left:0;right:0;bottom:0;height:50%;border-radius:4px;z-index:2;text-align:center;color:var(--brass-light);
+  background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.06),transparent 60%),linear-gradient(160deg,#7a2331,var(--burgundy) 50%,#4d121b);
+  box-shadow:0 14px 34px rgba(0,0,0,.55),inset 0 0 0 1px rgba(201,164,92,.35);
+  -webkit-mask:radial-gradient(circle 34px at 50% 0,transparent 33px,#000 34px);mask:radial-gradient(circle 34px at 50% 0,transparent 33px,#000 34px);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0 22px}
+.sleeve svg{width:38px;height:84px;margin-bottom:14px;overflow:visible;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45)) drop-shadow(0 0 10px rgba(255,210,140,.25))}
+.sleeve .brand{font-family:var(--en);letter-spacing:.34em;font-size:14px;font-weight:600}
+.sleeve .tagline{font-family:var(--en);letter-spacing:.24em;font-size:9px;opacity:.9;margin-top:4px}
+
+/* ---------------------------------------------------------
+   내 객실 (Your Stay)
+   --------------------------------------------------------- */
+.room-plate{font-family:var(--en);font-weight:600;letter-spacing:.2em;font-size:13px;padding:7px 12px;border-radius:2px;color:var(--walnut-900);background:linear-gradient(180deg,#e7cd92,#b8924a);white-space:nowrap}
+.progress{height:6px;border-radius:99px;background:#eadfca;overflow:hidden}
+/* 레드 카펫 진행 막대 + 러기지 카트: 들을 때마다 카트가 객실 쪽으로 이동 */
+.carpet{position:relative;height:84px;margin:4px 0 0}
+.carpet .track,.carpet i{position:absolute;left:0;bottom:6px;height:14px;border-radius:2px;background:repeating-linear-gradient(90deg,#7a1e28 0 10px,#6a1a24 10px 20px);box-shadow:inset 0 0 0 1.5px #c9a45c}
+.carpet .track{right:44px;opacity:.22}
+.carpet i{display:block;width:0;max-width:calc(100% - 44px);transition:width 1s ease}
+.carpet .cart{position:absolute;bottom:12px;left:0;width:52px;height:60px;margin-left:-26px;transition:left 1s ease}
+.carpet .cart svg{width:100%;height:100%;overflow:visible}
+.carpet.moving .cart svg{animation:cartBob .5s ease-in-out 2}
+@keyframes cartBob{50%{transform:translateY(-2px)}}
+.carpet .dest{position:absolute;right:0;bottom:4px;width:40px;font-family:var(--en);font-size:10px;letter-spacing:.12em;color:var(--brass-dark);text-align:center;line-height:1.25}
+.carpet .dest b{display:block;font-size:14px}
+.today-line{font-size:14.5px;color:var(--burgundy);font-weight:500}
+.svc-card{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center}
+.svc-card h3{font-family:var(--en);font-size:20px}
+.svc-card .ko{font-family:var(--serif);font-size:14px;margin-top:2px}
+.svc-card .status{white-space:pre-line;font-size:15px;color:var(--muted);margin-top:6px;line-height:1.5}
+.play{width:60px;height:60px;border-radius:50%;border:0;cursor:pointer;font-size:17px;background:var(--burgundy);color:var(--brass-light);box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--brass)}
+.done .play{background:var(--brass);color:var(--walnut-900)}
+.done .status{color:var(--burgundy);font-weight:500}
+/* 클래식 전화기 */
+.phone svg{width:60px;height:60px}
+.svc-card.ringing .phone svg{animation:ring 1.6s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes ring{0%,40%,100%{transform:none}5%,15%,25%{transform:rotate(-7deg)}10%,20%,30%{transform:rotate(7deg)}}
+/* 도어행어 */
+.hanger{width:46px;height:112px;margin:0 auto;border-radius:23px 23px 6px 6px;background:var(--burgundy);position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;box-shadow:0 4px 10px rgba(0,0,0,.18);transform-origin:50% 12px;animation:sway 5s ease-in-out infinite}
+.hanger::before{content:'';position:absolute;top:8px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 1px var(--brass)}
+.hanger span{writing-mode:vertical-rl;font-family:var(--en);font-size:9px;letter-spacing:.12em;line-height:1.25;white-space:nowrap;color:var(--brass-light);font-weight:600;text-transform:uppercase}
+.done .hanger{background:var(--walnut-700)}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.scenes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.scenes{gap:10px!important}
+.scenes button{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:0;overflow:hidden;text-align:left;cursor:pointer;font-size:14px;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;height:100%;-webkit-appearance:none;appearance:none;color:inherit}
+.scenes button img{display:block;flex:none;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--walnut-800)}
+.scenes button .t{display:block;flex:1;padding:10px 12px 12px}
+.scenes button .t .muted{display:block;white-space:nowrap;font-size:13px;margin-top:2px}
+.scenes button.now{box-shadow:0 0 0 2px var(--burgundy);border-color:var(--burgundy)}
+.scenes button b{display:block;font-family:var(--serif);font-size:14px;font-weight:500}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary .en{font-size:15px}
+.slot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.slot:first-child{border-top:0}
+.slot button{border:1px solid var(--burgundy);background:transparent;color:var(--burgundy);border-radius:3px;padding:8px 14px;cursor:pointer;font-weight:700;font-size:14px}
+.slot button.booked{background:var(--burgundy);color:var(--brass-light)}
+.slot button:disabled{opacity:.4;border-color:var(--line);color:var(--muted)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{border-radius:3px;background:#fff;border:1px solid var(--line);padding:6px 0 8px;text-align:center;font-family:var(--en);font-size:14px;font-weight:600}
+.day.now{border-color:var(--burgundy);box-shadow:inset 0 0 0 1px var(--burgundy)}
+.day.off{opacity:.45}
+.dots{display:flex;justify-content:center;gap:4px;margin-top:3px;height:7px}
+.dots b{width:7px;height:7px;border-radius:50%;background:#ece3d2}
+.dots b.m.on{background:var(--brass)}
+.dots b.n.on{background:var(--burgundy)}
+
+/* ---------------------------------------------------------
+   사은품 · Merci 교환증
+   --------------------------------------------------------- */
+.gift{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:4px;padding:16px 18px;cursor:pointer;width:100%}
+.gift b{font-family:var(--serif);font-weight:500;font-size:16px}
+.gift .mark{width:22px;height:22px;border-radius:50%;border:1px solid var(--brass)}
+.gift[aria-pressed=true]{border-color:var(--burgundy);box-shadow:inset 0 0 0 1px var(--burgundy)}
+.gift[aria-pressed=true] .mark{background:var(--burgundy);box-shadow:inset 0 0 0 4px var(--card)}
+body.velvet{background:repeating-linear-gradient(90deg,#4a1219 0 14px,#5c1820 26px,#3b0e14 40px);}
+.merci{background:#fbf6ec;color:var(--ink);border-radius:2px;padding:30px 24px 26px;text-align:center;transform:rotate(-1.5deg);box-shadow:0 22px 50px rgba(0,0,0,.55);position:relative;animation:merciIn .9s cubic-bezier(.3,0,.2,1) both}
+.merci::after{content:'';position:absolute;inset:8px;border:1px solid rgba(201,164,92,.6);pointer-events:none}
+@keyframes merciIn{from{opacity:0;transform:translateY(30px) rotate(-6deg)}to{opacity:1;transform:rotate(-1.5deg)}}
+.merci .script{font-family:var(--script);font-size:62px;line-height:1;color:var(--burgundy)}
+.merci .gname{font-family:var(--serif);font-size:20px;font-weight:500;margin-top:14px}
+.merci .code{font-family:var(--en);font-size:26px;letter-spacing:.12em;font-weight:600;color:var(--brass-dark);margin:12px 0 4px}
+.merci .who{font-size:14px;color:var(--muted)}
+.cloche{display:flex;justify-content:center;margin:-8px 0 8px}
+.cloche svg{width:240px;height:185px;overflow:visible}
+.cloche .lid{transform-origin:206px 112px;animation:lidPeek 4s ease-in-out infinite}
+@keyframes lidPeek{0%,60%,100%{transform:none}75%{transform:rotate(-8deg) translateY(-4px)}}
+.cloche.open .lid{animation:lidOpen .9s cubic-bezier(.3,0,.2,1) forwards}
+@keyframes lidOpen{to{transform:rotate(-38deg) translate(-10px,-40px);opacity:.0}}
+#s-gift .head .en,#s-gift .head .eyebrow{color:var(--brass-light)}
+#s-gift .head .ko-title{color:var(--lamp)!important}
+#s-gift .gift b{color:var(--ink)}
+#s-gift .gift .muted{color:var(--muted)!important;font-weight:400}
+.velvet .note{color:var(--lamp);font-size:16px;font-weight:500}
+
+/* ---------------------------------------------------------
+   재생 화면
+   --------------------------------------------------------- */
+#player{position:fixed;inset:0;background:#000;color:var(--lamp);z-index:40;display:none}
+#player.on{display:block}
+#player .pwin{position:absolute;inset:0;overflow:hidden}
+#player canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* B안: 황동 액자(객실 창문) 안에 풍경 */
+#player.window{background:radial-gradient(ellipse at 50% 30%,#3a2416,var(--walnut-900) 70%)}
+#player.window .pwin{top:calc(196px + env(safe-area-inset-top));left:24px;right:24px;bottom:220px;border-radius:999px 999px 6px 6px;
+  box-shadow:0 0 0 3px var(--walnut-700),0 0 0 6px var(--brass),0 0 0 9px var(--walnut-800),0 0 0 10px var(--brass-dark),0 20px 50px rgba(0,0,0,.7)}
+#player.window .pwin::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 40px rgba(0,0,0,.55);pointer-events:none}
+#player.window #cap{bottom:240px;font-size:17px}
+#player.window .ptop,#player.window .pbottom{background:none}
+#player.window.idle .ptop,#player.window.idle .pbottom{opacity:1}
+.pplate{display:inline-block;white-space:nowrap;font-family:var(--en);font-weight:600;font-size:10.5px;letter-spacing:.2em;color:var(--walnut-900);background:linear-gradient(180deg,#e7cd92,#b8924a);padding:3px 8px;border-radius:2px;margin-bottom:6px}
+/* 시작 연출 */
+#pintro{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .7s;cursor:pointer}
+#pintro.out{opacity:0;pointer-events:none}
+#pintro.morning{background:radial-gradient(circle at 50% 38%,#fff8e8,#f6e6c6 45%,#e9cf9f);color:var(--ink)}
+#pintro.night{background:radial-gradient(circle at 50% 38%,#3a2416,var(--walnut-900) 70%);color:var(--lamp)}
+.pi-art{height:250px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.pi-art svg{width:170px;height:170px;overflow:visible}
+#pintro.morning .pi-art svg{animation:ring 1.2s ease-in-out infinite;transform-origin:50% 60%}
+.pi-en{font-family:var(--en);font-weight:600;font-size:32px;letter-spacing:.06em}
+#pintro.morning .pi-en{color:var(--burgundy)}
+#pintro.night .pi-en{color:var(--brass-light)}
+.pi-ko{font-family:var(--serif);font-weight:700;font-size:20px;margin-top:10px}
+.pi-room{font-family:var(--en);font-weight:600;font-size:14px;letter-spacing:.24em;margin-top:14px;color:var(--brass-dark)}
+#pintro.night .pi-room{color:var(--brass)}
+.pi-go{width:auto;min-width:220px;margin-top:28px;font-size:18px;padding:18px 28px}
+.pi-tip{font-size:14px;margin-top:20px;line-height:1.6;opacity:.85}
+/* 도어행어 뒤집힘 */
+.dnd{width:110px;height:230px;position:relative;transform-style:preserve-3d;transform-origin:50% 20px;animation:hangSwing 3s ease-in-out infinite}
+.dnd>div{position:absolute;inset:0;border-radius:55px 55px 10px 10px;backface-visibility:hidden;display:flex;align-items:flex-start;justify-content:center;padding-top:82px;box-shadow:0 0 0 2px var(--brass),0 18px 34px rgba(0,0,0,.55)}
+.dnd>div::before{content:'';position:absolute;top:18px;left:50%;width:48px;height:48px;margin-left:-24px;border-radius:50%;background:var(--walnut-900);box-shadow:inset 0 0 0 2px var(--brass)}
+.dnd span{writing-mode:vertical-rl;font-family:var(--en);font-weight:600;letter-spacing:.1em;font-size:13px;color:var(--brass-light);white-space:nowrap}
+.dnd .f1{background:linear-gradient(170deg,#7a2331,var(--burgundy))}
+.dnd .f2{background:linear-gradient(170deg,#3a2416,#22140c);transform:rotateY(180deg)}
+#pintro.night.flip .dnd>div{transition:transform 1s cubic-bezier(.5,0,.2,1)}
+#pintro.night.flip .dnd .f1{transform:rotateY(180deg)}
+#pintro.night.flip .dnd .f2{transform:rotateY(360deg)}
+@keyframes hangSwing{0%,100%{rotate:-3deg}50%{rotate:3deg}}
+#dim{position:absolute;inset:0;background:#000;opacity:0;transition:opacity 8s;pointer-events:none}
+#dim.on{opacity:.88}
+.ptop,.pbottom{position:absolute;left:0;right:0;padding:20px;display:flex;align-items:center;gap:12px;transition:opacity .6s}
+.ptop{top:0;padding-top:max(20px,env(safe-area-inset-top));padding-bottom:60px;background:linear-gradient(180deg,rgba(14,8,4,.82),rgba(14,8,4,.45) 60%,transparent)}
+.pbottom{bottom:0;flex-direction:column;align-items:stretch;padding-top:70px;padding-bottom:max(24px,env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(14,8,4,.9),rgba(14,8,4,.6) 60%,transparent)}
+#player.idle .ptop,#player.idle .pbottom{opacity:0}
+.pbtn{border:1px solid rgba(201,164,92,.6);background:rgba(20,10,6,.55);color:var(--brass-light);border-radius:99px;padding:10px 16px;cursor:pointer;font-size:15px;font-weight:500}
+.pbtn.big{width:66px;height:66px;padding:0;font-size:22px;background:linear-gradient(180deg,#e7cd92,#b8924a);color:var(--walnut-900);border:0}
+.ptitle{flex:1}
+.ptop{flex-wrap:wrap;justify-content:space-between}
+.ptitle{text-align:center;order:3;flex:0 0 100%;margin-top:4px}
+.ptitle b{display:block;font-family:var(--serif);font-weight:700;font-size:19px;color:#fff6e4;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.ptitle span{font-size:14.5px;opacity:.95;font-weight:500}
+.pctl{display:flex;justify-content:center;align-items:center;gap:16px}
+.bar{height:3px;background:rgba(255,255,255,.22);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brass);width:0}
+.times{display:flex;justify-content:space-between;font-size:13.5px;opacity:.92;font-weight:500}
+#cap{position:absolute;left:0;right:0;bottom:34%;text-align:center;padding:0 24px;font-size:19px;font-weight:500;word-break:keep-all;text-wrap:balance;line-height:1.5;text-shadow:0 1px 8px rgba(0,0,0,.8);opacity:0;transition:opacity .5s}
+#cap.on{opacity:1}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- 엘리베이터 입장 연출 (탭하면 건너뜀) -->
+<div id="lift" hidden>
+  <div class="lift-ind" id="liftInd"><div class="box"><em>▲</em><span id="liftNum">1</span></div><p>DAILY FIT</p></div>
+  <div class="shaft" id="liftShaft"><div class="lift-behind" id="liftBehind"></div><div class="door l"></div><div class="door r"></div></div>
+  <div class="lift-floor"></div>
+  <button class="skip" id="liftSkip">SKIP ›</button>
+</div>
+
+<!-- 체크인 완료 화면 배경: 프런트 데스크 + 서서히 어두워지는 막 -->
+<div id="wbg" aria-hidden="true"></div>
+
+<!-- 프런트 데스크 체크인 연출 (탭하면 건너뜀) -->
+<div id="checkin">
+  <div class="desk" id="checkinDesk"><div class="fly" id="flyCard">7F</div></div>
+  <p class="msg" id="checkinMsg"></p>
+</div>
+
+<!-- 아이보리 화면 위쪽 조명: 라이트박스 천장 · 월넛 패널 · 벽등 (어두운 화면에서는 숨김) -->
+<div id="ceiling" aria-hidden="true"></div>
+
+<!-- =========================================================
+     화면 1. 로비 (첫 화면)
+     ========================================================= -->
+<div class="wrap">
+<section class="screen" id="s-home">
+  <div class="stack" style="gap:22px">
+    <div class="chand" id="homeChand" aria-hidden="true"></div>
+    <div class="desk" id="homeDesk"></div>
+    <div class="hero-copy">
+      <span class="plate">DAILY FIT · 7F</span>
+      <h1>Morning Call<br><i>&amp;</i> Turndown</h1>
+      <p class="muted">호텔의 아침 인사와 저녁 정돈을,<br>2주 동안 여러분의 하루에 보내드립니다.</p>
+    </div>
+
+    <div class="svc-list">
+      <div class="svc">
+        <span class="ico"><svg viewBox="0 0 60 60" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 24c0-8 9-12 20-12s20 4 20 12l-7 2-3-6H20l-3 6z" fill="#f4ead6" stroke="#c9a45c" stroke-width="2"/>
+          <path d="M17 28h26l5 20H12z" fill="#fbf4e6" stroke="#c9a45c" stroke-width="2"/>
+          <circle cx="30" cy="37" r="7" stroke="#b8924a" stroke-width="2"/><circle cx="30" cy="37" r="2.4" fill="#6a1d27"/>
+          <path d="M44 46c6 2 8 6 6 10" stroke="#9b2a38" stroke-width="2"/></svg></span>
+        <div><h3>Morning Call<span>모닝콜</span></h3><p class="muted small">원하는 시간에 아침 인사와 함께 3분 기상 호흡이 도착합니다.</p></div>
+      </div>
+      <div class="svc">
+        <span class="ico"><svg viewBox="0 0 60 60" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="30" cy="30" r="25" fill="#6a1d27" stroke="#c9a45c" stroke-width="2"/>
+          <circle cx="30" cy="17" r="4" fill="#f4ead6"/>
+          <path d="M30 23v13M30 26l-11-7M30 26l11-7M30 36l-7 10M30 36l7 10" stroke="#f4ead6" stroke-width="3.2" fill="none"/></svg></span>
+        <div><h3>Morning Reset 15<span>모닝 리셋</span></h3><p class="muted small">화·목 출근 전 15분, 피트니스에서 정장 차림 그대로 하는 스트레칭.</p></div>
+      </div>
+      <div class="svc">
+        <span class="ico"><svg viewBox="0 0 60 60">
+          <path d="M20 14a10 10 0 0 1 20 0v38a3 3 0 0 1-3 3H23a3 3 0 0 1-3-3z" fill="#6a1d27" stroke="#c9a45c" stroke-width="2"/>
+          <circle cx="30" cy="15" r="5.5" fill="#fbf4e6" stroke="#c9a45c" stroke-width="1.5"/>
+          <path d="M25 30h10M25 35h10M25 40h7" stroke="#e9cf96" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <div><h3>Turndown<span>턴다운</span></h3><p class="muted small">퇴근길에 오늘 밤 들을 풍경이 도착합니다. 눈을 감고 듣다 잠드세요.</p></div>
+      </div>
+    </div>
+
+    <div class="gift-note stack" style="gap:8px">
+      <span class="eyebrow">Complimentary Gift</span>
+      <p class="small" style="color:var(--brass-light)">완주 감사 사은품 · 택 1</p>
+      <p class="small muted nl" id="giftPreview"></p>
+      <div class="rule">◆</div>
+      <p class="small muted nl" id="periodText"></p>
+    </div>
+
+    <button class="btn" data-go="signup"><small>CHECK-IN</small>2주 서비스 신청하기</button>
+    <button class="link" data-go="login" style="align-self:center">이미 체크인했어요</button>
+  </div>
+</section>
+
+<!-- =========================================================
+     화면 2. 체크인 카드 (신청서)
+     ========================================================= -->
+<section class="screen" id="s-signup">
+  <div class="stack" style="gap:18px">
+    <button class="link" data-go="home" style="align-self:flex-start">← Lobby</button>
+    <div class="head center"><p class="eyebrow">Registration Card</p><h2 class="en" style="margin-top:6px">Check-in</h2><p class="ko-title muted">30초면 충분합니다</p></div>
+    <div class="card framed stack" style="gap:20px;padding:26px 22px">
+      <label class="f"><b>Guest Name</b>이름<input type="text" id="fName" autocomplete="name" placeholder="홍길동"></label>
+      <label class="f"><b>Company</b>소속 계열사<select id="fCompany"></select></label>
+      <label class="f"><b>Contact</b>연락처 · 모닝콜 문자를 받을 번호<input type="tel" id="fPhone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"></label>
+      <div class="f stack" style="gap:8px"><label class="f" style="gap:0"><b>Wake-up Call</b>모닝콜 받을 시간 · 위아래로 밀어서 고르세요</label>
+        <div class="wheel" id="fTime"><div class="wcol" id="wHour" tabindex="0" aria-label="시"></div><span class="wsep">:</span><div class="wcol" id="wMin" tabindex="0" aria-label="분"></div></div></div>
+      <div class="f stack" style="gap:8px"><label class="f" style="gap:0"><b>Membership</b>피트니스 회원이신가요?</label>
+        <div class="choices" id="fMember"><button class="choice" data-v="회원">회원</button><button class="choice" data-v="비회원">아직 아니에요</button></div></div>
+      <div class="rule">◆</div>
+      <label class="agree"><input type="checkbox" id="fAgree1"><span>[필수] 프로모션 운영을 위한 개인정보(이름, 소속, 연락처) 수집·이용에 동의합니다. 프로모션 종료 7일 후 파기합니다.</span></label>
+      <label class="agree"><input type="checkbox" id="fAgree2"><span>[필수] 2주 동안 모닝콜·턴다운 메시지 수신에 동의합니다.</span></label>
+    </div>
+    <p class="err" id="fErr"></p>
+    <button class="btn" id="fSubmit"><small>CHECK-IN</small>체크인하기</button>
+  </div>
+</section>
+
+<!-- 체크인 완료: 키카드 -->
+<section class="screen" id="s-welcome">
+  <div class="stack center" style="gap:18px;padding-top:12px">
+    <p class="eyebrow">Welcome to Daily Fit 7F</p>
+    <h2 class="ko-title" style="font-size:24px;color:var(--brass-light)" id="wTitle"></h2>
+    <div class="keyset">
+      <div class="keycard">
+        <div class="kc-top"><span>YOUR</span><span>KEY</span></div>
+        <p class="room">ROOM<b id="wRoom"></b></p>
+        <div class="kc-checkin"><span>Check-in No.</span><b id="wCheckin"></b></div>
+      </div>
+      <div class="sleeve">
+        <svg viewBox="0 0 54 120" aria-hidden="true"><defs>
+          <linearGradient id="kg" x1="0" x2="1"><stop offset="0" stop-color="#8a6526"/><stop offset=".28" stop-color="#f3dca0"/><stop offset=".5" stop-color="#d1aa5c"/><stop offset=".75" stop-color="#a77d33"/><stop offset="1" stop-color="#6e4e1c"/></linearGradient>
+          <linearGradient id="kv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e2a8"/><stop offset="1" stop-color="#a77d33"/></linearGradient></defs>
+          <g fill="url(#kg)" stroke="#5a3e14" stroke-width=".6" stroke-linejoin="round">
+            <!-- 손잡이: 둥근 고리 + 위쪽 작은 고리, 가운데 클로버 모양 구멍 -->
+            <path fill-rule="evenodd" d="M27 3c3 0 4.5 2 4.5 4.2 6 1.8 9.5 6.6 9.5 12.3 0 7.6-6.3 13.5-14 13.5s-14-5.9-14-13.5c0-5.7 3.5-10.5 9.5-12.3C22.5 5 24 3 27 3zM27 10.5c-2.6 0-4.4 1.6-4.4 3.6-2.3.3-3.8 2.1-3.8 4.2 0 2.5 2 4.4 4.6 4.4.9 1.8 2 2.8 3.6 2.8s2.7-1 3.6-2.8c2.6 0 4.6-1.9 4.6-4.4 0-2.1-1.5-3.9-3.8-4.2 0-2-1.8-3.6-4.4-3.6z"/>
+            <!-- 목: 링 · 구슬 · 링 -->
+            <rect x="21.5" y="32.5" width="11" height="3.2" rx="1.4"/>
+            <ellipse cx="27" cy="40.5" rx="5.8" ry="4.6"/>
+            <rect x="22" y="45.2" width="10" height="2.8" rx="1.2"/>
+            <!-- 몸통 -->
+            <rect x="24.6" y="47.5" width="4.8" height="58" rx="1.2"/>
+            <!-- 이빨(비트) -->
+            <path d="M29.2 84h14v5.5h-4v3.5h4v5.5h-6.5v-3h-3.3v6h-4.2z"/>
+            <rect x="23.6" y="104" width="6.8" height="4" rx="1.2"/>
+          </g>
+          <path d="M26 50v52M23.5 40q1-3.5 3.5-4M18 18q1.5-6 7-8" stroke="#fff6dc" stroke-width=".9" fill="none" stroke-linecap="round" opacity=".75"/>
+          <circle cx="27" cy="7.3" r="1.3" fill="#5a3e14" opacity=".55"/>
+        </svg>
+        <p class="brand">DAILY FIT</p>
+        <p class="tagline">MORNING CALL &amp; TURNDOWN · 7F</p>
+      </div>
+    </div>
+    <p class="muted nl" id="wText"></p>
+    <button class="btn" data-go="me"><small>YOUR STAY</small>내 객실로 가기</button>
+  </div>
+</section>
+
+<!-- 코드로 다시 들어오기 -->
+<section class="screen" id="s-login">
+  <div class="stack" style="gap:18px">
+    <button class="link" data-go="home" style="align-self:flex-start">← Lobby</button>
+    <div class="head center"><p class="eyebrow">Welcome Back</p><h2 class="en" style="margin-top:6px">Your Room Awaits</h2><p class="ko-title muted">체크인할 때 쓴 전화번호를 입력해 주세요</p></div>
+    <div class="card framed" style="padding:28px 22px">
+      <input type="tel" id="lPhone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" style="text-align:center;font-size:26px;letter-spacing:.06em;font-weight:500">
+    </div>
+    <p class="small muted center">문자로 받은 링크를 누르면 입력 없이 바로 들어가요.</p>
+    <p class="err" id="lErr"></p>
+    <button class="btn" id="lSubmit"><small>ENTER</small>객실로 들어가기</button>
+  </div>
+</section>
+
+<!-- =========================================================
+     화면 3. 내 객실 (매일 보는 화면)
+     ========================================================= -->
+<section class="screen" id="s-me">
+  <div class="stack" style="gap:16px">
+    <div id="previewBanner" class="banner" hidden></div>
+    <div id="inappTip" class="banner" hidden>지금 앱 안의 브라우저로 열려 있어요. 화면을 잠가도 계속 들으려면 오른쪽 위 메뉴에서 <b>'다른 브라우저로 열기'</b>를 눌러 사파리·크롬·삼성인터넷으로 열어주세요.</div>
+    <button class="btn ghost" id="demoFill" hidden>[데모] 테스트용 기록 채우기</button>
+    <div class="row" style="justify-content:space-between;align-items:flex-end">
+      <div class="head"><p class="eyebrow" id="meDay"></p><h2 class="ko-title" style="font-size:24px;margin-top:6px" id="meHello"></h2></div>
+      <div style="text-align:right"><span class="room-plate" id="meRoom"></span><p class="small muted" style="margin-top:6px">체크인 번호 <b id="meCheckin" style="color:var(--ink)"></b></p></div>
+    </div>
+
+    <div class="card framed stack">
+      <div class="row" style="justify-content:space-between"><span class="tag">Your Stay</span><span class="en" style="font-size:16px" id="meCount"></span></div>
+      <div class="carpet" id="carpet"><div class="track"></div><i id="meBar"></i><div class="cart" id="meCart"><svg viewBox="0 0 70 80" aria-hidden="true"><defs><linearGradient id="cartb" x1="0" x2="1"><stop offset="0" stop-color="#8a6a32"/><stop offset=".5" stop-color="#f0d89c"/><stop offset="1" stop-color="#8a6a32"/></linearGradient></defs>
+          <circle cx="35" cy="6" r="4" fill="url(#cartb)"/><path d="M35 10v8M27 18h16" stroke="url(#cartb)" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M10 64V30Q10 12 35 12Q60 12 60 30V64" fill="none" stroke="url(#cartb)" stroke-width="4"/>
+          <path d="M16 64V32Q16 18 35 18Q54 18 54 32V64" fill="none" stroke="url(#cartb)" stroke-width="2.5" opacity=".8"/>
+          <rect x="22" y="40" width="20" height="16" rx="2" fill="#6a1d27" stroke="#c9a45c"/><rect x="30" y="48" width="18" height="12" rx="2" fill="#3e2414" stroke="#c9a45c"/>
+          <rect x="4" y="62" width="62" height="7" rx="2" fill="#7a1e28" stroke="#2a170c" stroke-width="1.5"/>
+          <circle class="wh" cx="14" cy="73" r="5.5" fill="#1a1a1a" stroke="#c9a45c" stroke-width="2"/><circle class="wh" cx="56" cy="73" r="5.5" fill="#1a1a1a" stroke="#c9a45c" stroke-width="2"/></svg></div><div class="dest">ROOM<b id="meDest"></b></div></div>
+      <p class="small muted nl" id="meGoalText"></p>
+      <p class="today-line" id="meToday"></p>
+      <button class="btn wine" id="meGift" hidden></button>
+    </div>
+
+    <div class="card svc-card" id="cardMorning">
+      <div class="phone"><svg viewBox="0 0 60 60" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 24c0-8 9-12 20-12s20 4 20 12l-7 2-3-6H20l-3 6z" fill="#f4ead6" stroke="#8a6a32" stroke-width="1.6"/>
+        <path d="M17 28h26l5 20H12z" fill="#fbf4e6" stroke="#8a6a32" stroke-width="1.6"/>
+        <circle cx="30" cy="37" r="7" fill="none" stroke="#c9a45c" stroke-width="1.6"/><circle cx="30" cy="37" r="2" fill="#6a1d27"/>
+        <path d="M44 46c6 2 8 6 6 10" stroke="#6a1d27" stroke-width="1.6"/></svg></div>
+      <div><span class="tag">Morning Call</span><h3 class="ko">모닝 노크 · 3분</h3><p class="status" id="mStatus"></p></div>
+      <button class="play" data-play="morning" aria-label="모닝 노크 재생">▶</button>
+    </div>
+
+    <div class="card svc-card" id="cardNight">
+      <div class="hanger"><span id="nHang">Turndown</span></div>
+      <div><span class="tag">Turndown</span><h3 class="ko" id="nTitle"></h3><p class="status" id="nStatus"></p></div>
+      <button class="play" id="nightPlay" aria-label="오늘 밤 풍경 재생">▶</button>
+    </div>
+    <details class="card"><summary><span class="en">Other Scenes</span><span class="small muted">다른 풍경 고르기 ›</span></summary><div class="scenes" id="sceneList" style="margin-top:14px"></div></details>
+
+    <div class="card stack" style="gap:6px">
+      <div class="row" style="justify-content:space-between"><span class="en" style="font-size:16px">Morning Reset 15</span><span class="small muted">화·목 출근 전</span></div>
+      <p class="small muted nl" id="resetNote" style="font-size:14px"></p>
+      <div id="slots"></div>
+    </div>
+
+    <div class="card stack">
+      <span class="en" style="font-size:16px">Your 14 Nights <span class="small muted" style="font-family:var(--sans)">· 나의 2주</span></span>
+      <div class="cal" id="cal"></div>
+      <div class="row small muted" style="gap:14px"><span class="row" style="gap:6px"><b style="width:7px;height:7px;border-radius:50%;background:var(--brass);display:inline-block"></b>모닝콜</span><span class="row" style="gap:6px"><b style="width:7px;height:7px;border-radius:50%;background:var(--burgundy);display:inline-block"></b>턴다운</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     화면 4. 사은품 고르기 / Merci 교환증
+     ========================================================= -->
+<section class="screen" id="s-gift">
+  <div class="stack" style="gap:16px">
+    <button class="link" data-go="me" style="align-self:flex-start">← Your Stay</button>
+    <div class="cloche" id="cloche"><svg viewBox="0 0 260 200" aria-hidden="true"><defs>
+        <linearGradient id="dm" x1="0" x2="1"><stop offset="0" stop-color="#5e5246"/><stop offset=".25" stop-color="#f6efe0"/><stop offset=".45" stop-color="#b8ab98"/><stop offset=".7" stop-color="#fff8e8"/><stop offset="1" stop-color="#6e6050"/></linearGradient>
+        <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcd6cc"/></linearGradient>
+        <radialGradient id="sp"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".45"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient></defs>
+        <ellipse cx="140" cy="80" rx="120" ry="80" fill="url(#sp)"/>
+        <rect x="104" y="98" width="70" height="20" rx="3" fill="#6a1d27" stroke="#c9a45c" stroke-width="1.5"/>
+        <text x="139" y="112" text-anchor="middle" font-family="Cinzel,serif" font-size="9" letter-spacing="1.5" fill="#f3dca0">FOR YOU</text>
+        <g class="lid"><path d="M74 112Q74 44 140 42Q206 44 206 112Z" fill="url(#dm)"/>
+          <rect x="133" y="28" width="14" height="10" rx="3" fill="url(#dm)"/><ellipse cx="140" cy="27" rx="12" ry="4" fill="url(#dm)"/></g>
+        <ellipse cx="140" cy="122" rx="84" ry="7" fill="url(#dm)"/><ellipse cx="140" cy="121" rx="84" ry="5" fill="none" stroke="#fff" stroke-opacity=".5"/>
+        <g transform="translate(140 128)">
+          <path d="M-150 90L-62 40L-48 64L-130 112Z" fill="#141414"/>
+          <path d="M-64 38L-50 62" stroke="#f6f2ea" stroke-width="7" stroke-linecap="round"/>
+          <path d="M-56 46Q-30 22-8 6Q4-2 14-2Q30-2 36 4Q30 8 18 8Q30 10 34 16Q26 18 14 14Q8 28-10 38Q-28 50-44 60Z" fill="url(#gl)" stroke="#b9b0a2" stroke-width="1"/>
+          <path d="M-6 6q10-4 18-2M2 12q8-1 14 1" stroke="#c9c1b4" stroke-width="1" fill="none"/></g></svg></div>
+    <div class="head center"><p class="eyebrow">Complimentary Gift</p><h2 class="en" style="margin-top:6px">With Our Thanks</h2><p class="ko-title muted">완주를 축하합니다. 사은품을 하나 골라주세요</p></div>
+    <div class="stack" id="giftList"></div>
+    <button class="btn" id="giftConfirm" disabled>이걸로 할게요</button>
+  </div>
+</section>
+
+<section class="screen" id="s-ticket">
+  <div class="stack" style="gap:24px;padding-top:28px">
+    <div class="merci">
+      <p class="eyebrow">Daily Fit · 7F</p>
+      <p class="script" style="margin-top:14px">Merci</p>
+      <div class="rule" style="margin:14px 20px 0">◆</div>
+      <p class="gname" id="tGift"></p>
+      <p class="code" id="tCode"></p>
+      <p class="who" id="tName"></p>
+    </div>
+    <p class="note small center">프런트 직원에게 이 카드를 보여주세요.</p>
+    <button class="btn ghost" data-go="me" style="color:var(--brass-light)">내 객실로 돌아가기</button>
+  </div>
+</section>
+
+<footer>DAILY FIT · 7F<br><i>Hospitality by Daily Fit</i></footer>
+</div>
+
+<!-- 재생 화면 -->
+<div id="player">
+  <div class="pwin"><canvas id="c" width="1600" height="900"></canvas></div>
+  <div id="cap"></div>
+  <div id="dim"></div>
+  <div class="ptop"><button class="pbtn" id="pClose">✕ 닫기</button><div class="ptitle"><span class="pplate" id="pPlate"></span><b id="pTitle"></b><span id="pSub"></span></div><button class="pbtn" id="pCC">자막 켜기</button></div>
+  <!-- 시작 연출: 모닝콜은 울리는 전화기, 턴다운은 도어행어 -->
+  <div id="pintro" hidden>
+    <div class="pi-art" id="piArt"></div>
+    <p class="pi-en" id="piEn"></p>
+    <p class="pi-ko" id="piKo"></p>
+    <p class="pi-room" id="piRoom"></p>
+    <button class="btn wine pi-go" id="piGo" hidden></button>
+    <p class="pi-tip" id="piTip" hidden>화면을 잠가도 계속 들으려면<br>사파리·크롬·삼성인터넷으로 열어주세요.</p>
+  </div>
+  <div class="pbottom">
+    <div class="bar"><i id="pBar"></i></div>
+    <div class="times"><span id="pNow">0:00</span><span id="pDur"></span></div>
+    <div class="pctl"><button class="pbtn" id="pBack">↺ 15초</button><button class="pbtn big" id="pPlay">▶</button><button class="pbtn" id="pTimer">끄기 타이머</button></div>
+  </div>
+</div>
+<audio id="audio" preload="none"></audio>
+
+<script>
+/* =========================================================
+   2. 설정 (프로모션 운영 전에 여기만 고치면 됩니다)
+   ========================================================= */
+const CONFIG = {
+  brand: '데일리핏',   // 화면 위·아래에 나오는 공간 이름
+  startDate: '2026-11-16',      // 운영 시작일 (월요일 권장). 이 날부터 14일
+  days: 14,
+  goal: 10,                      // 완주 기준: 모닝콜 + 턴다운을 합쳐 몇 번 들으면 완주인지
+  dailyLimit: 2,                 // 하루 인증 최대 횟수 (모닝콜 1번 + 턴다운 1번)
+  wake: { from: 5, to: 10, step: 5, initial: '07:00' },   // 모닝콜 시간: 5시~10시, 5분 단위, 처음 보이는 시간 7:00
+  companies: [   // 임시 이름입니다. 실제 30개 계열사 명단으로 바꿔주세요
+    '계열사 01', '계열사 02', '계열사 03', '계열사 04', '계열사 05', '계열사 06', '계열사 07', '계열사 08', '계열사 09', '계열사 10',
+    '계열사 11', '계열사 12', '계열사 13', '계열사 14', '계열사 15', '계열사 16', '계열사 17', '계열사 18', '계열사 19', '계열사 20',
+    '계열사 21', '계열사 22', '계열사 23', '계열사 24', '계열사 25', '계열사 26', '계열사 27', '계열사 28', '계열사 29', '계열사 30',
+    '샘플 Y사'
+  ],
+  gifts: [
+    { id: 'fitness', name: '피트니스 1개월 무료 회원권', desc: '피트니스 1개월 자유 이용' },
+    { id: 'lounge',  name: '라운지 커피 1잔',           desc: '라운지에서 커피 1잔' },
+    { id: 'sleep',   name: '수면실 1회 이용권',         desc: '수면실 1회 예약 이용' },
+    { id: 'amenity', name: '어메니티 3종',              desc: '샴푸 · 바디워시 · 바디로션' }
+  ],
+  stretch: { time: '08:20~08:35', weekdays: [2, 4], capacity: 2 },  // 2=화, 4=목 · capacity: 하루(회차)당 자리 수
+  serverUrl: ''                // 구글 Apps Script 웹앱 주소. 비워두면 데모 모드(새로고침하면 기록이 사라짐)
+};
+
+/* 오디오와 풍경: audio 폴더의 파일을 씁니다 */
+const SCENES = {
+  morning:    { name: '모닝 노크',     sub: '3분 기상 호흡',            audio: 'audio/morning_full.mp3',    dur: 155.3 },
+  hanok:      { name: '한옥 대청마루', sub: '바디스캔 · 30분',          audio: 'audio/hanok_full.mp3',      dur: 1800 },
+  garden:     { name: '수중 정원',     sub: '4-7-8 호흡 · 30분',        audio: 'audio/garden_full.mp3',     dur: 1800 },
+  lighthouse: { name: '바다의 등대',   sub: '카운트다운 · 30분',        audio: 'audio/lighthouse_full.mp3', dur: 1800 },
+  forest:     { name: '소나기 숲',     sub: '알아차리기 · 30분',        audio: 'audio/forest_full.mp3',     dur: 1800 }
+};
+const NIGHT_ORDER = ['hanok', 'garden', 'lighthouse', 'forest'];  // 날마다 돌아가며 추천
+const SUBS = {"morning":[[1.06,2.5,"(똑, 똑)"],[2.6,5.8,"좋은 아침입니다. 슬립노크입니다."],[7.4,11.04,"새로운 하루가 문을 두드리고 있습니다."],[12.64,15.48,"3분만 함께 깨어나 봅니다."],[17.08,19.39,"앉거나 누운 채로"],[20.19,24.52,"어깨를 한 번 으쓱 올렸다가, 툭 내립니다."],[26.12,30.95,"이번 호흡은 깊게 마시고, 짧게 내쉬는 호흡입니다."],[31.75,33.89,"여섯 번 함께합니다."],[34.29,36.36,"코로 크게 마십니다."],[36.46,40.36,"하나, 둘, 셋, 넷"],[40.46,43.09,"후, 하나, 둘"],[43.36,45.59,"다시, 크게 마십니다."],[45.69,49.59,"하나, 둘, 셋, 넷"],[49.69,52.27,"내쉽니다. 하나, 둘"],[52.59,54.73,"가슴 끝까지 마십니다."],[54.83,58.73,"하나, 둘, 셋, 넷"],[58.83,61.42,"내쉽니다. 하나, 둘"],[61.73,63.58,"다시 들이마시고"],[63.68,67.58,"하나, 둘, 셋, 넷"],[67.68,70.25,"내쉽니다. 하나, 둘"],[70.58,72.01,"들이마십니다."],[72.11,76.01,"하나, 둘, 셋, 넷"],[76.11,78.7,"내쉬고, 하나, 둘"],[79.01,81.36,"마지막으로 크게 마십니다."],[81.46,85.36,"하나, 둘, 셋, 넷"],[85.46,90.13,"후우… 이번에는 천천히 모두 내쉽니다."],[90.23,92.89,"두 팔을 머리 위로 쭉 뻗습니다."],[92.99,95.74,"손끝이 하늘에 닿을 것처럼."],[96.53,99.27,"발끝도 앞으로 쭉"],[100.05,102.71,"온몸을 길게 늘입니다."],[104.31,110.0,"그대로 숨을 크게 마시고, 내쉬면서 툭, 힘을 풉니다."],[111.6,117.08,"목을 오른쪽으로 천천히, 왼쪽으로 천천히 기울입니다."],[118.68,125.36,"손가락과 발가락을 꼼지락꼼지락, 몸 구석구석에 아침을 보냅니다."],[126.96,131.87,"마지막으로, 오늘 하루에게 작은 한마디를 건네 봅니다."],[133.47,136.4,"\"오늘은 천천히 해도 괜찮아.\""],[137.2,140.0,"혹은, \"오늘도 나답게.\""],[141.6,145.38,"마음에 드는 한마디를 품고 눈을 뜹니다."],[145.78,147.21,"(똑, 똑)"],[147.31,151.7,"좋은 하루 보내세요. 언제든 다시 노크하겠습니다."]],"hanok":[[2.03,5.54,"오늘 하루도 정말 고생 많았습니다."],[9.28,14.07,"이제 해야 할 일도, 대답해야 할 말도"],[14.3,17.48,"모두 문밖에 잠시 내려놓습니다."],[22.34,26.75,"지금부터는 오직 당신이 쉬기 위한 시간입니다."],[31.59,39.69,"천천히 떠올려 봅니다. 시간이 멈춘 듯 고요한 한옥의 대청마루입니다."],[44.53,51.62,"반들반들하게 길이 든 마룻바닥이 등 아래에서 서늘하고 매끄럽게 느껴집니다."],[56.47,63.17,"나무 기둥에 배어 있는 은은한 나무 향이 숨을 쉴 때마다 코끝에 닿습니다."],[68.0,76.28,"고개를 들면, 둥글게 휘어진 처마 끝이 맑고 깊은 하늘에 부드러운 선을 그리고 있습니다."],[81.13,86.85,"은은하고 포근한 빛이 마루 위로 부드럽게 내려앉습니다."],[92.82,96.36,"마당 쪽에서 선선한 바람이 불어옵니다."],[100.08,108.38,"바람은 대청마루를 천천히 가로질러 당신의 이마와 손등을 가볍게 스치고 지나갑니다."],[114.35,122.2,"담장 너머 나뭇가지들이 바람에 흔들리며 사락, 사락, 서로를 부드럽게 스칩니다."],[128.17,133.75,"처마 밑에 매달린 놋쇠 풍경이 바람을 따라 맑게 한 번 울립니다."],[139.71,145.75,"그 소리는 멀리 퍼져 나가다가 고요 속으로 천천히 사라집니다."],[151.74,158.64,"마당 구석 풀숲에서는 풀벌레들이 고요를 깨지 않을 만큼만 작게 울고 있습니다."],[164.61,168.01,"여기에는 서두를 일이 아무것도 없습니다."],[172.85,177.83,"바람이 오가는 속도로 시간도 느릿하게 흘러갑니다."],[183.79,187.08,"멀리서 또 한 번, 풍경이 울립니다."],[193.05,199.89,"마음을 어지럽히던 생각들이 하나둘 처마 밖 맑은 공기 속으로 흩어집니다."],[206.98,210.56,"이제 두 눈을 편안히 감습니다."],[214.28,220.56,"대청마루가 당신의 몸 전체를 단단하고 넉넉하게 받쳐 주고 있습니다."],[225.41,232.51,"지금부터 머리끝에서 발끝까지 몸의 구석구석을 천천히 살펴보겠습니다."],[236.23,240.15,"어딘가를 억지로 풀려고 애쓰지 않아도 괜찮습니다."],[246.15,250.8,"그저 그곳에 마음을 가만히 가져다 두기만 하면 됩니다."],[251.53,254.02,"먼저 정수리입니다."],[261.11,267.06,"따뜻한 손바닥이 가만히 얹힌 것처럼 온기가 머리 위에 머뭅니다."],[274.15,280.21,"그 온기가 뒤통수로 번지며 마룻바닥에 닿아 있는 머리의 무게가 느껴집니다."],[287.31,292.1,"머리를 들고 있던 힘을 이제 바닥에 모두 맡깁니다."],[292.77,295.55,"온기가 이마로 내려옵니다."],[302.66,307.42,"하루 종일 미간에 모여 있던 힘이 부드럽게 펴집니다."],[313.38,317.98,"눈썹이 느슨해지고 눈꺼풀이 무거워집니다."],[318.74,321.05,"눈동자도 쉬어갑니다."],[328.16,331.27,"아무것도 보지 않아도 되는 시간입니다."],[337.27,342.02,"볼이 풀리고 콧방울과 입가가 느슨해집니다."],[349.12,354.93,"윗니와 아랫니 사이에 작은 틈이 생기도록 턱을 툭 내려놓습니다."],[360.92,364.49,"혀가 입안에서 편안히 가라앉습니다."],[372.71,379.13,"귀 주변과 관자놀이까지 얼굴 전체가 따뜻하고 고요해졌습니다."],[383.97,387.71,"이제 온기는 목을 타고 천천히 내려옵니다."],[394.8,399.61,"목 뒤의 단단함이 처마 끝 바람에 흩어지듯 풀립니다."],[406.71,411.95,"어깨가 귀에서 멀어지며 마룻바닥 쪽으로 툭, 내려앉습니다."],[420.16,424.69,"오늘 하루 어깨에 얹혀 있던 무게도 함께 내려놓습니다."],[425.47,428.06,"오른쪽 위팔이 무거워집니다."],[435.19,440.31,"팔꿈치, 아래팔, 손목까지 온기가 흘러갑니다."],[447.4,452.82,"오른손 손바닥이 따뜻해지고 손가락 하나하나가 풀립니다."],[453.5,456.11,"왼쪽 위팔도 무거워집니다."],[463.21,468.35,"팔꿈치, 아래팔, 손목까지 온기가 흘러갑니다."],[475.44,480.76,"왼쪽 손바닥이 따뜻해지고 손가락 하나하나가 풀립니다."],[489.0,492.76,"두 손은 이제 아무것도 쥐지 않아도 됩니다."],[493.5,495.67,"이제 가슴입니다."],[503.9,509.7,"숨을 쉴 때마다 가슴이 아주 조금 오르내리는 것을 그저 바라봅니다."],[510.38,513.37,"등이 마룻바닥에 넓게 닿습니다."],[521.59,526.07,"날개뼈 사이의 긴장이 나뭇결 속으로 스며 나갑니다."],[534.29,539.36,"척추 마디마디가 위에서부터 하나씩 바닥에 내려앉습니다."],[539.97,543.7,"배가 부드럽게 부풀었다가 가라앉습니다."],[551.94,555.73,"배 속까지 따뜻하고 고요해집니다."],[563.97,569.23,"허리와 골반이 무거워지며 대청마루에 깊숙이 기댑니다."],[569.9,572.62,"오른쪽 허벅지가 무거워집니다."],[579.73,584.83,"무릎, 종아리를 따라 온기가 천천히 흘러내립니다."],[591.92,597.5,"오른쪽 발목과 발바닥, 발가락 끝까지 힘이 빠져나갑니다."],[598.14,600.79,"왼쪽 허벅지가 무거워집니다."],[607.89,612.87,"무릎, 종아리를 따라 온기가 천천히 흘러내립니다."],[621.09,626.58,"왼쪽 발목과 발바닥, 발가락 끝까지 힘이 빠져나갑니다."],[634.8,641.06,"이제 머리끝부터 발끝까지 온몸이 하나의 무거운 온기가 되었습니다."],[649.29,653.46,"마룻바닥과 몸의 경계가 조금씩 흐려집니다."],[654.12,657.49,"처마 밑에서 풍경이 한 번 더 울립니다."],[665.73,670.02,"그 소리가 당신의 몸 위를 지나 멀리 사라집니다."],[680.5,683.94,"이제 아무것도 하지 않아도 괜찮습니다."],[696.68,700.77,"호흡은 저절로 느리고 깊게 흘러갑니다."],[713.51,716.18,"바람이 다시 마당을 지나갑니다."],[731.18,736.21,"나뭇가지들이 사락사락 흔들리는 소리가 조금씩 멀어집니다."],[751.19,755.5,"풀벌레 소리도 저 먼 담장 너머로 물러납니다."],[771.62,776.14,"풍경 소리는 이제 꿈결처럼 아득하게 들립니다."],[792.27,795.7,"오늘의 일은 오늘 여기까지입니다."],[811.83,815.88,"대청마루는 당신을 단단히 받쳐 주고 있습니다."],[831.99,834.0,"이곳은 안전합니다."],[853.5,858.5,"은은한 빛이 포근한 이불처럼 당신을 감싸 안아 줍니다."],[874.62,876.42,"안녕히 주무세요."],[876.67,880.33,"참 아늑하고 평온한 시간입니다."]],"garden":[[2.06,5.38,"오늘 하루도 정말 고생 많았습니다."],[5.48,11.59,"하루 동안 짊어졌던 무거운 생각들을 잠시 물가에 내려놓습니다."],[17.21,21.41,"지금부터는 오직 당신이 쉬기 위한 시간입니다."],[27.05,29.57,"천천히 떠올려 봅니다."],[35.19,40.58,"시간이 멈춘 듯 고요한, 깊은 물속의 정원입니다."],[46.21,50.25,"이곳에서는 숨 쉬는 것을 걱정하지 않아도 됩니다."],[55.88,60.95,"물은 공기처럼 편안하게 당신을 받아들입니다."],[66.58,73.6,"체온과 꼭 같은 온화한 물이 비단처럼 부드럽게 온몸을 감쌉니다."],[79.21,85.92,"몸을 누르던 무게가 사라지고, 당신은 물속의 깃털처럼 가볍게 떠 있습니다."],[91.55,98.4,"아래를 내려다보면 고운 모래 위로 부드러운 수초들이 천천히 흔들리고 있습니다."],[104.01,106.69,"수초는 서두르지 않습니다."],[112.31,118.19,"물의 흐름을 따라 느릿하게 이쪽으로, 또 저쪽으로 기웁니다."],[123.8,130.49,"위를 올려다보면 아주 먼 수면 위로 은은한 빛이 일렁이며 내려옵니다."],[136.1,141.43,"빛은 물결에 부서져 정원 바닥에 부드러운 무늬를 그립니다."],[147.05,151.91,"어디선가 작은 물방울 하나가 톡, 하고 떠오릅니다."],[157.52,161.84,"물속의 소리는 모두 먹먹하고 둥글게 들립니다."],[167.46,171.05,"바깥의 소음은 이곳까지 닿지 않습니다."],[176.65,181.53,"작은 물고기 몇 마리가 당신 곁을 천천히 지나갑니다."],[187.15,193.55,"이곳은 오직 당신만을 위해 마련된, 비밀스럽고 안전한 정원입니다."],[199.17,203.82,"물결이 당신을 아주 조금씩 앞뒤로 흔들어 줍니다."],[209.44,216.45,"마음속을 어지럽히던 생각들이 작은 기포가 되어 수면 쪽으로 천천히 떠오릅니다."],[222.06,226.02,"그리고 저 위에서 조용히 사라집니다."],[238.81,242.03,"이제 두 눈을 편안히 감습니다."],[247.66,253.59,"수중 정원의 느릿한 흐름에 맞춰, 잠으로 가는 호흡을 함께 해 보겠습니다."],[259.2,261.37,"넷에 들이마시고,"],[266.98,272.7,"일곱을 머금고, 여덟에 걸쳐 길게 내쉬는 호흡입니다."],[278.32,281.09,"숫자는 세지 않아도 괜찮습니다."],[286.72,290.07,"제 목소리를 따라 숨만 쉬면 됩니다."],[295.69,302.44,"혹시 숨이 답답하거나 어지럽게 느껴지면, 언제든 편안한 호흡으로 돌아와도 괜찮습니다."],[308.05,314.24,"먼저 입으로, 남은 숨을 후우, 하고 모두 내보냅니다."],[318.44,321.06,"코로 조용히 마십니다."],[324.25,326.34,"숨을 머금습니다."],[332.55,335.15,"입으로 길게 내쉽니다."],[342.36,345.11,"다시, 코로 마십니다."],[348.31,350.08,"머금습니다."],[356.35,360.02,"후우… 길게 내쉽니다."],[367.23,368.86,"마십니다."],[372.07,373.88,"머금습니다."],[380.09,381.69,"내쉽니다."],[388.86,391.76,"한 번 더 마십니다."],[394.95,396.64,"머금습니다."],[402.85,406.17,"천천히 끝까지 내쉽니다."],[413.38,417.76,"이제 호흡을 원래대로 자연스럽게 놓아둡니다."],[423.38,430.31,"방금 내쉰 숨이 작은 은빛 기포가 되어 입가에서 톡톡 떠오릅니다."],[435.92,441.91,"기포들은 수초 사이를 지나, 빛이 일렁이는 수면 쪽으로 천천히 올라갑니다."],[447.54,453.99,"그 안에는 오늘 하루의 조급함과 미처 내려놓지 못한 생각들이 담겨 있습니다."],[459.59,464.65,"당신은 그저 기포들이 멀어지는 것을 바라보기만 하면 됩니다."],[470.27,476.82,"가슴 안쪽이 따뜻하게 넓어지고, 어깨가 물결 속으로 스르르 풀립니다."],[482.44,487.45,"심장도 조금씩 느리고 둥근 박자로 뛰고 있습니다."],[493.08,496.53,"다시 한번, 네 번의 호흡을 함께합니다."],[499.76,501.38,"마십니다."],[504.57,506.33,"머금습니다."],[512.55,514.15,"내쉽니다."],[521.28,522.9,"마십니다."],[526.09,527.89,"머금습니다."],[534.08,535.68,"내쉽니다."],[542.81,544.43,"마십니다."],[547.62,549.44,"머금습니다."],[555.64,557.24,"내쉽니다."],[564.37,567.25,"마지막으로, 마십니다."],[570.45,572.15,"머금습니다."],[578.35,581.53,"아주 길게 내쉽니다."],[588.72,592.71,"이제 호흡을 애써 조율하지 않아도 괜찮습니다."],[599.41,603.4,"몸이 이 느린 리듬을 이미 기억하고 있습니다."],[610.09,615.78,"척추와 골반, 양다리의 무게가 물속에 포근히 녹아듭니다."],[622.49,627.71,"손끝과 발끝이 물과 하나가 되어 몸의 경계가 흐려집니다."],[634.41,638.83,"물결이 다시 한번 당신을 부드럽게 흔들어 줍니다."],[645.53,651.97,"당신은 이제 아무 무게도 없이, 정원 한가운데 고요히 떠 있습니다."],[658.66,663.33,"기포 하나가 마지막으로 수면을 향해 천천히 떠오릅니다."],[670.03,673.39,"이제 아무것도 하지 않아도 괜찮습니다."],[682.59,687.08,"먹먹한 물소리가 당신을 둥글게 감싸고 있습니다."],[698.29,701.15,"수초들이 느릿하게 흔들립니다."],[712.34,716.27,"작은 물방울 소리가 조금씩 멀어집니다."],[729.47,735.44,"수면 위의 은은한 빛도 더 깊고 포근한 어둠 속으로 녹아듭니다."],[748.64,752.55,"물결이 아주 느리게 당신을 흔들어 줍니다."],[766.75,771.67,"정원 바닥의 고운 모래가 당신을 조용히 받쳐 줍니다."],[785.86,789.15,"오늘의 일은 오늘 여기까지입니다."],[803.34,805.65,"이곳은 안전합니다."],[819.84,824.16,"머릿속의 마지막 불빛이 차분하게 꺼져 갑니다."],[838.36,843.51,"당신은 천천히 깊은 잠의 정원으로 가라앉습니다."],[860.71,862.57,"안녕히 주무세요."],[876.76,880.56,"아주 포근하고 평온한 시간입니다."]],"lighthouse":[[2.04,5.5,"오늘 하루도 정말 고생 많았습니다."],[6.13,12.5,"모든 소음과 복잡한 생각들을 저 멀리 육지에 두고 옵니다."],[18.08,22.43,"지금부터는 오직 당신이 쉬기 위한 시간입니다."],[28.0,30.48,"천천히 떠올려 봅니다."],[36.06,41.04,"고요한 바다 한가운데 우뚝 선 하얀 등대입니다."],[46.61,49.74,"당신은 등대 꼭대기 바로 아래,"],[49.92,52.94,"작고 둥근 방에 누워 있습니다."],[58.52,62.25,"두꺼운 돌벽이 방을 둥글게 감싸고,"],[62.38,66.15,"바깥의 바람은 이 안까지 들어오지 못합니다."],[71.73,77.62,"방 안에는 은은한 램프 하나가 따뜻한 주황빛으로 켜져 있습니다."],[83.19,86.41,"부드러운 이불이 어깨까지 덮여 있고,"],[86.53,90.52,"베개는 머리를 꼭 알맞게 받쳐 줍니다."],[96.1,101.62,"둥근 창문 너머로는 끝없이 펼쳐진 고요한 바다가 보입니다."],[107.19,114.03,"은은한 빛이 물결 위에 길게 내려앉아 반짝이는 윤슬을 만들고 있습니다."],[119.62,122.63,"그리고 파도 소리가 들립니다."],[128.2,132.07,"밀려왔다가, 천천히 물러가는 소리."],[137.64,139.7,"다시 밀려왔다가,"],[139.85,142.3,"천천히 물러가는 소리."],[147.87,150.23,"파도는 서두르지 않습니다."],[150.63,154.96,"언제나 같은 박자로 오고, 또 갑니다."],[160.55,166.89,"머리 위에서는 등대의 큰 불빛이 바다를 향해 천천히 돌고 있습니다."],[172.47,177.87,"그 빛은 길을 잃은 배들에게 이곳이 안전하다고 알려 줍니다."],[183.46,187.71,"지금 그 빛은 당신을 위해서도 켜져 있습니다."],[193.27,198.44,"파도의 박자를 따라 당신의 호흡도 조금씩 느려집니다."],[204.02,207.58,"이제 두 눈을 편안히 감습니다."],[213.17,216.27,"지금부터 열에서 하나까지"],[216.4,220.21,"아주 천천히 숫자를 세어 내려가겠습니다."],[225.79,231.34,"파도가 한 번 밀려왔다 물러갈 때마다 숫자가 하나씩 줄어듭니다."],[236.91,244.93,"그리고 숫자가 하나 줄어들 때마다 등대의 불빛도 한 단계씩 부드럽게 낮아집니다."],[250.5,256.19,"불빛이 낮아질수록 당신은 조금 더 깊은 쉼 속으로 내려갑니다."],[261.75,264.29,"숫자를 놓쳐도 괜찮습니다."],[264.83,269.22,"그저 파도 소리와 제 목소리를 따라오면 됩니다."],[274.79,276.39,"열."],[281.25,285.82,"첫 번째 파도가 밀려왔다가 천천히 물러납니다."],[291.03,295.08,"등대의 불빛이 아주 조금 부드러워집니다."],[300.28,305.19,"이마와 눈가에 남아 있던 힘이 파도를 따라 빠져나갑니다."],[314.4,316.0,"아홉."],[320.91,324.53,"두 번째 파도가 모래를 쓸며 물러납니다."],[329.75,332.54,"불빛이 한 단계 더 낮아집니다."],[337.75,342.61,"턱과 입가가 느슨해지고, 혀가 편안히 가라앉습니다."],[351.81,353.41,"여덟."],[358.29,360.77,"세 번째 파도가 밀려옵니다."],[365.97,370.18,"불빛이 바다 위로 길게 번지며 은은해집니다."],[375.39,380.28,"목과 어깨가 베개와 이불 속으로 툭 내려앉습니다."],[389.48,391.08,"일곱."],[395.85,399.05,"네 번째 파도가 천천히 물러납니다."],[404.25,408.37,"등대의 불빛이 이제 촛불처럼 부드럽습니다."],[413.58,417.77,"두 팔이 무거워지고, 손끝까지 따뜻해집니다."],[426.97,428.57,"여섯."],[433.33,435.14,"다섯 번째 파도."],[435.91,438.73,"불빛이 한 단계 더 낮아집니다."],[443.93,447.97,"가슴이 넓어지고 숨이 저절로 길어집니다."],[457.19,458.79,"다섯."],[463.54,467.18,"여섯 번째 파도가 밀려왔다가 물러납니다."],[472.39,476.35,"불빛은 이제 먼 등불만큼 희미합니다."],[481.56,486.64,"배와 허리가 풀리며 몸 전체가 이불 속으로 가라앉습니다."],[495.84,497.44,"넷."],[502.08,503.89,"일곱 번째 파도."],[504.44,506.62,"불빛이 더 작아집니다."],[511.83,516.33,"두 다리가 무거워지고 발끝까지 힘이 빠져나갑니다."],[525.54,527.14,"셋."],[531.83,535.52,"여덟 번째 파도가 아주 멀리서 들려옵니다."],[540.72,544.78,"불빛이 이제 작은 별 하나만큼 남았습니다."],[549.99,554.51,"머릿속의 생각들이 파도와 함께 멀리 쓸려 갑니다."],[563.71,565.31,"둘."],[570.12,571.9,"아홉 번째 파도."],[577.09,580.09,"불빛이 거의 보이지 않습니다."],[585.29,588.25,"이제 아무것도 붙잡지 않아도 됩니다."],[597.47,599.07,"하나."],[603.89,608.9,"마지막 파도가 밀려왔다가 아주 천천히 물러납니다."],[614.1,617.65,"등대의 불빛이 조용히 꺼집니다."],[628.86,633.98,"방 안에는 이제 부드러운 어둠과 파도 소리만 남았습니다."],[641.2,643.72,"그 어둠은 무겁지 않습니다."],[650.91,655.1,"따뜻한 이불처럼 당신을 포근하게 덮어 줍니다."],[662.3,666.66,"등대의 두꺼운 벽이 언제나 당신을 지켜 줍니다."],[675.86,678.91,"이제 아무것도 하지 않아도 괜찮습니다."],[688.11,690.11,"파도가 밀려옵니다."],[701.31,703.62,"그리고 물러갑니다."],[714.82,717.98,"파도 소리가 조금씩 멀어집니다."],[731.18,735.52,"창밖의 윤슬도 고요한 바다 속으로 녹아듭니다."],[748.73,752.84,"바람이 등대 바깥을 부드럽게 감싸고 돕니다."],[767.05,770.24,"오늘의 일은 오늘 여기까지입니다."],[784.43,786.4,"이곳은 안전합니다."],[800.6,805.89,"생각도, 형태도 저 먼 수평선 너머로 스러집니다."],[820.09,825.8,"파도는 당신이 잠든 동안 내내 같은 박자로 당신 곁에 머뭅니다."],[840.0,844.3,"당신은 천천히 깊은 잠의 바다로 내려갑니다."],[861.51,863.11,"잘 자요."],[877.17,880.7,"아주 포근하고 평온한 시간입니다."]],"forest":[[2.06,5.58,"오늘 하루도 정말 고생 많았습니다."],[9.22,15.21,"바쁜 소음과 복잡했던 마음을 모두 숲 밖에 두고 옵니다."],[19.94,24.27,"지금부터는 오직 당신이 쉬기 위한 시간입니다."],[29.38,31.78,"천천히 떠올려 봅니다."],[36.51,40.86,"소나기가 지나가는 깊고 푸른 숲입니다."],[45.61,50.62,"숲 한가운데에는 나무로 지은 작은 쉼터가 있습니다."],[55.35,60.28,"당신은 그 안, 폭신한 이불 위에 편안히 누워 있습니다."],[60.38,67.06,"지붕은 넓고 튼튼해서 빗방울은 한 방울도 당신에게 닿지 않습니다."],[72.92,78.72,"쉼터 바깥에서는 빗방울이 넓은 잎을 토닥토닥 두드리고 있습니다."],[84.56,91.44,"큰 잎에 떨어지는 빗소리는 둥글고, 작은 잎에 떨어지는 빗소리는 가볍습니다."],[97.28,100.28,"지붕 끝에 모인 빗물이 똑,"],[100.44,103.6,"똑, 천천히 떨어집니다."],[109.44,116.27,"싱그러운 흙 냄새와 젖은 나무 향이 숨을 쉴 때마다 가슴속으로 스며듭니다."],[122.13,124.97,"공기는 시원하고 맑습니다."],[130.81,134.89,"답답했던 가슴이 조금씩 가벼워집니다."],[140.72,145.99,"저 멀리 숲 안쪽에서 작은 새 한 마리가 짧게 지저귑니다."],[151.83,157.03,"빗줄기는 쉼터를 비켜 가며 숲 전체를 부드럽게 적십니다."],[162.87,167.89,"넓은 잎들은 빗물을 받아 더 짙은 초록빛으로 반짝입니다."],[173.74,179.75,"이곳은 그 누구의 방해도 받지 않는, 당신만을 위한 안식처입니다."],[186.72,192.56,"빗소리의 일정한 리듬이 바깥의 모든 소리를 부드럽게 덮어 줍니다."],[199.51,203.69,"당신은 이제 이 숲의 고요 속에 머뭅니다."],[215.91,218.96,"이제 두 눈을 편안히 감습니다."],[219.13,222.5,"지금부터 알아차리기를 해 보겠습니다."],[222.81,229.59,"무언가를 바꾸거나 없애려는 것이 아니라, 그저 무엇이 지나가는지 바라보는 연습입니다."],[229.92,235.03,"무언가가 느껴지면 마음속으로 조용히 이름만 붙여 줍니다."],[235.41,237.76,"소리가 들리면, 소리."],[243.6,246.6,"몸에 무언가 느껴지면, 느낌."],[246.89,249.58,"생각이 떠오르면, 생각."],[255.42,262.03,"이름을 붙인 다음에는 넓은 잎에서 빗물이 미끄러져 내리듯 그대로 흘려보냅니다."],[267.88,273.79,"잘하려고 애쓰지 않아도 괜찮습니다. 여기에는 틀린 것이 없습니다."],[278.54,281.13,"먼저 귀를 열어 봅니다."],[291.4,294.58,"넓은 잎을 두드리는 빗소리가 들립니다."],[294.75,297.77,"마음속으로 조용히, 소리."],[308.03,312.62,"지붕 끝에서 뚝 떨어지는 물방울 소리."],[322.88,326.88,"멀리서 들리는 작은 새의 지저귐, 소리."],[337.14,342.1,"빗소리가 조금 세졌다가 다시 잦아듭니다. 소리."],[354.58,360.51,"소리는 들려왔다가 저절로 사라집니다. 붙잡지 않아도 됩니다."],[365.24,368.26,"이제 주의를 몸으로 가져옵니다."],[378.52,382.7,"이불이 등에 닿는 느낌이 있습니다. 느낌."],[392.98,397.7,"시원한 공기가 콧속으로 들어오는 느낌, 느낌."],[410.18,415.79,"어딘가 뻐근하거나 간지러운 곳이 있다면, 그것도 그저 느낌."],[428.25,430.87,"고치려 하지 않고 바라봅니다."],[431.07,436.56,"느낌도 빗소리처럼 왔다가, 머물다가, 지나갑니다."],[441.31,444.92,"이제 마음속을 가만히 들여다봅니다."],[455.19,461.73,"어쩌면 오늘 있었던 일이 떠오를지도 모릅니다. 그러면 조용히, 생각."],[472.01,476.14,"내일 해야 할 일이 떠오른다면, 그것도 생각."],[476.28,483.23,"걱정이 떠오른다면 '걱정'이라고 불러도 좋습니다. 그리고 역시 흘려보냅니다."],[495.73,502.83,"생각에 이름을 붙이는 순간, 당신은 생각 속에 있지 않고 생각을 바라보는 자리에 있습니다."],[510.88,515.76,"그 생각을 넓은 나뭇잎 위에 가만히 올려놓습니다."],[521.6,529.29,"빗방울이 넓은 잎을 톡 두드리면, 생각은 빗물과 함께 미끄러져 숲의 흙 속으로 스며듭니다."],[541.78,550.02,"또 다른 생각이 찾아와도 괜찮습니다. '아, 생각이 왔구나.' 그리고 다시 넓은 잎 위에."],[562.51,568.95,"생각을 따라 한참 멀리 가 있었다는 것을 알아차렸다면, 그것도 아주 잘한 것입니다."],[569.1,572.11,"그저 다시 빗소리로 돌아옵니다."],[584.59,589.99,"빗소리는 늘 여기 있습니다. 언제든 돌아올 수 있는 자리입니다."],[605.8,610.31,"이제 이름 붙이는 일도 조용히 내려놓습니다."],[618.37,625.0,"소리도, 느낌도, 생각도 빗물처럼 저절로 흘러가도록 둡니다."],[635.27,639.72,"당신은 그저 비 내리는 숲속 쉼터에 누워 있습니다."],[652.21,655.33,"이제 아무것도 하지 않아도 괜찮습니다."],[665.6,669.88,"빗방울이 넓은 잎을 토닥토닥 두드립니다."],[682.36,686.25,"지붕 끝에서 물방울이 뚝 떨어집니다."],[698.75,701.98,"빗소리가 조금씩 멀어집니다."],[716.68,721.02,"숲새 지저귐도 숲 깊은 곳으로 물러납니다."],[735.73,740.38,"싱그러운 흙 냄새가 당신을 포근하게 감쌉니다."],[756.2,759.35,"오늘의 일은 오늘 여기까지입니다."],[775.14,777.21,"이곳은 안전합니다."],[793.02,797.8,"쉼터의 지붕이 당신이 잠든 동안 내내 지켜 줍니다."],[813.6,818.08,"머릿속의 마지막 불빛이 차분하게 꺼져 갑니다."],[833.88,838.39,"당신은 천천히 깊은 잠의 숲으로 들어갑니다."],[857.52,859.43,"안녕히 주무세요."],[875.22,878.84,"아주 포근하고 청량한 시간입니다."]]};
+</script>
+
+<script>
+/* =========================================================
+   3. 데이터 저장 (데모 모드 / 구글 시트 모드)
+   ========================================================= */
+const Store = (() => {
+  const mem = { users: {}, logs: [], bookings: [], gifts: [] };
+  const online = () => !!CONFIG.serverUrl;
+  async function call(action, data) {
+    const res = await fetch(CONFIG.serverUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, ...data }) });
+    const json = await res.json();
+    if (json.error) throw new Error(json.error);
+    return json;
+  }
+  // 객실 번호: 체크인한 순서대로 701, 702, 703 … 799, 다음은 7100, 7101 … (항상 7로 시작)
+  const roomNo = n => '7' + String(n).padStart(2, '0');
+  const newCode = () => { const c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < 6; i++) s += c[Math.floor(Math.random() * c.length)]; return s; };
+  return {
+    // 같은 전화번호로 다시 신청하면 새로 만들지 않고 기존 객실을 돌려줍니다 → { code, existing }
+    async register(u) {
+      if (online()) return call('register', { user: u });
+      const old = Object.values(mem.users).find(x => x.phone === u.phone);
+      if (old) return { code: old.code, existing: true };
+      const code = newCode(), room = roomNo(Object.keys(mem.users).length + 1);
+      mem.users[code] = { ...u, code, room, createdAt: new Date().toISOString() }; return { code, existing: false };
+    },
+    // 전화번호로 내 객실 찾기 → 코드 (없으면 null)
+    async findByPhone(phone) {
+      if (online()) return (await call('findByPhone', { phone })).code || null;
+      const u = Object.values(mem.users).find(x => x.phone === phone); return u ? u.code : null;
+    },
+    async getUser(code) {
+      if (online()) return (await call('get', { code })).data;
+      const u = mem.users[code]; if (!u) return null;
+      return { user: u, logs: mem.logs.filter(l => l.code === code), bookings: mem.bookings.filter(b => b.code === code), gift: mem.gifts.find(g => g.code === code) || null };
+    },
+    async log(code, kind, date, scene) {
+      if (online()) return call('log', { code, kind, date, scene });
+      const mine = mem.logs.filter(l => l.code === code && l.date === date);
+      if (!mine.some(l => l.kind === kind) && mine.length < CONFIG.dailyLimit) mem.logs.push({ code, kind, date, scene, at: new Date().toISOString() });
+    },
+    async slotCounts() {
+      if (online()) return (await call('slots', {})).counts;
+      const c = {}; mem.bookings.forEach(b => c[b.slot] = (c[b.slot] || 0) + 1); return c;
+    },
+    async book(code, slot, on) {
+      if (online()) return call('book', { code, slot, on });
+      const i = mem.bookings.findIndex(b => b.code === code && b.slot === slot);
+      if (on && i < 0) { const n = mem.bookings.filter(b => b.slot === slot).length; if (n >= CONFIG.stretch.capacity) throw new Error('마감되었습니다'); mem.bookings.push({ code, slot }); }
+      if (!on && i >= 0) mem.bookings.splice(i, 1);
+    },
+    async chooseGift(code, gift) {
+      if (online()) return call('gift', { code, gift });
+      if (!mem.gifts.some(g => g.code === code)) mem.gifts.push({ code, gift, at: new Date().toISOString() });
+    }
+  };
+})();
+</script>
+
+<script>
+/* =========================================================
+   4. 움직이는 풍경 (슬립노크 앱의 그림 코드 그대로)
+   ========================================================= */
+const ENGINE = (() => {
+const W=1600,H=900,LOOP=30,TAU=Math.PI*2;
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const s=(t,p,ph=0)=>Math.sin(TAU*t/p+ph);     // every period p divides 30 so the loop is seamless
+const fr=x=>x-Math.floor(x);
+let seed=1;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const pick=a=>a[Math.floor(rnd()*a.length)];
+function glow(x,y,r,c,a){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${c},${a})`);g.addColorStop(1,`rgba(${c},0)`);ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);}
+function lin(y0,y1,stops){const g=ctx.createLinearGradient(0,y0,0,y1);stops.forEach(([o,c])=>g.addColorStop(o,c));return g;}
+function vignette(a){const g=ctx.createRadialGradient(W/2,H*.55,H*.35,W/2,H*.55,H*1.05);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${a})`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);}
+
+/* ---------- 1. 한옥 대청마루 ---------- */
+function makeHanok(){
+  seed=7;
+  const flies=Array.from({length:16},()=>({x:200+rnd()*1200,y:470+rnd()*170,ax:30+rnd()*70,ay:12+rnd()*30,
+    kx:1+Math.floor(rnd()*2),ky:1+Math.floor(rnd()*3),p:rnd()*TAU,q:rnd()*TAU,pp:pick([5,6,10,15]),r:2+rnd()*1.6}));
+  const stars=Array.from({length:40},()=>({x:rnd()*W,y:20+rnd()*300,a:.15+rnd()*.35,p:pick([5,6,10,15]),ph:rnd()*TAU}));
+  const blades=Array.from({length:150},(_,i)=>({x:i*(W/150)+rnd()*8,h:16+rnd()*30,ph:rnd()*TAU}));
+  function tree(cx,base,sc,t,col){const sway=4*s(t,15)+2*s(t,6,1);ctx.fillStyle=col;ctx.fillRect(cx-8*sc,base-120*sc,16*sc,120*sc);
+    [[0,-170,90],[-60,-140,70],[60,-145,72],[-25,-215,62],[35,-205,58]].forEach(([dx,dy,r],i)=>{ctx.beginPath();ctx.arc(cx+(dx+sway*(1+i*.2))*sc,base+dy*sc,r*sc,0,TAU);ctx.fill();});}
+  return function(t){
+    ctx.fillStyle=lin(0,600,[[0,'#0f0b07'],[.6,'#24190f'],[1,'#4a3220']]);ctx.fillRect(0,0,W,H);
+    stars.forEach(st=>{ctx.fillStyle=`rgba(255,236,200,${st.a*(.7+.3*s(t,st.p,st.ph))})`;ctx.fillRect(st.x,st.y,2,2);});
+    ctx.fillStyle='#1c140c';ctx.beginPath();ctx.moveTo(0,520);for(let x=0;x<=W;x+=40)ctx.lineTo(x,500-40*Math.sin(x/260)-25*Math.sin(x/97));ctx.lineTo(W,600);ctx.lineTo(0,600);ctx.fill();
+    tree(330,560,1.05,t,'#17110a');tree(1260,560,1.2,t+3,'#17110a');tree(980,560,.8,t+7,'#1a130b');
+    ctx.fillStyle='#2e2217';ctx.fillRect(0,540,W,70);ctx.fillStyle='#16110b';ctx.fillRect(0,528,W,16);
+    for(let x=0;x<W;x+=22){ctx.beginPath();ctx.arc(x+11,530,11,Math.PI,0);ctx.fill();}
+    ctx.fillStyle=lin(600,700,[[0,'#2a1f13'],[1,'#1d150c']]);ctx.fillRect(0,605,W,100);
+    ctx.strokeStyle='#33402a';ctx.lineWidth=2.2;
+    blades.forEach(b=>{const w=5*s(t,6,b.ph)+3*s(t,15,b.x/200);ctx.beginPath();ctx.moveTo(b.x,700);ctx.quadraticCurveTo(b.x+w*.4,700-b.h*.6,b.x+w,700-b.h);ctx.stroke();});
+    flies.forEach(f=>{const x=f.x+f.ax*Math.sin(TAU*t/LOOP*f.kx+f.p),y=f.y+f.ay*Math.sin(TAU*t/LOOP*f.ky+f.q);
+      const a=.35+.45*Math.max(0,s(t,f.pp,f.p));glow(x,y,26,'255,226,122',a*.35);ctx.fillStyle=`rgba(255,240,170,${a})`;ctx.beginPath();ctx.arc(x,y,f.r,0,TAU);ctx.fill();});
+    ctx.fillStyle=lin(700,H,[[0,'#5b3b22'],[1,'#2e1d10']]);ctx.fillRect(0,700,W,H-700);
+    ctx.strokeStyle='rgba(20,12,6,.55)';ctx.lineWidth=2;for(let i=-12;i<=12;i++){ctx.beginPath();ctx.moveTo(800+i*40,700);ctx.lineTo(800+i*150,H);ctx.stroke();}
+    ctx.fillStyle='#3a2414';ctx.fillRect(0,694,W,12);
+    [150,1390].forEach(x=>{ctx.fillStyle='#3b2616';ctx.fillRect(x,150,62,550);ctx.fillStyle='rgba(255,200,130,.08)';ctx.fillRect(x+44,150,10,550);ctx.fillStyle='#2a1a0e';ctx.fillRect(x-10,690,82,14);});
+    ctx.fillStyle='#2f1d10';ctx.fillRect(0,128,W,34);ctx.strokeStyle='#24160b';ctx.lineWidth=7;
+    for(let x=-10;x<W+20;x+=46){ctx.beginPath();ctx.moveTo(x,128);ctx.lineTo(x+8,70);ctx.stroke();}
+    ctx.fillStyle='#120c07';ctx.beginPath();ctx.moveTo(-40,40);ctx.quadraticCurveTo(W/2,110,W+40,40);ctx.lineTo(W+40,0);ctx.lineTo(-40,0);ctx.fill();
+    ctx.fillStyle='#0c0804';for(let x=-20;x<W+40;x+=30){const y=40+70*(1-Math.pow((x-W/2)/(W/2+40),2))*.98;ctx.beginPath();ctx.arc(x,y-4,12,0,Math.PI);ctx.fill();}
+    const lx=800,top=162,len=150,th=.045*s(t,6)+.012*s(t,10,1);const bx=lx+Math.sin(th)*len,by=top+Math.cos(th)*len;
+    const fl=.9+.06*s(t,1.5)+.04*s(t,2.5,1);
+    glow(bx,by+30,360,'255,180,90',.22*fl);glow(bx,by+30,140,'255,200,110',.35*fl);
+    ctx.save();ctx.globalAlpha=.11*fl;ctx.fillStyle='#ffb35c';ctx.beginPath();ctx.ellipse(bx,780,180,26,0,0,TAU);ctx.fill();ctx.restore();
+    ctx.strokeStyle='#1a1008';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(lx,top);ctx.lineTo(bx,by);ctx.stroke();
+    ctx.save();ctx.translate(bx,by);ctx.rotate(-th);ctx.fillStyle='#2a1a0e';ctx.fillRect(-26,-6,52,10);ctx.fillRect(-26,66,52,10);
+    let g=ctx.createLinearGradient(-30,0,30,0);g.addColorStop(0,'#d9893a');g.addColorStop(.5,`rgba(255,${Math.round(214*fl)},140,1)`);g.addColorStop(1,'#d9893a');
+    ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(0,35,34,34,0,0,TAU);ctx.fill();
+    ctx.strokeStyle='rgba(120,60,20,.5)';ctx.lineWidth=1.5;[-18,0,18].forEach(dx=>{ctx.beginPath();ctx.ellipse(0,35,Math.abs(dx)+.5,34,0,0,TAU);ctx.stroke();});
+    ctx.fillStyle='#2a1a0e';ctx.fillRect(-2,76,4,22);ctx.restore();
+    const env=Math.pow(Math.max(0,s(t,15,-1.2)),3),ca=.16*env*s(t,1.5)+.01*s(t,5),cx=330,cy=150;
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(ca);ctx.strokeStyle='#1a1008';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-20);ctx.lineTo(0,0);ctx.stroke();
+    ctx.fillStyle='#7a5a2a';ctx.beginPath();ctx.moveTo(-16,30);ctx.quadraticCurveTo(-16,0,0,0);ctx.quadraticCurveTo(16,0,16,30);ctx.closePath();ctx.fill();
+    ctx.fillStyle='rgba(255,220,150,.25)';ctx.fillRect(4,6,4,20);ctx.rotate(ca*1.4);ctx.strokeStyle='#6a4a26';ctx.beginPath();ctx.moveTo(0,30);ctx.lineTo(0,62);ctx.stroke();
+    ctx.fillStyle='#8a6a32';ctx.beginPath();ctx.moveTo(0,62);ctx.lineTo(10,76);ctx.lineTo(0,90);ctx.lineTo(-10,76);ctx.closePath();ctx.fill();ctx.restore();
+    glow(cx,cy+20,60,'255,200,120',.05+.08*env);
+    vignette(.65);
+  };
+}
+
+/* ---------- 2. 수중 정원 ---------- */
+function makeGarden(){
+  seed=11;
+  const weeds=Array.from({length:24},(_,i)=>({x:20+i*68+rnd()*30,h:200+rnd()*300,w:9+rnd()*8,ph:rnd()*TAU,c:pick(['#24564a','#2f6a5b','#3b7466','#1f4a40'])}));
+  const bubbles=Array.from({length:46},()=>({x:80+rnd()*1440,P:pick([6,10,15]),o:rnd(),r:2.5+rnd()*6,R:450+rnd()*400,ph:rnd()*TAU}));
+  const snow=Array.from({length:80},()=>({x:rnd()*W,y:rnd()*H,o:rnd(),a:.08+rnd()*.2,P:pick([15,30])}));
+  const rays=Array.from({length:6},(_,i)=>({x:180+i*250+rnd()*80,w:60+rnd()*70,P:pick([10,15]),ph:rnd()*TAU}));
+  const rocks=[[150,830,170,70],[520,850,120,50],[1180,835,200,80],[1450,855,140,55],[880,860,90,40]];
+  const fish=[{y:330,o:.1,sc:1},{y:430,o:.55,sc:.7},{y:260,o:.8,sc:.55}];
+  return function(t){
+    ctx.fillStyle=lin(0,H,[[0,'#3f7f78'],[.35,'#1f5552'],[.75,'#0f302f'],[1,'#081a1a']]);ctx.fillRect(0,0,W,H);
+    // light rays
+    rays.forEach(r=>{const a=.07+.05*s(t,r.P,r.ph),d=40*s(t,15,r.ph);
+      const g=ctx.createLinearGradient(0,0,0,760);g.addColorStop(0,`rgba(225,255,240,${a})`);g.addColorStop(1,'rgba(225,255,240,0)');
+      ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(r.x-r.w/2,0);ctx.lineTo(r.x+r.w/2,0);ctx.lineTo(r.x+r.w*1.4+d,760);ctx.lineTo(r.x-r.w*.9+d,760);ctx.fill();});
+    // surface shimmer
+    ctx.lineWidth=2;for(let i=0;i<5;i++){ctx.strokeStyle=`rgba(230,255,245,${.10-i*.016})`;ctx.beginPath();
+      for(let x=0;x<=W;x+=20){const y=14+i*16+5*Math.sin(x/70+TAU*t/6+i)+3*Math.sin(x/31-TAU*t/10);x?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();}
+    // marine snow
+    snow.forEach(p=>{const y=fr(p.y/H+t/30+p.o)*H;ctx.fillStyle=`rgba(220,245,235,${p.a})`;ctx.fillRect(p.x+6*s(t,10,p.o*6),y,2,2);});
+    // distant fish
+    fish.forEach(f=>{const x=-200+(W+400)*fr(t/30+f.o),y=f.y+10*s(t,10,f.o*6);ctx.save();ctx.translate(x,y);ctx.scale(f.sc,f.sc);ctx.fillStyle='rgba(12,40,40,.55)';
+      ctx.beginPath();ctx.ellipse(0,0,46,16,0,0,TAU);ctx.fill();const tw=6*s(t,1.5,f.o*9);ctx.beginPath();ctx.moveTo(-40,0);ctx.lineTo(-70,-16+tw);ctx.lineTo(-70,16+tw);ctx.fill();ctx.restore();});
+    // sand
+    ctx.fillStyle=lin(770,H,[[0,'#4f5a48'],[1,'#25291f']]);ctx.beginPath();ctx.moveTo(0,800);
+    for(let x=0;x<=W;x+=40)ctx.lineTo(x,790+12*Math.sin(x/180)+6*Math.sin(x/53));ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.fill();
+    ctx.strokeStyle='rgba(200,220,190,.07)';ctx.lineWidth=2;for(let i=0;i<5;i++){ctx.beginPath();for(let x=0;x<=W;x+=30){const y=820+i*18+4*Math.sin(x/40+i);x?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();}
+    // seaweed
+    ctx.lineCap='round';
+    weeds.forEach(w=>{ctx.strokeStyle=w.c;ctx.lineWidth=w.w;ctx.beginPath();const base=820,n=14;
+      for(let j=0;j<=n;j++){const f=j/n,y=base-w.h*f,x=w.x+(18*s(t,6,w.ph-f*2.2)+10*s(t,15,w.ph))*f*f;j?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();});
+    rocks.forEach(([x,y,rx,ry])=>{ctx.fillStyle='#13221f';ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,Math.PI,0);ctx.fill();});
+    // bubbles
+    bubbles.forEach(b=>{const k=fr(t/b.P+b.o),y=830-b.R*k,x=b.x+8*s(t,3,b.ph+k*6),a=.55*Math.min(1,k*5)*Math.min(1,(1-k)*4);
+      ctx.strokeStyle=`rgba(235,255,250,${a})`;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,b.r,0,TAU);ctx.stroke();
+      ctx.fillStyle=`rgba(235,255,250,${a*.5})`;ctx.beginPath();ctx.arc(x-b.r*.35,y-b.r*.35,b.r*.3,0,TAU);ctx.fill();});
+    vignette(.6);
+  };
+}
+
+/* ---------- 3. 바다의 등대 ---------- */
+function makeLighthouse(){
+  seed=23;
+  const stars=Array.from({length:70},()=>({x:rnd()*W,y:10+rnd()*420,a:.15+rnd()*.45,p:pick([5,6,10,15]),ph:rnd()*TAU}));
+  const clouds=Array.from({length:5},(_,i)=>({y:120+rnd()*240,o:i/5+rnd()*.1,w:220+rnd()*200,k:1}));
+  const glints=Array.from({length:40},()=>({y:615+Math.pow(rnd(),1.6)*270,w:20+rnd()*70,ph:rnd()*TAU,dx:(rnd()-.5)*60}));
+  const HX=1160,HY=205;
+  return function(t){
+    ctx.fillStyle=lin(0,610,[[0,'#0e1128'],[.55,'#25264a'],[.88,'#4b3a5c'],[1,'#7a5260']]);ctx.fillRect(0,0,W,H);
+    stars.forEach(st=>{ctx.fillStyle=`rgba(235,235,255,${st.a*(.6+.4*s(t,st.p,st.ph))})`;ctx.fillRect(st.x,st.y,2,2);});
+    clouds.forEach(c=>{const x=-400+(W+800)*fr(t/30*c.k+c.o);ctx.fillStyle='rgba(30,28,56,.55)';
+      [[0,0,1],[.35,-18,.7],[-.3,-10,.6],[.6,4,.5]].forEach(([dx,dy,sc])=>{ctx.beginPath();ctx.ellipse(x+dx*c.w,c.y+dy,c.w*.45*sc,32*sc+10,0,0,TAU);ctx.fill();});});
+    // sea
+    ctx.fillStyle=lin(605,H,[[0,'#26294a'],[.3,'#161a33'],[1,'#080a16']]);ctx.fillRect(0,605,W,H-605);
+    ctx.fillStyle='rgba(255,190,150,.18)';ctx.fillRect(0,604,W,2);
+    for(let i=0;i<16;i++){const y=612+i*i*1.15,amp=1.5+i*.5;ctx.strokeStyle=`rgba(160,175,230,${.05+i*.008})`;ctx.lineWidth=1+i*.12;ctx.beginPath();
+      for(let x=0;x<=W;x+=24){const yy=y+amp*Math.sin(x/(50+i*6)+TAU*t/6*(i%2?1:-1)+i)+amp*.6*Math.sin(x/23-TAU*t/10);x?ctx.lineTo(x,yy):ctx.moveTo(x,yy);}ctx.stroke();}
+    // beam
+    const phi=TAU*t/10;
+    [0,Math.PI].forEach(o=>{const c=Math.cos(phi+o),sn=Math.sin(phi+o),L=1100*c,a=.10+.10*Math.max(0,sn);
+      const g=ctx.createLinearGradient(HX,0,HX+L,0);g.addColorStop(0,`rgba(255,236,190,${a+.08})`);g.addColorStop(1,'rgba(255,236,190,0)');
+      ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(HX,HY-8);ctx.lineTo(HX+L,HY-60-Math.abs(L)*.03);ctx.lineTo(HX+L,HY+60+Math.abs(L)*.03);ctx.lineTo(HX,HY+8);ctx.fill();});
+    const flare=Math.pow(Math.max(0,Math.sin(phi)),6);
+    glow(HX,HY,90+160*flare,'255,230,170',.35+.5*flare);
+    // reflection column
+    glints.forEach(gl=>{const a=(.1+.25*Math.max(0,s(t,1.5,gl.ph)))*(.6+.6*flare);ctx.fillStyle=`rgba(255,215,150,${a})`;ctx.fillRect(HX-330+gl.dx*2-gl.w/2+6*s(t,3,gl.ph),gl.y,gl.w,2);});
+    // cliff
+    ctx.fillStyle='#0d0f1d';ctx.beginPath();ctx.moveTo(990,H);ctx.lineTo(1020,650);ctx.lineTo(1065,565);ctx.lineTo(1105,505);ctx.lineTo(1225,500);ctx.lineTo(1275,560);ctx.lineTo(1320,660);ctx.lineTo(1345,H);ctx.fill();
+    // foam at cliff base
+    for(let i=0;i<3;i++){const k=fr(t/5+i/3);ctx.strokeStyle=`rgba(220,225,250,${.25*(1-k)})`;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(1170,700+i*4,200+60*k,12+5*k,0,Math.PI*1.05,Math.PI*1.95);ctx.stroke();}
+    // tower
+    ctx.fillStyle='#e9e1d2';ctx.beginPath();ctx.moveTo(HX-46,505);ctx.lineTo(HX+46,505);ctx.lineTo(HX+28,250);ctx.lineTo(HX-28,250);ctx.fill();
+    ctx.fillStyle='#c4664d';[[440,470],[350,380],[265,290]].forEach(([a,b])=>{const wa=46-(505-a)*18/255,wb=46-(505-b)*18/255;ctx.beginPath();ctx.moveTo(HX-wb,b);ctx.lineTo(HX+wb,b);ctx.lineTo(HX+wa,a);ctx.lineTo(HX-wa,a);ctx.fill();});
+    ctx.fillStyle='rgba(20,22,40,.35)';ctx.beginPath();ctx.moveTo(HX+10,505);ctx.lineTo(HX+46,505);ctx.lineTo(HX+28,250);ctx.lineTo(HX+6,250);ctx.fill();
+    ctx.fillStyle='#2a2438';ctx.fillRect(HX-40,240,80,12);ctx.fillRect(HX-30,180,6,60);ctx.fillRect(HX+24,180,6,60);
+    ctx.fillStyle=`rgba(255,${Math.round(214+30*flare)},150,1)`;ctx.fillRect(HX-24,182,48,58);
+    ctx.fillStyle='#2a2438';ctx.beginPath();ctx.moveTo(HX-38,182);ctx.lineTo(HX,148);ctx.lineTo(HX+38,182);ctx.fill();ctx.fillRect(HX-2,138,4,12);
+    vignette(.55);
+  };
+}
+
+/* ---------- 4. 소나기 숲 ---------- */
+function makeForest(){
+  seed=41;
+  const drops=Array.from({length:320},()=>({x:rnd()*(W+200)-100,P:pick([1,1.5,2]),o:rnd(),l:28+rnd()*40,a:.12+rnd()*.22,z:rnd()}));
+  const ripples=Array.from({length:16},()=>({x:380+rnd()*840,y:800+rnd()*70,P:pick([2,3]),o:rnd(),R:30+rnd()*40}));
+  const trunks=Array.from({length:8},(_,i)=>({x:60+i*210+rnd()*90,w:22+rnd()*30,c:pick(['#18231b','#1c2a1f','#22321f']),ph:rnd()*TAU}));
+  const leaves=[{x:110,y:900,len:330,ang:-.95,c:'#3f6a37',ph:0,o:.1},{x:250,y:900,len:270,ang:-.55,c:'#52834a',ph:1.3,o:.45},
+    {x:1500,y:900,len:340,ang:-2.15,c:'#3f6a37',ph:2.1,o:.7},{x:1360,y:900,len:260,ang:-2.6,c:'#52834a',ph:.6,o:.25},{x:1590,y:760,len:220,ang:-2.85,c:'#477a40',ph:1.9,o:.85}];
+  function leaf(L,t){const k=fr(t/3+L.o),hit=.09*Math.exp(-k*5)*Math.sin(k*28),a=L.ang+.04*s(t,6,L.ph)+hit;
+    ctx.save();ctx.translate(L.x,L.y);ctx.rotate(a);const n=L.len;ctx.fillStyle=L.c;ctx.beginPath();ctx.moveTo(0,0);
+    ctx.quadraticCurveTo(n*.45,-n*.26,n,0);ctx.quadraticCurveTo(n*.45,n*.26,0,0);ctx.fill();
+    ctx.strokeStyle='rgba(20,40,20,.55)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(n*.95,0);ctx.stroke();
+    ctx.lineWidth=1.5;for(let i=1;i<6;i++){const x=n*i/6.5;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+n*.08,-n*.11*(1-i/7));ctx.moveTo(x,0);ctx.lineTo(x+n*.08,n*.11*(1-i/7));ctx.stroke();}
+    ctx.fillStyle='rgba(220,240,220,.18)';ctx.beginPath();ctx.ellipse(n*.35,-n*.05,n*.18,n*.03,0,0,TAU);ctx.fill();
+    if(k<.25){const sp=k/.25;ctx.fillStyle=`rgba(230,245,240,${.6*(1-sp)})`;for(let j=-2;j<=2;j++){ctx.beginPath();ctx.arc(n*.62+j*10*sp*2,-n*.08-26*sp+Math.abs(j)*8*sp*sp*3,2.2,0,TAU);ctx.fill();}}
+    ctx.restore();}
+  return function(t){
+    ctx.fillStyle=lin(0,H,[[0,'#3a4a40'],[.45,'#24332a'],[1,'#121a14']]);ctx.fillRect(0,0,W,H);
+    glow(W*.55,60,700,'210,225,210',.12);
+    // far layers
+    [['#2a3a2f',430,.5],['#22312a',500,.8],['#1b271f',580,1.1]].forEach(([c,y,sc],li)=>{ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(0,H);
+      for(let x=0;x<=W;x+=50){const yy=y-60*sc*Math.abs(Math.sin(x/(90+li*30)+li))-20*Math.sin(x/37+li)+3*s(t,6,x/300+li);ctx.lineTo(x,yy);}ctx.lineTo(W,H);ctx.fill();});
+    // mist
+    for(let i=0;i<3;i++){const x=(W+800)*fr(t/30+i/3)-400;glow(x,520+i*40,420,'200,215,205',.08);}
+    // trunks
+    trunks.forEach(tr=>{ctx.fillStyle=tr.c;const sw=3*s(t,15,tr.ph);ctx.beginPath();ctx.moveTo(tr.x-tr.w/2,H);ctx.lineTo(tr.x+tr.w/2,H);ctx.lineTo(tr.x+tr.w*.3+sw,0);ctx.lineTo(tr.x-tr.w*.3+sw,0);ctx.fill();});
+    // canopy
+    for(let i=0;i<12;i++){const x=i*150-40,sw=6*s(t,15,i);ctx.fillStyle=i%2?'#16221a':'#1a281d';ctx.beginPath();ctx.ellipse(x+sw,30+(i%3)*30,150,110,0,0,TAU);ctx.fill();}
+    // ground + puddle
+    ctx.fillStyle=lin(760,H,[[0,'#1d2a1e'],[1,'#0e150f']]);ctx.fillRect(0,770,W,H-770);
+    ctx.fillStyle='rgba(150,175,165,.14)';ctx.beginPath();ctx.ellipse(800,835,460,58,0,0,TAU);ctx.fill();
+    ripples.forEach(r=>{const k=fr(t/r.P+r.o),rr=r.R*k;ctx.strokeStyle=`rgba(220,235,230,${.4*(1-k)})`;ctx.lineWidth=1.4;ctx.beginPath();ctx.ellipse(r.x,r.y,rr,rr*.28,0,0,TAU);ctx.stroke();});
+    // rain
+    ctx.lineCap='round';
+    drops.forEach(d=>{const y=-80+(H+160)*fr(t/d.P+d.o),x=d.x+y*.1;ctx.strokeStyle=`rgba(210,228,220,${d.a*(.5+d.z)})`;ctx.lineWidth=.8+d.z*1.2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+d.l*.1,y+d.l);ctx.stroke();});
+    leaves.forEach(L=>leaf(L,t));
+    vignette(.55);
+  };
+}
+
+/* ======== 마음의 문 — 목소리에 맞춰 움직이는 호흡 도형 ======== */
+const FONT='"NeoHyundai","Noto Sans CJK KR","Apple SD Gothic Neo",sans-serif';
+const ease=x=>.5-.5*Math.cos(Math.PI*Math.min(1,Math.max(0,x)));
+const clamp01=x=>Math.min(1,Math.max(0,x));
+const win=(t,a,b,f=.6)=>clamp01((t-a)/f)*clamp01((b-t)/f);   // soft 0→1→0 window
+
+/* phases: [type, start, end, label, countFrom, countMax]
+   type in/hold/out. level eases toward 1 (in), stays (hold), eases to 0 (out). */
+function breathLevel(t,ph){
+  let lv=0;
+  for(const [type,a,b] of ph){
+    if(t<a)break;
+    const k=ease((t-a)/(b-a));
+    if(type==='in')lv=lv+(1-lv)*k;
+    else if(type==='out')lv=lv*(1-k);
+  }
+  return lv;
+}
+function phaseNow(t,ph){for(const p of ph){if(t>=p[1]&&t<p[2])return p;}return null;}
+function drawLabel(t,ph,y,color){
+  const p=phaseNow(t,ph);if(!p)return;
+  const a=win(t,p[1],p[2],.35);if(a<=0)return;
+  ctx.save();ctx.globalAlpha=a;ctx.textAlign='center';ctx.fillStyle=color;
+  ctx.font=`400 40px ${FONT}`;ctx.fillText(p[3],800,y);
+  if(p[4]!=null&&t>=p[4]){const n=Math.min(p[5],Math.floor(t-p[4])+1);ctx.font=`300 28px ${FONT}`;ctx.globalAlpha=a*.85;ctx.fillText(`${n} / ${p[5]}`,800,y+44);}
+  ctx.restore();
+}
+function titleCard(t,title,sub,col){
+  const a=win(t,.2,5.2,1.2);if(a<=0)return;
+  ctx.save();ctx.globalAlpha=a;ctx.textAlign='center';ctx.fillStyle=col;
+  ctx.font=`700 54px ${FONT}`;ctx.fillText(title,800,150);
+  ctx.font=`300 26px ${FONT}`;ctx.globalAlpha=a*.8;ctx.fillText(sub,800,196);ctx.restore();
+}
+function blobPath(cx,cy,r,t,bumps,amp,seedPh){
+  ctx.beginPath();
+  for(let i=0;i<=120;i++){const th=i/120*TAU;
+    const rr=r*(1+amp*Math.sin(bumps*th+seedPh+t*.35)+amp*.6*Math.sin((bumps+2)*th-seedPh*1.7-t*.22));
+    const x=cx+rr*Math.cos(th),y=cy+rr*Math.sin(th);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+  ctx.closePath();
+}
+
+/* ---------- 모닝 노크 · 기상 호흡 (2:35) ---------- */
+function makeMorning(){
+  seed=97;
+  const petals=Array.from({length:26},()=>({x:rnd()*W,o:rnd(),sw:30+rnd()*50,ph:rnd()*TAU,c:pick(['255,214,200','255,236,190','255,250,240'])}));
+  const birds=Array.from({length:3},(_,i)=>({y:150+rnd()*140,o:i/3+rnd()*.1,sc:.6+rnd()*.5,ph:rnd()*TAU}));
+  const reps=[[36.46,40.46,42.3],[45.69,49.69,51.5],[54.83,58.83,60.6],[63.68,67.68,69.5],[72.11,76.11,77.9],[81.46,85.46,90.0]];
+  const PH=[];reps.forEach(([c0,o0,o1],i)=>{PH.push(['in',c0-.35,c0+3.6,i===5?'마지막으로 크게 마시기':'크게 마시기',c0-.2,4]);PH.push(['hold',c0+3.6,o0,'']);PH.push(['out',o0,o1,i===5?'천천히 모두 내쉬기':'후!']);});
+  PH.push(['in',104.31,106.8,''],['out',106.8,109.4,'']);
+  const knocks=[1.06,145.78];
+  return function(t){
+    ctx.fillStyle=lin(0,H,[[0,'#a9d2e2'],[.45,'#ffe0b8'],[1,'#f6a882']]);ctx.fillRect(0,0,W,H);
+    const lv=breathLevel(t,PH);
+    let cx=800,cy=440,sx=1,sy=1,rot=0;
+    // shrug up then drop (20–24 s)
+    cy-=46*win(t,20.4,22.9,.9);if(t>22.9&&t<24.1)cy+=10*Math.sin((t-22.9)*TAU/1.2)*(24.1-t);
+    // stretch tall (96.5–104) then wide (104.3–109.2)
+    const tall=win(t,90.2,95.6,1.6),wide=win(t,96.5,102.4,1.6);sx*=1-.12*tall+.22*wide;sy*=1+.24*tall-.1*wide;
+    // neck tilts right then left (118.7–126)
+    rot=.22*win(t,111.6,114.2,1.2)-.22*win(t,114.0,117.0,1.2);cx+=60*rot*3;
+    const wig=win(t,118.7,124.8,.6);
+    const sc=1+.28*lv+.025*Math.sin(TAU*t/4);
+    // rays
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(TAU*t/120);
+    for(let i=0;i<16;i++){ctx.rotate(TAU/16);ctx.fillStyle=`rgba(255,252,236,${.16+.10*lv})`;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-26,-900);ctx.lineTo(26,-900);ctx.fill();}
+    ctx.restore();
+    // petals and birds
+    petals.forEach(p=>{const k=fr(t/24+p.o),y=-30+(H+60)*k,x=p.x+p.sw*Math.sin(TAU*k*2+p.ph);ctx.save();ctx.translate(x,y);ctx.rotate(TAU*k*1.5+p.ph);
+      ctx.fillStyle=`rgba(${p.c},.75)`;ctx.beginPath();ctx.ellipse(0,0,9,5,0,0,TAU);ctx.fill();ctx.restore();});
+    birds.forEach(b=>{const k=fr(t/26+b.o),x=-80+(W+160)*k,y=b.y+12*Math.sin(t/2+b.ph),f=9*Math.sin(t*6+b.ph);
+      ctx.strokeStyle='rgba(90,80,90,.55)';ctx.lineWidth=2.6*b.sc;ctx.beginPath();ctx.moveTo(x-18*b.sc,y-f*b.sc);ctx.quadraticCurveTo(x-6*b.sc,y-2,x,y);ctx.quadraticCurveTo(x+6*b.sc,y-2,x+18*b.sc,y-f*b.sc);ctx.stroke();});
+    // knock ripples: 똑, 똑
+    knocks.forEach(k0=>[0,.42].forEach(d=>{const k=(t-k0-d)/2.4;if(k<0||k>1)return;ctx.strokeStyle=`rgba(255,255,255,${.7*(1-k)})`;ctx.lineWidth=4*(1-k)+1;ctx.beginPath();ctx.arc(cx,cy,180+330*k,0,TAU);ctx.stroke();}));
+    glow(cx,cy,420*sc,'255,236,190',.45+.2*lv);
+    // the sun
+    ctx.save();ctx.translate(cx+(wig?6*Math.sin(t*22)*wig:0),cy);ctx.rotate(rot+(wig?.04*Math.sin(t*17)*wig:0));ctx.scale(sc*sx,sc*sy);
+    let g=ctx.createRadialGradient(-40,-50,10,0,0,170);g.addColorStop(0,'#fffbe6');g.addColorStop(.6,'#ffd98f');g.addColorStop(1,'#ff9f6e');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,165,0,TAU);ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,178,0,TAU);ctx.stroke();
+    ctx.restore();
+    vignette(.18);
+  };
+}
+
+
+  return { hanok: makeHanok(), garden: makeGarden(), lighthouse: makeLighthouse(), forest: makeForest(), morning: makeMorning(), W, H, ctx, cv };
+})();
+</script>
+
+<script>
+/* =========================================================
+   5. 화면 동작
+   ========================================================= */
+const $ = id => document.getElementById(id);
+const state = { code: null, data: null, giftPick: null };
+
+/* --- 날짜 계산 --- */
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const start = new Date(CONFIG.startDate + 'T00:00:00');
+const dayList = Array.from({ length: CONFIG.days }, (_, i) => { const d = new Date(start); d.setDate(d.getDate() + i); return d; });
+function todayInfo() {
+  const now = new Date(); const t = ymd(now);
+  const idx = dayList.findIndex(d => ymd(d) === t);
+  if (idx >= 0) return { idx, date: t, mode: 'live' };
+  if (now < start) return { idx: 0, date: ymd(dayList[0]), mode: 'before' };   // 시작 전: 1일차 미리보기
+  return { idx: CONFIG.days - 1, date: ymd(dayList[CONFIG.days - 1]), mode: 'after' };
+}
+const DOW = ['일', '월', '화', '수', '목', '금', '토'];
+const fmtDate = d => `${d.getMonth() + 1}월 ${d.getDate()}일 (${DOW[d.getDay()]})`;
+const stretchSlots = dayList.filter(d => CONFIG.stretch.weekdays.includes(d.getDay())).map(d => ({ id: ymd(d), label: `${fmtDate(d)} ${CONFIG.stretch.time}` }));
+
+/* --- 화면 전환 --- */
+function show(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + name));
+  window.scrollTo(0, 0);
+  document.body.className = name === 'welcome' ? 'dark lobby' : name === 'home' ? 'dark' : name === 'ticket' || name === 'gift' ? 'dark velvet' : '';
+  if (name === 'me') renderMe();
+  if (name === 'gift') renderGifts();
+  if (name === 'signup') requestAnimationFrame(initWheel);   // 화면이 보인 뒤에 휠 위치를 맞춤
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) show(b.dataset.go); });
+
+/* --- 첫 화면 --- */
+document.querySelectorAll('[data-brand]').forEach(el => el.textContent = CONFIG.brand);
+// 사은품은 두 개씩 한 줄로
+$('giftPreview').textContent = CONFIG.gifts.map(g => g.name).reduce((a, n, i) => a + (i ? (i % 2 ? ' · ' : '\n') : '') + n, '');
+$('periodText').textContent = `운영 기간 ${fmtDate(dayList[0])} ~ ${fmtDate(dayList[CONFIG.days - 1])}\n${CONFIG.goal}번 들으면 완주`;
+
+/* 체크인 번호 = 전화번호 뒷자리 4개 (다시 들어올 때 쓰는 전화번호를 떠올리게 해 줌) */
+const digits = v => String(v || '').replace(/\D/g, '');
+const checkinNo = phone => digits(phone).slice(-4);
+
+/* 이 폰 기억하기: 한 번 들어온 폰은 다음부터 자동으로 내 객실이 열립니다 */
+const Device = {
+  get() { try { return localStorage.getItem('gs7-key'); } catch (e) { return null; } },
+  set(code) { try { localStorage.setItem('gs7-key', code); } catch (e) {} },
+  clear() { try { localStorage.removeItem('gs7-key'); } catch (e) {} }
+};
+function enter(code, data) { state.code = code; state.data = data; Device.set(code); history.replaceState(null, '', '?u=' + code); }
+
+/* 프런트 데스크 그림 (아치 · 열쇠 보관함 · 램프 · 나무 데스크). 첫 화면과 체크인 연출에 같이 씁니다 */
+function deskSVG(id) {   // id: 그림마다 다른 이름 (같은 이름을 쓰면 숨겨진 그림 때문에 색이 사라짐)
+  const u = n => `url(#${id}-${n})`;
+  // 열쇠 보관함: 칸마다 황동 번호판 + 열쇠 또는 편지. 가운데 칸(2줄 7번째)은 체크인 연출 때 빛남
+  const cubby = (x0, y0, cols, rows, hl) => {
+    let o = '';
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const x = x0 + c * 14, y = y0 + r * 30, isHl = hl && r === 1 && c === 6;
+      o += `<rect x="${x}" y="${y}" width="14" height="30" fill="#1a0f08" stroke="#5a3820" stroke-width="1.2"/>`;
+      o += `<rect x="${x + 4}" y="${y + 3}" width="6" height="2.6" fill="#c9a45c" opacity=".85"/>`;
+      if ((r * 7 + c * 3) % 4 !== 0) o += `<path d="M${x + 7} ${y + 7}v9" stroke="#b8924a" stroke-width=".8"/><path d="M${x + 5.6} ${y + 16}h2.8l-.6 7h-1.6z" fill="#d9b66a"/>`;
+      else o += `<rect x="${x + 3}" y="${y + 9}" width="8" height="18" fill="#efe2c8" opacity=".75"/>`;
+      if (isHl) o += `<g class="cubby-hl"><rect x="${x - 1}" y="${y - 1}" width="16" height="32" fill="none" stroke="#ffd58a" stroke-width="2"/><circle cx="${x + 7}" cy="${y + 15}" r="22" fill="${u('hl')}"/></g>`;
+    }
+    return o;
+  };
+  // 책장 (보관함 양옆)
+  const shelf = x0 => { let o = `<rect x="${x0}" y="262" width="44" height="90" fill="#24150b" stroke="#5a3820" stroke-width="1.5"/>`;
+    [266, 296].forEach(y => { let x = x0 + 3; while (x < x0 + 40) { const w = 3 + ((x * 7) % 3), h = 20 + ((x * 3) % 6);
+      o += `<rect x="${x}" y="${y + 26 - h}" width="${w}" height="${h}" fill="${['#2c3d5c', '#3a2a1c', '#5c2a2a', '#6a1d27'][x % 4]}"/>`; x += w + .6; }
+      o += `<rect x="${x0}" y="${y + 26}" width="44" height="2" fill="#5a3820"/>`; });
+    for (let i = 0; i < 2; i++) o += `<rect x="${x0 + 3 + i * 20}" y="330" width="18" height="18" fill="#3a2414" stroke="#6e4528" stroke-width=".8"/><circle cx="${x0 + 12 + i * 20}" cy="339" r="1.3" fill="#c9a45c"/>`;
+    return o; };
+  // 벽등 (랜턴)
+  const sconce = x => `<circle class="lamp-glow" cx="${x}" cy="196" r="70" fill="${u('glow')}"/>
+    <path d="M${x - 7} 186h14l-2 22h-10z" fill="#ffe0a6" stroke="#8a6a32" stroke-width="1.5"/><path d="M${x - 9} 186l9-8 9 8z" fill="#8a6a32"/><path d="M${x} 208v8" stroke="#8a6a32" stroke-width="2"/>`;
+  // 액자
+  const frame = (x, y) => `<rect x="${x}" y="${y}" width="16" height="20" fill="#d9cba8" stroke="#8a6a32" stroke-width="2"/><rect x="${x + 4}" y="${y + 5}" width="8" height="10" fill="#9a8a68" opacity=".6"/>`;
+  // 천장 격자
+  let ceil = ''; for (let x = -10; x < 410; x += 50) ceil += `<path d="M${x} 0L${x + 25} 34" stroke="#4a2c19" stroke-width="3"/><path d="M${x + 50} 0L${x + 25} 34" stroke="#4a2c19" stroke-width="3"/>`;
+  // 벽 패널
+  let panels = ''; for (const x of [56, 312]) panels += `<rect x="${x}" y="80" width="32" height="160" fill="none" stroke="#6e4528" stroke-width="1.6"/><rect x="${x + 4}" y="84" width="24" height="152" fill="none" stroke="#2a170c" stroke-width="1"/>`;
+  // 카운터 앞판: 아치형 짙은 초록 패널 + 둥근 기둥
+  let front = '';
+  const cols = [10, 72, 134, 200, 266, 328, 390];
+  for (let i = 0; i < cols.length - 1; i++) {
+    const x = cols[i] + 12, w = cols[i + 1] - cols[i] - 24;
+    front += `<path d="M${x} 466V408a${w / 2} 12 0 0 1 ${w} 0V466z" fill="#360c13" stroke="#8a5a32" stroke-width="2"/>
+      <path d="M${x + 4} 462V410a${w / 2 - 4} 10 0 0 1 ${w - 8} 0V462z" fill="none" stroke="#250a0e" stroke-width="1.5"/>`;
+  }
+  cols.forEach(x => { front += `<rect x="${x - 6}" y="386" width="12" height="88" rx="3" fill="${u('col')}"/>
+    <ellipse cx="${x}" cy="400" rx="8" ry="3" fill="#7a4a28"/><ellipse cx="${x}" cy="430" rx="8" ry="3.5" fill="#7a4a28"/><ellipse cx="${x}" cy="462" rx="8" ry="3" fill="#7a4a28"/>
+    <path d="M${x - 9} 368h18l-4 14h-10z" fill="#5a3420"/>`; });
+  // 바닥 팔각 타일
+  let floor = ''; for (let x = -20; x < 420; x += 34) floor += `<path d="M${x + 7} 484h16l7 7v9h-30v-9z" fill="#d8c4a0"/><rect x="${x + 30}" y="486" width="7" height="7" fill="#120a06" transform="rotate(45 ${x + 33.5} 489.5)"/>`;
+  return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="${id}-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2c19"/><stop offset=".6" stop-color="#3a2213"/><stop offset="1" stop-color="#22130b"/></linearGradient>
+    <linearGradient id="${id}-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e4126"/><stop offset="1" stop-color="#3e2414"/></linearGradient>
+    <linearGradient id="${id}-col" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3e2414"/><stop offset=".45" stop-color="#9a6238"/><stop offset="1" stop-color="#3e2414"/></linearGradient>
+    <linearGradient id="${id}-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4a40"/><stop offset="1" stop-color="#2a201a"/></linearGradient>
+    <linearGradient id="${id}-brass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6a32"/><stop offset=".5" stop-color="#e9cf96"/><stop offset="1" stop-color="#8a6a32"/></linearGradient>
+    <radialGradient id="${id}-glow"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".75"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="${id}-hl"><stop offset="0" stop-color="#ffd58a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd58a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="${id}-vig" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
+  </defs>
+  <rect width="400" height="500" fill="${u('wall')}"/>
+  <!-- 천장 · 샹들리에 -->
+  <rect width="400" height="34" fill="#2e1a0e"/>${ceil}
+  <!-- 대리석 간판 -->
+  <rect y="38" width="400" height="26" fill="#3e0f16"/><rect y="36" width="400" height="2" fill="#8a6a32"/><rect y="64" width="400" height="3" fill="#5a3820"/>
+  <text x="200" y="56" text-anchor="middle" font-family="Cinzel,serif" font-size="11" letter-spacing="4" fill="#d9b66a">DAILY FIT · CONCIERGE</text>
+  <!-- 벽 · 기둥 · 벽등 · 액자 -->
+  ${panels}<rect x="0" y="67" width="14" height="320" fill="#2e1a0e"/><rect x="386" y="67" width="14" height="320" fill="#2e1a0e"/>
+  ${sconce(36)}${sconce(364)}${frame(26, 250)}${frame(26, 278)}${frame(358, 250)}${frame(358, 278)}
+  <path d="M110 150 Q110 110 150 108 L170 92 Q200 76 230 92 L250 108 Q290 110 290 150" fill="none" stroke="#6e4528" stroke-width="3"/>
+  <!-- 뒤쪽 장식장: 박공 · 시계 · 초록 명판 · 열쇠 보관함 · 책장 -->
+  <rect x="64" y="226" width="272" height="130" fill="#2a180c"/>
+  <path d="M120 230 L120 206 Q160 206 176 196 L200 182 L224 196 Q240 206 280 206 L280 230 Z" fill="#4e2e18" stroke="#8a5a32" stroke-width="1.5"/>
+  <circle cx="200" cy="206" r="11" fill="#e8dcc0" stroke="${u('brass')}" stroke-width="2.5"/><path d="M200 206v-7M200 206l5 3" stroke="#2a170c" stroke-width="1.3"/>
+  <rect x="140" y="236" width="120" height="18" fill="#6a1d27" stroke="#c9a45c" stroke-width="1"/>
+  <text x="200" y="248.5" text-anchor="middle" font-family="Cinzel,serif" font-size="8" textLength="100" lengthAdjust="spacing" fill="#e9cf96">GUEST ROOMS · 7F</text>
+  ${shelf(68)}${shelf(288)}
+  <rect x="124" y="258" width="152" height="98" fill="none" stroke="#8a5a32" stroke-width="3"/>
+  ${cubby(130, 262, 10, 3, true)}
+  <!-- 카운터 상판 (돌) · 받침 -->
+  <rect x="0" y="352" width="400" height="10" fill="${u('top')}"/><rect x="0" y="362" width="400" height="3" fill="#120c08"/>
+  <rect x="0" y="365" width="400" height="22" fill="#4e2e18"/><rect x="0" y="384" width="400" height="3" fill="#2a170c"/>
+  <!-- 카운터 위 소품: 전화기 · 벨 · 티파니 램프 · 책 -->
+  <path d="M84 352h24l-3-10h-18z" fill="#141414"/><path d="M82 340q14-8 28 0" stroke="#141414" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="96" cy="347" r="3" fill="#c9a45c"/>
+  <circle class="lamp-glow" cx="200" cy="346" r="22" fill="${u('glow')}"/>
+  <ellipse cx="200" cy="352" rx="10" ry="2.2" fill="#5a3d1a"/><path d="M191 351 A9 9 0 0 1 209 351 Z" fill="${u('brass')}"/><circle cx="200" cy="341" r="1.6" fill="#e9cf96"/>
+  <circle class="lamp-glow" cx="318" cy="318" r="80" fill="${u('glow')}"/>
+  <path d="M300 326 Q318 296 336 326 Z" fill="#7a1e28" stroke="#c9a45c" stroke-width="1.2"/><path d="M304 326h28" stroke="#d9b66a" stroke-width="2"/><path d="M318 326v24" stroke="${u('brass')}" stroke-width="3"/><ellipse cx="318" cy="351" rx="9" ry="2.5" fill="#8a6a32"/>
+  <rect x="350" y="334" width="5" height="18" fill="#2c3d5c"/><rect x="356" y="332" width="5" height="20" fill="#5c2a2a"/><rect x="362" y="336" width="4" height="16" fill="#d9cba8"/>
+  <!-- 카운터 앞판 -->
+  <rect x="0" y="387" width="400" height="86" fill="${u('wood')}"/>${front}
+  <rect x="0" y="472" width="400" height="10" fill="#2a170c"/>
+  <!-- 바닥 -->
+  <rect y="482" width="400" height="18" fill="#5a3a22"/>${floor}
+  <rect width="400" height="500" fill="${u('vig')}"/>
+</svg>`;
+}
+$('homeDesk').innerHTML = deskSVG('home');
+/* 샹들리에: 청동 체인 · 소용돌이 장식 팔 · 천 갓 전등 (복도 사진 스타일) */
+(function chandelier() {
+  const shade = (x, y, sc = 1) => `<circle class="fl" cx="${x}" cy="${y + 4 * sc}" r="${22 * sc}" fill="url(#chg)"/>
+    <path d="M${x - 6 * sc} ${y - 6 * sc}L${x + 6 * sc} ${y - 6 * sc}L${x + 10 * sc} ${y + 9 * sc}L${x - 10 * sc} ${y + 9 * sc}Z" fill="url(#chs)" stroke="#c9a45c" stroke-width=".6"/>
+    <path d="M${x - 10 * sc} ${y + 9 * sc}h${20 * sc}" stroke="#8a6a32" stroke-width="1"/>`;
+  const arm = (side, cx, y0, dx, dy, sc = 1) => { const x = cx + side * dx, y = y0 + dy;
+    return `<path d="M${cx} ${y0}C${cx + side * dx * .3} ${y0 + 18} ${x - side * 10} ${y + 22} ${x} ${y + 14}" stroke="url(#chb)" stroke-width="2.4" fill="none"/>
+      <path d="M${cx + side * dx * .45} ${y0 + 14}q${side * 6} 8 ${side} 12q${-side * 4} 2 ${-side * 5} -2" stroke="url(#chb)" stroke-width="1.4" fill="none"/>
+      <path d="M${x} ${y + 14}v-5" stroke="url(#chb)" stroke-width="2"/>${shade(x, y - 4, sc)}`; };
+  let arms = '';
+  // 위층 2개 + 아래층 4개 (사진처럼 2단)
+  [[30, 62, 0, .95], [40, 84, 14, 1.15], [80, 84, 10, 1.15]].forEach(([dx, y0, dy, sc]) => { arms += arm(-1, 200, y0, dx, dy, sc) + arm(1, 200, y0, dx, dy, sc); });
+  $('homeChand').innerHTML = `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMin meet">
+    <defs><linearGradient id="chb" x1="0" x2="1"><stop offset="0" stop-color="#4a2e14"/><stop offset=".5" stop-color="#b08442"/><stop offset="1" stop-color="#4a2e14"/></linearGradient>
+      <linearGradient id="chs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6e0"/><stop offset="1" stop-color="#f0d6a2"/></linearGradient>
+      <radialGradient id="chg"><stop offset="0" stop-color="#ffd59a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd59a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="chh" cx=".5" cy=".5"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".3"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="200" cy="80" rx="190" ry="80" fill="url(#chh)"/>
+    <ellipse cx="200" cy="4" rx="18" ry="4.5" fill="url(#chb)"/>
+    <g class="sway">
+      <path d="M200 6v24" stroke="url(#chb)" stroke-width="2" stroke-dasharray="3 2"/>
+      <path d="M200 28c-9 4-9 13 0 16c9-3 9-12 0-16z" fill="none" stroke="url(#chb)" stroke-width="1.8"/>
+      <path d="M195 44h10l-2 8h-6z" fill="url(#chb)"/>
+      <ellipse cx="200" cy="56" rx="6" ry="4" fill="url(#chb)"/>
+      <path d="M197 58h6l-1 48h-4z" fill="url(#chb)"/>
+      ${arms}
+      <ellipse cx="200" cy="62" rx="7" ry="4" fill="url(#chb)"/><ellipse cx="200" cy="84" rx="10" ry="5" fill="url(#chb)"/>
+      <path d="M190 104q10 12 20 0q-3-7-10-7q-7 0-10 7z" fill="url(#chb)"/>
+      <path d="M200 115v8" stroke="url(#chb)" stroke-width="2"/><circle cx="200" cy="126" r="3.2" fill="#b08442"/>
+    </g></svg>`;
+})();
+
+/* 아이보리 화면 위쪽 조명 그림 */
+(function ceiling() {
+  let grid = '', panels = '';
+  for (let x = 70; x < 400; x += 65) grid += `<path d="M${x} 0V52" stroke="#6b4426" stroke-width="2.4"/>`;
+  [18, 36].forEach(y => grid += `<path d="M10 ${y}H390" stroke="#6b4426" stroke-width="2.4"/>`);
+  for (let x = 0; x < 400; x += 50) panels += `<rect x="${x + 5}" y="72" width="40" height="110" rx="1" fill="none" stroke="#7a4b2a" stroke-width="1.2" opacity=".8"/>`;
+  const sconce = x => `<circle class="sconce-glow" cx="${x}" cy="96" r="60" fill="url(#cg-glow)"/>
+    <path d="M${x - 9} 88 Q${x - 11} 104 ${x - 4} 108 H${x + 4} Q${x + 11} 104 ${x + 9} 88 Q${x + 4} 92 ${x} 86 Q${x - 4} 92 ${x - 9} 88Z" fill="#ffe2a8"/>
+    <path d="M${x - 2} 108h4v10h-4z" fill="#b8924a"/><path d="M${x - 6} 118h12" stroke="#b8924a" stroke-width="2.5" stroke-linecap="round"/>`;
+  $('ceiling').innerHTML = `<svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMin slice">
+    <defs>
+      <linearGradient id="cg-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2b18"/><stop offset="1" stop-color="#2c1a0f"/></linearGradient>
+      <radialGradient id="cg-light" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#fff6df"/><stop offset=".7" stop-color="#f6dca8"/><stop offset="1" stop-color="#e2b979"/></radialGradient>
+      <radialGradient id="cg-glow"><stop offset="0" stop-color="#ffd38a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd38a" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="400" height="170" fill="url(#cg-wall)"/>
+    <path d="M0 0H400L388 52H12Z" fill="url(#cg-light)"/>${grid}
+    <rect y="52" width="400" height="8" fill="#2a170c"/><rect y="60" width="400" height="3" fill="#a87a45" opacity=".7"/>
+    ${panels}
+    <rect y="0" width="400" height="80" fill="url(#cg-glow)" opacity=".25"/>
+    ${sconce(48)}${sconce(352)}
+  </svg>`;
+})();
+$('checkinDesk').insertAdjacentHTML('afterbegin', deskSVG('ci'));
+$('liftBehind').innerHTML = deskSVG('lift');
+// 체크인 연출의 마지막 장면과 똑같은 자리 (같은 크기의 데스크 + 보이지 않는 안내문 자리)
+$('wbg').innerHTML = `<div class="desk">${deskSVG('wbg')}</div><p class="msg">Your Key<small>카드키를 받아주세요</small></p>`;
+
+/* 엘리베이터 입장: 1층 → 7층, 문이 열리며 로비 등장 (처음 한 번만, 탭하면 건너뜀) */
+function playLift() {
+  let seen = false; try { seen = sessionStorage.getItem('lift') === '1'; sessionStorage.setItem('lift', '1'); } catch (e) {}
+  if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const lift = $('lift'); lift.hidden = false;
+  // 첫 화면 데스크의 실제 위치·크기를 재서 엘리베이터 문을 똑같이 맞춤
+  $('s-home').style.animation = 'none';
+  const d = $('homeDesk').getBoundingClientRect();
+  if (d.width) [['--t', d.top], ['--l', d.left], ['--w', d.width], ['--h', d.height]].forEach(([k, v]) => lift.style.setProperty(k, v + 'px'));
+  let floor = 1, timers = [];
+  const end = () => { timers.forEach(clearTimeout); lift.classList.add('open', 'out'); setTimeout(() => { lift.hidden = true; }, 700); };
+  const step = () => {
+    if (floor < 7) { floor++; $('liftNum').textContent = floor; timers.push(setTimeout(step, 300)); return; }
+    $('liftInd').classList.add('ding');
+    timers.push(setTimeout(() => lift.classList.add('open'), 450));
+    timers.push(setTimeout(end, 1700));
+  };
+  timers.push(setTimeout(step, 500));
+  lift.onclick = end;
+}
+
+/* 프런트 데스크 체크인: 내 방 열쇠칸이 빛나고 → 카드키가 데스크 위로 → 앞으로 다가옴 (탭하면 건너뜀) */
+function playCheckin(room) {
+  return new Promise(resolve => {
+    const box = $('checkin');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return resolve();
+    $('flyCard').textContent = room;
+    const msgs = [[0, 'Welcome to Daily Fit', '프런트에서 체크인 중입니다'], [1300, `Room ${room}`, '객실 키를 준비하고 있어요'], [2700, 'Your Key', '카드키를 받아주세요']];
+    const timers = msgs.map(([t, en, ko]) => setTimeout(() => { $('checkinMsg').innerHTML = `${en}<small>${ko}</small>`; }, t));
+    box.classList.remove('go'); void box.offsetWidth; box.classList.add('on', 'go');
+    let done = false;
+    const finish = () => { if (done) return; done = true; timers.forEach(clearTimeout); box.classList.remove('on', 'go'); resolve(); };
+    timers.push(setTimeout(finish, 4200));
+    box.onclick = finish;
+  });
+}
+
+/* --- 신청서 --- */
+$('resetNote').innerHTML = `<span style="white-space:nowrap">피트니스 GX룸 · 정장 차림 그대로</span>\n회차당 ${CONFIG.stretch.capacity}명 선착순`;
+$('fCompany').innerHTML = '<option value="">선택해주세요</option>' + CONFIG.companies.map(c => `<option>${c}</option>`).join('');
+/* 모닝콜 시간 휠 */
+const wakeSel = { h: CONFIG.wake.initial.slice(0, 2), m: CONFIG.wake.initial.slice(3) };
+const pad2 = n => String(n).padStart(2, '0');
+const WH = 50;   // 한 칸 높이 (CSS .wcol div 높이와 같아야 함)
+function buildCol(col, values, key) {
+  col.innerHTML = '<div class="sp"></div>' + values.map(v => `<div data-v="${v}">${v}</div>`).join('') + '<div class="sp"></div>';
+  let t;
+  col.addEventListener('scroll', () => {
+    const i = Math.max(0, Math.min(values.length - 1, Math.round(col.scrollTop / WH)));
+    wakeSel[key] = values[i];
+    col.querySelectorAll('[data-v]').forEach((d, j) => d.classList.toggle('on', j === i));
+    clearTimeout(t); t = setTimeout(() => {   // 마지막 시각(10:00) 뒤로는 못 가게
+      if (+wakeSel.h === CONFIG.wake.to && wakeSel.m !== '00') setCol($('wMin'), '00');
+    }, 150);
+  });
+  col.addEventListener('click', e => { const d = e.target.closest('[data-v]'); if (d) setCol(col, d.dataset.v, true); });
+}
+function setCol(col, v, smooth) {
+  const i = [...col.querySelectorAll('[data-v]')].findIndex(d => d.dataset.v === v);
+  col.scrollTo({ top: i * WH, behavior: smooth ? 'smooth' : 'auto' });
+}
+buildCol($('wHour'), Array.from({ length: CONFIG.wake.to - CONFIG.wake.from + 1 }, (_, i) => pad2(CONFIG.wake.from + i)), 'h');
+buildCol($('wMin'), Array.from({ length: 60 / CONFIG.wake.step }, (_, i) => pad2(i * CONFIG.wake.step)), 'm');
+function initWheel() { setCol($('wHour'), wakeSel.h); setCol($('wMin'), wakeSel.m); ['wHour', 'wMin'].forEach(id => $(id).dispatchEvent(new Event('scroll'))); }
+document.querySelectorAll('.choices').forEach(group => group.addEventListener('click', e => {
+  const b = e.target.closest('.choice'); if (!b) return;
+  group.querySelectorAll('.choice').forEach(x => x.setAttribute('aria-pressed', x === b));
+}));
+const picked = id => $(id).querySelector('[aria-pressed=true]')?.dataset.v;
+$('fSubmit').onclick = async () => {
+  const u = { name: $('fName').value.trim(), company: $('fCompany').value, phone: digits($('fPhone').value), morningTime: `${wakeSel.h}:${wakeSel.m}`, member: picked('fMember') };
+  const err = !u.name ? '이름을 입력해주세요' : !u.company ? '계열사를 선택해주세요' : !/^01\d{8,9}$/.test(u.phone) ? '연락처를 확인해주세요' : !u.morningTime ? '모닝콜 시간을 골라주세요' : !u.member ? '회원 여부를 골라주세요' : !($('fAgree1').checked && $('fAgree2').checked) ? '필수 동의 항목에 체크해주세요' : '';
+  $('fErr').textContent = err; if (err) return;
+  $('fSubmit').disabled = true;
+  try {
+    const { code, existing } = await Store.register(u);
+    enter(code, await Store.getUser(code));
+    if (existing) { alert('이미 체크인하신 번호예요. 기존 객실로 안내해 드릴게요.'); show('me'); return; }
+    const room = state.data.user.room;
+    $('wCheckin').textContent = checkinNo(u.phone);
+    $('wTitle').textContent = `${u.name}님, 환영합니다`;
+    $('wText').textContent = `${fmtDate(dayList[0])}부터 매일 ${u.morningTime},\n문자로 모닝콜이 도착합니다.`;
+    $('wRoom').textContent = room;
+    await playCheckin(room);
+    show('welcome');
+  } catch (e) { $('fErr').textContent = '신청 중 문제가 생겼어요. 잠시 후 다시 시도해주세요.'; }
+  $('fSubmit').disabled = false;
+};
+
+/* --- 전화번호로 들어오기 --- */
+$('lSubmit').onclick = async () => {
+  const phone = digits($('lPhone').value);
+  const code = /^01\d{8,9}$/.test(phone) ? await Store.findByPhone(phone).catch(() => null) : null;
+  const d = code ? await Store.getUser(code).catch(() => null) : null;
+  if (!d) { $('lErr').textContent = '체크인 기록이 없는 번호예요. 번호를 확인하시거나 새로 체크인해 주세요.'; return; }
+  enter(code, d); show('me');
+};
+
+async function refresh() { state.data = await Store.getUser(state.code); }
+
+/* 다른 풍경 카드 사진: 재생 화면 그림을 한 번 찍어서 작게 저장해 둠 */
+const thumbCache = {};
+function sceneThumb(k) {
+  if (!thumbCache[k]) {
+    ENGINE[k](12);
+    const c = document.createElement('canvas'); c.width = 480; c.height = 300;
+    c.getContext('2d').drawImage(ENGINE.cv, 0, 0, 480, 300);
+    thumbCache[k] = c.toDataURL('image/jpeg', .8);
+  }
+  return thumbCache[k];
+}
+
+/* --- 내 2주 --- */
+const doneCount = () => state.data.logs.length;
+const has = (kind, date) => state.data.logs.some(l => l.kind === kind && l.date === date);
+async function renderMe() {
+  if (!state.data) return show('home');
+  const { user } = state.data, td = todayInfo();
+  $('previewBanner').hidden = td.mode === 'live' && !!CONFIG.serverUrl;
+  $('previewBanner').textContent = !CONFIG.serverUrl ? '데모 모드입니다. 새로고침하면 기록이 사라져요. 구글 시트를 연결하면 실제로 저장됩니다.' : td.mode === 'before' ? `미리보기 중입니다. 기록은 ${fmtDate(dayList[0])}부터 쌓입니다.` : '프로모션 기간이 끝났습니다. 참여해주셔서 감사합니다.';
+  $('demoFill').hidden = !!CONFIG.serverUrl;
+  $('inappTip').hidden = !IN_APP;
+  $('meDay').textContent = `Day ${td.idx + 1} / ${CONFIG.days}`;
+  $('meHello').textContent = `${user.name}님의 객실`;
+  $('meRoom').textContent = `ROOM ${user.room}`;
+  $('meCheckin').textContent = checkinNo(user.phone);
+  const n = doneCount(), pct = Math.min(100, n / CONFIG.goal * 100);
+  // 카트는 카펫(오른쪽 객실 표시 앞까지) 위에서 진행률만큼 이동
+  $('meBar').style.width = `calc((100% - 44px) * ${pct / 100})`;
+  $('meCart').style.left = `clamp(26px, calc((100% - 44px) * ${pct / 100}), calc(100% - 72px))`;
+  $('meDest').textContent = user.room;
+  $('carpet').classList.remove('moving'); void $('carpet').offsetWidth; $('carpet').classList.add('moving');
+  $('meCount').textContent = `${Math.min(n, CONFIG.goal)} / ${CONFIG.goal}`;
+  $('meGoalText').textContent = n >= CONFIG.goal ? '객실에 도착했어요! 감사 사은품을 골라주세요.' : `짐을 싣고 객실로 가는 중이에요.\n${CONFIG.goal - n}번 더 들으면 도착(완주)입니다.`;
+  $('meGift').hidden = n < CONFIG.goal;
+  $('meGift').textContent = state.data.gift ? 'Merci 카드(교환증) 보기' : '감사 사은품 고르기';
+
+  const todayN = state.data.logs.filter(l => l.date === td.date).length;
+  $('meToday').textContent = `오늘 인증 ${Math.min(todayN, CONFIG.dailyLimit)} / ${CONFIG.dailyLimit} · 모닝콜 1번, 턴다운 1번`;
+  const mDone = has('morning', td.date);
+  $('cardMorning').classList.toggle('done', mDone);
+  $('cardMorning').classList.toggle('ringing', !mDone);
+  $('mStatus').textContent = mDone ? '오늘 모닝콜 인증 완료 ✓\n다시 들어도 기록되지 않아요' : `매일 ${user.morningTime} 도착\n깊게 마시고 짧게 내쉬기`;
+
+  const tonight = NIGHT_ORDER[td.idx % NIGHT_ORDER.length], nDone = has('night', td.date);
+  $('nTitle').textContent = `오늘 밤 · ${SCENES[tonight].name}`;
+  $('nightPlay').dataset.play = tonight;
+  $('cardNight').classList.toggle('done', nDone);
+  $('nHang').innerHTML = nDone ? 'Do Not<br>Disturb' : 'Turndown';
+  $('nStatus').textContent = nDone ? '오늘 턴다운 인증 완료 ✓\n다시 들어도 기록되지 않아요' : SCENES[tonight].sub;
+  $('sceneList').innerHTML = NIGHT_ORDER.map(k => `<button data-play="${k}" class="${k === tonight ? 'now' : ''}"><img src="${sceneThumb(k)}" alt="${SCENES[k].name} 풍경"><span class="t"><b>${SCENES[k].name}</b><span class="muted small">${SCENES[k].sub}</span></span></button>`).join('');
+
+  const counts = await Store.slotCounts().catch(() => ({}));
+  const mine = state.data.bookings.map(b => b.slot);
+  $('slots').innerHTML = stretchSlots.map(s => {
+    const c = counts[s.id] || 0, booked = mine.includes(s.id), full = c >= CONFIG.stretch.capacity && !booked, past = s.id < ymd(new Date()) && td.mode === 'live';
+    return `<div class="slot"><div><b style="font-size:15px">${s.label}</b><div class="small muted">${full ? '마감' : `남은 자리 ${CONFIG.stretch.capacity - c}`}</div></div><button data-slot="${s.id}" class="${booked ? 'booked' : ''}" ${full || past ? 'disabled' : ''}>${booked ? '신청됨 ✓' : '신청'}</button></div>`;
+  }).join('');
+
+  const todayStr = ymd(new Date());
+  $('cal').innerHTML = DOW.slice(start.getDay()).concat(DOW.slice(0, start.getDay())).map(d => `<div class="small muted" style="text-align:center">${d}</div>`).join('') +
+    dayList.map((d, i) => { const k = ymd(d); return `<div class="day ${k === todayStr ? 'now' : ''} ${k > todayStr ? 'off' : ''}">${d.getDate()}<div class="dots"><b class="m ${has('morning', k) ? 'on' : ''}"></b><b class="n ${has('night', k) ? 'on' : ''}"></b></div></div>`; }).join('');
+}
+$('demoFill').onclick = async () => {
+  for (const d of dayList.slice(0, Math.ceil(CONFIG.goal / 2))) { await Store.log(state.code, 'morning', ymd(d), 'morning'); await Store.log(state.code, 'night', ymd(d), 'hanok'); }
+  await refresh(); renderMe();
+};
+$('meGift').onclick = () => state.data.gift ? showTicket() : show('gift');
+$('slots').addEventListener('click', async e => {
+  const b = e.target.closest('[data-slot]'); if (!b) return;
+  b.disabled = true;
+  try { await Store.book(state.code, b.dataset.slot, !b.classList.contains('booked')); await refresh(); }
+  catch (err) { alert(err.message); }
+  renderMe();
+});
+
+/* --- 사은품 --- */
+function renderGifts() {
+  state.giftPick = null; $('giftConfirm').disabled = true;
+  $('giftList').innerHTML = CONFIG.gifts.map(g => `<button class="gift" data-gift="${g.id}"><b>${g.name}</b><span class="mark"></span><span class="small muted" style="grid-column:1/-1">${g.desc}</span></button>`).join('');
+}
+$('giftList').addEventListener('click', e => {
+  const b = e.target.closest('[data-gift]'); if (!b) return;
+  state.giftPick = b.dataset.gift; $('giftList').querySelectorAll('.gift').forEach(x => x.setAttribute('aria-pressed', x === b)); $('giftConfirm').disabled = false;
+});
+$('giftConfirm').onclick = async () => {
+  if (!state.giftPick || doneCount() < CONFIG.goal) return;
+  const g = CONFIG.gifts.find(x => x.id === state.giftPick);
+  if (!confirm(`'${g.name}'(으)로 할까요? 선택 후에는 바꿀 수 없어요.`)) return;
+  await Store.chooseGift(state.code, state.giftPick); await refresh();
+  // 클로슈 뚜껑이 열리고 Merci 카드로
+  $('cloche').classList.add('open'); window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(() => { $('cloche').classList.remove('open'); showTicket(); }, 1000);
+};
+function showTicket() {
+  const g = CONFIG.gifts.find(x => x.id === state.data.gift.gift);
+  $('tGift').textContent = g ? g.name : state.data.gift.gift;
+  $('tCode').textContent = `ROOM ${state.data.user.room}`;
+  $('tName').textContent = `${state.data.user.name} · ${state.data.user.company} · 체크인 번호 ${checkinNo(state.data.user.phone)}`;
+  show('ticket');
+}
+
+/* =========================================================
+   6. 재생 화면
+   ========================================================= */
+const audio = $('audio'), player = $('player');
+let cur = null, playing = false, startT = 0, ccOn = true, timerMin = 0, timerEnd = 0, idleT, dimT;
+const fmt = x => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
+document.addEventListener('click', e => { const b = e.target.closest('[data-play]'); if (b) openPlayer(b.dataset.play); });
+
+/* 재생 화면 모양: 'full' = 풍경 꽉 차게(A안), 'window' = 황동 액자 안에 풍경(B안) */
+const PLAYER_STYLE = 'full';
+player.classList.toggle('window', PLAYER_STYLE === 'window');
+
+/* 앱 안 브라우저(네이버·카카오톡·구글 앱 등)인지: 이런 곳은 화면을 잠그면 소리가 멈추는 경우가 많음 */
+const IN_APP = /NAVER|KAKAOTALK|GSA\/|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp/i.test(navigator.userAgent);
+
+const PHONE_ART = `<svg viewBox="0 0 60 60" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10 24c0-8 9-12 20-12s20 4 20 12l-7 2-3-6H20l-3 6z" fill="#f4ead6" stroke="#8a6a32" stroke-width="1.4"/>
+  <path d="M17 28h26l5 20H12z" fill="#fbf4e6" stroke="#8a6a32" stroke-width="1.4"/>
+  <circle cx="30" cy="37" r="7" stroke="#c9a45c" stroke-width="1.4"/><circle cx="30" cy="37" r="2" fill="#6a1d27"/>
+  <path d="M44 46c6 2 8 6 6 10" stroke="#6a1d27" stroke-width="1.4"/></svg>`;
+const HANGER_ART = `<div class="dnd"><div class="f1"><span>Turndown</span></div><div class="f2"><span>Do Not Disturb</span></div></div>`;
+
+let introT;
+function showIntro(key) {
+  const night = key !== 'morning', u = state.data && state.data.user, intro = $('pintro');
+  intro.className = night ? 'night' : 'morning'; intro.hidden = false;
+  $('piArt').innerHTML = night ? HANGER_ART : PHONE_ART;
+  $('piEn').textContent = night ? 'Good Night' : 'Good Morning';
+  $('piKo').textContent = night ? `오늘 밤 · ${SCENES[key].name}` : `${u ? u.name + '님, ' : ''}모닝콜입니다`;
+  $('piRoom').textContent = u ? `ROOM ${u.room}${night ? '' : ' · ' + u.morningTime}` : 'DAILY FIT · 7F';
+  $('piGo').hidden = true; $('piGo').textContent = night ? '들어가기' : '전화 받기';
+  $('piTip').hidden = !IN_APP;
+  if (night) setTimeout(() => intro.classList.add('flip'), 900);   // Turndown → Do Not Disturb
+}
+function hideIntro() { clearTimeout(introT); $('pintro').classList.add('out'); setTimeout(() => { $('pintro').hidden = true; }, 700); }
+$('pintro').onclick = e => { if (e.target.id === 'piGo') return; if (!audio.paused) hideIntro(); };
+$('piGo').onclick = () => { togglePlay(true).then(ok => { if (ok) hideIntro(); }); };
+
+/* 잠금 화면 · 알림창에 제목과 재생 버튼 보이기 */
+function setMediaSession(s, key) {
+  if (!('mediaSession' in navigator)) return;
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({ title: s.name, artist: `DAILY FIT 7F · ${key === 'morning' ? 'Morning Call' : 'Turndown'}`, album: 'Morning Call & Turndown' });
+    navigator.mediaSession.setActionHandler('play', () => togglePlay(true));
+    navigator.mediaSession.setActionHandler('pause', () => togglePlay(false));
+    navigator.mediaSession.setActionHandler('seekbackward', () => { audio.currentTime = Math.max(0, audio.currentTime - 15); });
+  } catch (e) {}
+}
+
+function openPlayer(key) {
+  cur = key;
+  const s = SCENES[key];
+  $('pTitle').textContent = s.name; $('pSub').textContent = s.sub; $('pDur').textContent = fmt(s.dur);
+  $('pPlate').textContent = state.data ? `DAILY FIT · 7F · ROOM ${state.data.user.room}` : 'DAILY FIT · 7F';
+  showIntro(key); setMediaSession(s, key);
+  $('pTimer').hidden = key === 'morning'; timerMin = 0; timerEnd = 0; $('pTimer').textContent = '끄기 타이머';
+  // 인증: 재생 버튼을 누르는 순간 기록. 하루 최대 2번 (모닝콜 1번 + 턴다운 1번)
+  if (state.code && state.data) {
+    const td = todayInfo(), kind = key === 'morning' ? 'morning' : 'night';
+    const todayN = state.data.logs.filter(l => l.date === td.date).length;
+    const canLog = (td.mode === 'live' || !CONFIG.serverUrl) && !has(kind, td.date) && todayN < CONFIG.dailyLimit;
+    if (canLog) Store.log(state.code, kind, td.date, key).then(refresh);
+  }
+  audio.src = s.audio; audio.currentTime = 0;
+  player.classList.add('on'); $('dim').classList.remove('on');
+  startT = performance.now();
+  // 바로 재생 시도: 되면 연출을 2.4초 보여주고 사라짐 / 폰이 자동 재생을 막으면 '전화 받기' 버튼
+  togglePlay(true).then(ok => { if (ok) introT = setTimeout(hideIntro, 2400); else $('piGo').hidden = false; });
+  wake(); requestAnimationFrame(frame);
+}
+function closePlayer() { audio.pause(); playing = false; timerEnd = 0; clearTimeout(introT); $('pintro').hidden = true; player.classList.remove('on'); cur = null; renderMe(); }
+function togglePlay(force) {
+  const go = force ?? audio.paused;
+  if (go) return audio.play().then(() => { playing = true; $('pPlay').textContent = '❚❚'; return true; }).catch(() => { $('pPlay').textContent = '▶'; return false; });
+  audio.pause(); playing = false; $('pPlay').textContent = '▶'; return Promise.resolve(false);
+}
+function frame(now) {
+  if (!cur) return;
+  const s = SCENES[cur], at = audio.currentTime || 0;
+  ENGINE[cur](cur === 'morning' ? Math.min(at > 0 ? at : 2.6, s.dur) : (((now - startT) / 1000) % 30));
+  $('pNow').textContent = fmt(at); $('pBar').style.width = (at / s.dur * 100) + '%';
+  const rows = SUBS[cur]; let txt = '';
+  if (ccOn && rows && at > 0) for (const r of rows) if (at >= r[0] && at < r[1]) { txt = r[2]; break; }
+  $('cap').textContent = txt; $('cap').classList.toggle('on', !!txt);
+  requestAnimationFrame(frame);
+}
+function wake() {
+  player.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => player.classList.add('idle'), 4000);
+  $('dim').classList.remove('on'); clearTimeout(dimT);
+  if (cur && cur !== 'morning') dimT = setTimeout(() => $('dim').classList.add('on'), 90000);  // 턴다운은 90초 뒤 화면이 어두워짐
+}
+player.addEventListener('pointerdown', wake);
+$('pClose').onclick = closePlayer;
+$('pPlay').onclick = () => togglePlay();
+$('pBack').onclick = () => { audio.currentTime = Math.max(0, audio.currentTime - 15); };
+$('pCC').onclick = () => { ccOn = !ccOn; $('pCC').textContent = ccOn ? '자막 끄기' : '자막 켜기'; };
+$('pCC').textContent = '자막 끄기';
+$('pTimer').onclick = () => {
+  const opts = [0, 15, 30, 60]; timerMin = opts[(opts.indexOf(timerMin) + 1) % opts.length];
+  timerEnd = timerMin ? Date.now() + timerMin * 60000 : 0;
+  $('pTimer').textContent = timerMin ? `${timerMin}분 뒤 꺼짐` : '끄기 타이머';
+};
+audio.onended = () => { playing = false; $('pPlay').textContent = '▶'; };
+// 끄기 타이머: 오디오 재생 시간에 맞춰 확인하므로 휴대폰 화면이 꺼져 있어도 작동합니다
+audio.ontimeupdate = () => {
+  if (timerEnd && Date.now() >= timerEnd) { togglePlay(false); timerEnd = 0; timerMin = 0; $('pTimer').textContent = '끄기 타이머'; }
+};
+
+/* =========================================================
+   7. 시작: 주소에 따라 첫 화면 결정
+   ?u=코드  → 내 객실 (문자 링크용. 이 폰도 기억합니다)
+   ?u=코드&play=morning → 바로 모닝 노크 재생 (문자 링크용)
+   주소만 열었을 때 → 이 폰이 기억하는 객실, 없으면 로비
+   ========================================================= */
+(async () => {
+  const q = new URLSearchParams(location.search), code = (q.get('u') || Device.get() || '').toUpperCase();
+  if (code) {
+    const d = await Store.getUser(code).catch(() => null);
+    if (d) { enter(code, d); show('me'); if (q.get('play') && SCENES[q.get('play')]) openPlayer(q.get('play')); return; }
+    if (!q.get('u')) Device.clear();   // 기억하던 객실이 없어졌으면 지움
+  }
+  show('home');
+  playLift();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script>/* 포트폴리오 데모: 외부 저장소로 아무것도 보내지 않아요 */(function(){var f=window.fetch;window.fetch=function(u,o){var s=String(u&&u.url||u);if(s.indexOf("demo.invalid")>-1){return Promise.resolve(new Response(JSON.stringify({success:true,ok:true,result:"success",status:"success",demo:true,data:[]}),{status:200,headers:{"Content-Type":"application/json"}}))}return f.apply(this,arguments)}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>데일리핏 · 4주 건강 챌린지</title>
+<!-- Google tag (gtag.js) -->
+
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '');
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+@font-face{
+  font-family:'HoonminjeongeumH';
+  src:url('../fonts/HancomHoonminjeongeumH.woff2') format('woff2');
+  font-weight:400 700;
+  font-display:swap;
+}
+:root{
+  --ink:#1C1C1A;
+  --ink-soft:#5F5E5A;
+  --ivory:#EDE6D6;
+  --ivory-light:#F7F5F0;
+  --paper2:#E3DBC8;
+  --teal:#0F6E56;
+  --orange:#D85A30;
+  --gold:#AD8A45;
+  --hanok-red:#7C2E22;
+}
+/* We only have one look (light/hanji paper theme). Redeclaring the same
+   values here tells browsers "this site already handles dark mode" so
+   their automatic re-coloring (e.g. Samsung Internet's "view websites in
+   dark mode") backs off instead of guessing new colors on its own. */
+@media (prefers-color-scheme: dark){
+  :root{
+    --ink:#1C1C1A;
+    --ink-soft:#5F5E5A;
+    --ivory:#EDE6D6;
+    --ivory-light:#F7F5F0;
+    --paper2:#E3DBC8;
+    --teal:#0F6E56;
+    --orange:#D85A30;
+    --gold:#AD8A45;
+    --hanok-red:#7C2E22;
+  }
+  html, body{background:#F7F5F0;color:#1C1C1A;}
+}
+*{box-sizing:border-box;}
+html{overflow-x:hidden;width:100%;color-scheme:light;}
+body{
+  margin:0;
+  overflow-x:hidden;
+  width:100%;
+  font-family:'HoonminjeongeumH','Gowun Batang',serif;
+  background:var(--ivory-light);
+  color:var(--ink);
+  display:flex;
+  justify-content:center;
+}
+.app{
+  width:100%;
+  max-width:420px;
+  min-height:100vh;
+  background:var(--ivory-light);
+  position:relative;
+  overflow:hidden;
+}
+.screen{display:none;min-height:100vh;flex-direction:column;position:relative;}
+.screen.active{display:flex;animation:screenFadeIn .5s ease;}
+@keyframes screenFadeIn{
+  0%{opacity:0;transform:scale(1.015) translateY(6px);filter:blur(8px);}
+  60%{filter:blur(1.5px);}
+  100%{opacity:1;transform:scale(1) translateY(0);filter:blur(0);}
+}
+
+/* ---------- Tap feedback: smoother, bouncier press for all buttons ---------- */
+button,
+.btn-mini, .btn-quickstart, .btn-start,
+.zone-hit, .mission-back, .verify-back, .puzzle-back, .puzzle-play-back,
+.sejong-hub-btn, .sejong-hub-close, .celebrate-btn,
+.puzzle-complete-btn, .puzzle-play-btn, .verify-complete-btn,
+.popup-verify-btn, .jigsaw-reset{
+  transition:transform .16s cubic-bezier(.34,1.56,.64,1), opacity .16s ease, box-shadow .16s ease;
+}
+
+/* ---------- Tap-burst particles (butterflies/flowers when the character is tapped) ---------- */
+.tap-burst-particle{
+  position:absolute;
+  left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  z-index:999;
+  animation:tapBurst .9s ease-out forwards;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,0.18));
+}
+@keyframes tapBurst{
+  0%{transform:translate(-50%,-50%) translate(0,0) scale(0.5) rotate(0deg);opacity:1;}
+  65%{opacity:1;}
+  100%{transform:translate(-50%,-50%) translate(var(--dx),var(--dy)) scale(1.15) rotate(var(--rot));opacity:0;}
+}
+.char-mini.tapped{animation:charTapPop .5s ease;}
+@keyframes charTapPop{
+  0%{transform:scale(1) rotate(0deg);}
+  35%{transform:scale(1.18) rotate(-6deg);}
+  65%{transform:scale(0.95) rotate(4deg);}
+  100%{transform:scale(1) rotate(0deg);}
+}
+
+/* ---------- Landing ---------- */
+#landing{padding:0;background:#C7C3B8;}
+.hero-wrap{position:relative;width:100%;}
+.hero-wrap img.hero{width:100%;display:block;}
+
+.gate-title{
+  position:absolute;
+  top:49.8%;left:31.1%;width:39.4%;height:16%;
+  z-index:2;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;
+  padding:4%;
+}
+.gate-title-text{
+  font-weight:700;
+  font-size:clamp(11px, 3.1vw, 13.5px);
+  line-height:1.5;
+  color:var(--ink);
+  text-align:center;
+}
+.btn-mini{
+  font-family:'HoonminjeongeumH','Gowun Batang',serif;
+  font-weight:700;
+  font-size:11.5px;
+  color:var(--ivory-light);
+  background:var(--ink);
+  border:none;
+  padding:8px 22px;
+  cursor:pointer;
+  letter-spacing:0.5px;
+  animation:ctaPulse 2.6s ease-in-out infinite;
+}
+.btn-mini:active{animation-play-state:paused;transform:scale(0.94);}
+@keyframes ctaPulse{
+  0%,100%{ box-shadow:0 0 0 0 rgba(28,28,26,0.28); }
+  50%{ box-shadow:0 0 0 7px rgba(28,28,26,0); }
+}
+
+/* ---------- Character select ---------- */
+#select{padding:0;background:#C1BDB2;}
+
+.char-box{
+  position:absolute;
+  top:24.9%;left:10%;width:78.5%;height:54.2%;
+  z-index:2;
+  display:flex;flex-direction:column;
+  padding:6% 7%;
+}
+
+.stage{
+  position:relative;
+  width:100%;
+  flex:0 0 auto;
+  aspect-ratio:1/0.92;
+  margin-bottom:3%;
+}
+.stage::before{
+  content:'';position:absolute;left:50%;bottom:4%;width:56%;height:12px;
+  background:rgba(28,28,26,0.14);border-radius:50%;transform:translateX(-50%);filter:blur(2px);
+}
+.char-wrap{
+  position:relative;width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  animation:charBob 3s ease-in-out infinite;
+}
+@keyframes charBob{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+#charSvg{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;}
+#charImg{width:58%;height:auto;}
+.outfit-group{display:none;}
+.outfit-group.show{display:block;}
+.hat-group{opacity:0;transition:opacity .25s ease;}
+.hat-group.show{opacity:1;}
+
+.toast{
+  position:absolute;left:50%;bottom:2%;transform:translate(-50%,6px);
+  background:var(--ink);color:var(--ivory-light);font-size:10.5px;font-weight:700;
+  padding:6px 12px;border-radius:20px;white-space:nowrap;opacity:0;pointer-events:none;
+  transition:opacity .25s ease, transform .25s ease;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+.name-row{display:flex;align-items:center;gap:5px;margin-bottom:5px;}
+.name-row-label{font-size:8.5px;letter-spacing:1px;color:var(--ink-soft);flex:0 0 auto;}
+.name-row-input{
+  flex:1;min-width:0;box-sizing:border-box;
+  font-family:'HoonminjeongeumH','Gowun Batang',serif;font-size:11px;
+  padding:5px 8px;border:1px solid var(--ink);border-radius:6px;
+  background:rgba(255,255,255,0.55);color:var(--ink);
+  outline:none;transition:border-color .15s ease;
+}
+.name-row-input.name-row-company{
+  flex:1.5;font-size:9px;padding:5px 4px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  appearance:none;-webkit-appearance:none;
+  background-image:linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position: calc(100% - 12px) 55%, calc(100% - 7px) 55%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat:no-repeat;
+}
+.name-row-input:focus{border-color:var(--orange);}
+.name-row-input::placeholder{color:var(--ink-soft);opacity:0.7;}
+.name-row-input.invalid{border-color:var(--orange);animation:nameShake .3s ease;}
+.name-row-input.invalid::placeholder{color:var(--orange);}
+.name-row-input.locked{
+  background:rgba(28,28,26,0.08);color:var(--ink-soft);
+  border-color:#c9c2ae;cursor:not-allowed;
+}
+@keyframes nameShake{
+  0%,100%{transform:translateX(0);}
+  25%{transform:translateX(-4px);}
+  75%{transform:translateX(4px);}
+}
+
+.btn-quickstart{
+  display:block;width:100%;
+  font-family:'HoonminjeongeumH','Gowun Batang',serif;font-weight:700;font-size:11px;
+  color:var(--ivory-light);background:var(--ink);border:none;padding:7px;
+  cursor:pointer;letter-spacing:0.3px;margin-bottom:5px;
+  animation:ctaPulse 2.6s ease-in-out infinite;
+}
+.btn-quickstart span{font-size:9.5px;font-weight:400;opacity:0.75;}
+.btn-quickstart:active{animation-play-state:paused;transform:scale(0.97);}
+
+.btn-start{
+  display:block;width:100%;
+  font-family:'HoonminjeongeumH','Gowun Batang',serif;font-weight:700;font-size:13px;
+  color:#FBF9F4;background:var(--orange);border:none;border-radius:12px;
+  padding:10px;margin-top:8px;
+  cursor:pointer;letter-spacing:0.3px;
+  box-shadow:0 4px 10px rgba(216,90,48,0.35);
+}
+.btn-start:active{transform:scale(0.98);}
+
+.divider{
+  display:flex;align-items:center;text-align:center;color:var(--ink-soft);
+  font-size:9px;letter-spacing:0.5px;margin-bottom:5px;
+}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:#c9c2ae;}
+.divider span{padding:0 7px;}
+
+.picker-label{font-size:9.5px;letter-spacing:1.5px;color:var(--ink-soft);margin:0 1px 3px;}
+.chip-row{display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;}
+.chip{
+  flex:1;min-width:0;background:rgba(255,255,255,0.55);border:1px solid var(--ink);
+  padding:5px 3px;text-align:center;font-size:10.5px;font-weight:700;cursor:pointer;
+  transition:transform .15s ease, background .15s ease;
+}
+.chip.active{background:var(--ink);color:var(--ivory-light);}
+.chip:active{transform:scale(0.96);}
+
+/* ---------- Map screen ---------- */
+#map{padding:0;background:#DED6C4;}
+.village-wrap{position:relative;width:100%;}
+.village-wrap img.hero{width:100%;display:block;}
+
+.zone-hit{
+  position:absolute;
+  display:block;
+  cursor:pointer;
+}
+.zone-hit:active{opacity:0.7;}
+
+/* ---------- Status overlay: sits inside the baked-in mission panel's empty slots ---------- */
+.char-block{
+  position:absolute;
+  left:9.8%;top:80.6%;width:16.5%;
+  display:flex;
+  justify-content:center;
+}
+.speech-bubble{
+  position:absolute;
+  left:50%;
+  bottom:100%;
+  transform:translateX(-50%);
+  margin-bottom:6px;
+  background:#FBF9F4;
+  border:1.3px solid #9C9990;
+  border-radius:10px;
+  padding:4px 7px;
+  font-size:8.5px;
+  font-weight:700;
+  text-align:center;
+  width:max-content;
+  max-width:100px;
+  line-height:1.25;
+  cursor:pointer;
+  user-select:none;
+  transition:transform .12s ease;
+}
+.speech-bubble:active{transform:translateX(-50%) scale(0.94);}
+.speech-bubble.popped{animation:bubblePop .4s cubic-bezier(.34,1.56,.64,1);}
+@keyframes bubblePop{
+  0%{transform:translateX(-50%) scale(0.5);opacity:0;}
+  60%{transform:translateX(-50%) scale(1.15);opacity:1;}
+  100%{transform:translateX(-50%) scale(1);opacity:1;}
+}
+.speech-bubble::after{
+  content:'';
+  position:absolute;
+  left:50%;bottom:-5px;
+  transform:translateX(-50%);
+  width:0;height:0;
+  border-left:4px solid transparent;
+  border-right:4px solid transparent;
+  border-top:5px solid #9C9990;
+}
+.speech-bubble::before{
+  content:'';
+  position:absolute;
+  left:50%;bottom:-3.5px;
+  transform:translateX(-50%);
+  width:0;height:0;
+  border-left:3.2px solid transparent;
+  border-right:3.2px solid transparent;
+  border-top:3.7px solid #FBF9F4;
+  z-index:1;
+}
+.char-mini{
+  width:100%;
+  animation:charMiniBob 2.8s ease-in-out infinite;
+}
+@keyframes charMiniBob{0%,100%{transform:translateY(0);}50%{transform:translateY(-3px);}}
+.char-mini svg{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;}
+.char-mini img{width:100%;height:auto;display:block;}
+.char-mini .outfit-group{display:none;}
+.char-mini .outfit-group.show{display:block;}
+.char-mini .hat-group{opacity:0;transition:opacity .2s ease;}
+.char-mini .hat-group.show{opacity:1;}
+
+.dday-num{
+  position:absolute;
+  left:55.3%;top:82.3%;width:9.4%;height:2%;
+  display:flex;align-items:center;justify-content:center;
+  color:#FFFFFF;
+  font-weight:700;
+  font-size:11px;
+  letter-spacing:0.3px;
+}
+.progress-track{
+  position:absolute;
+  left:31.5%;top:85.5%;width:48%;height:1.05%;
+  border-radius:20px;
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;width:0%;
+  background:#B84E14;
+  border-radius:20px;
+  transition:width .4s ease;
+}
+.progress-count{
+  position:absolute;
+  left:79.5%;top:85.1%;width:13.5%;height:1.8%;
+  display:flex;align-items:center;justify-content:flex-start;
+  color:var(--ink);
+  font-weight:700;
+  font-size:12px;
+  white-space:nowrap;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.progress-count span{display:inline-block;}
+.progress-count .progress-slash{margin:0 3px;}
+
+/* ---------- Mission list screen ---------- */
+#missions{padding:0;}
+.mission-wrap{position:relative;width:100%;}
+.mission-wrap img.hero{width:100%;display:block;}
+.mission-back{
+  position:absolute;
+  left:4%;top:2.6%;width:40%;height:3.6%;
+  display:block;
+  cursor:pointer;
+}
+.mission-back:active{opacity:0.6;}
+
+.mission-list{
+  position:absolute;
+  left:16.2%;top:25.9%;width:68%;
+  display:flex;flex-direction:column;gap:18px;
+}
+.mission-item{
+  position:relative;
+  width:100%;
+  aspect-ratio:764/273;
+  background-image:url('../images/health/mission_card.png');
+  background-size:100% 100%;
+  background-repeat:no-repeat;
+  cursor:pointer;
+  transition:transform .12s ease;
+}
+.mission-item:active{transform:scale(0.98);}
+.mission-icon{
+  position:absolute;
+  left:6.5%;top:28.6%;width:15.2%;height:45.1%;
+  border-radius:24%;
+  display:flex;align-items:center;justify-content:center;
+  color:#FBF9F4;font-size:15px;font-weight:700;
+  background:transparent;
+  transition:background .15s ease;
+}
+.mission-badge{
+  position:absolute;
+  left:23.9%;top:26%;width:25.9%;height:15.4%;
+  display:flex;align-items:center;justify-content:center;
+  color:#F7F5F0;font-size:8px;font-weight:700;
+  letter-spacing:0.2px;
+  white-space:nowrap;
+}
+.mission-name-bar{
+  position:absolute;
+  left:26%;top:45.1%;width:53%;height:28.6%;
+  display:flex;align-items:center;
+  font-size:12px;font-weight:700;color:#2A2320;
+  transition:color .15s ease;
+  overflow:hidden;
+}
+.mission-item.done::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  border-radius:14px;
+  pointer-events:none;
+}
+.mission-item.done::after{
+  content:'미션완료';
+  position:absolute;
+  right:5%;top:10%;
+  background:none;
+  color:var(--orange);font-size:11px;font-weight:700;
+  letter-spacing:0.4px;
+  pointer-events:none;
+}
+
+/* ---------- Mission popup ---------- */
+.popup-overlay{
+  display:none;
+  position:absolute;
+  left:0;top:0;width:100%;height:100%;
+  background:rgba(12,11,10,0.86);
+  z-index:20;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:0 8%;
+}
+.popup-overlay.show{display:flex;}
+
+.popup-gx-alt{
+  display:none;
+  width:100%;
+  background:rgba(247,245,240,0.96);
+  border:1px solid rgba(28,28,26,0.18);
+  border-radius:14px;
+  padding:11px 13px;
+  align-items:center;
+  gap:10px;
+  cursor:pointer;
+}
+.popup-gx-alt.show{display:flex;}
+.popup-gx-alt-text{
+  flex:1;min-width:0;
+  font-family:'HoonminjeongeumH','Gowun Batang',serif;
+  font-size:11px;line-height:1.5;color:#3A3835;
+}
+.popup-gx-alt-text b{color:#D85A30;}
+.popup-gx-alt-photos{display:flex;gap:4px;flex:0 0 auto;}
+.popup-gx-alt-photos img{width:36px;height:36px;object-fit:cover;border-radius:8px;display:block;}
+.popup-card{
+  position:relative;
+  width:100%;
+  aspect-ratio:1080/1254;
+  background-image:url('../images/health/mission_popup.png');
+  background-size:100% 100%;
+  background-repeat:no-repeat;
+}
+.popup-header{
+  position:absolute;
+  left:6%;top:6%;width:85%;
+  color:#8A8680;font-size:10.5px;font-weight:700;
+  letter-spacing:0.2px;
+}
+.popup-gallery{
+  position:absolute;
+  left:5.5%;top:9.5%;width:89%;height:42%;
+  display:flex;gap:6px;overflow-x:auto;
+  border-radius:6px;
+}
+.popup-gallery::-webkit-scrollbar{display:none;}
+.popup-gallery-item{
+  position:relative;flex:0 0 auto;height:100%;
+  border-radius:6px;overflow:hidden;
+  background:#EDE8DD;
+}
+.popup-gallery-item img{width:100%;height:100%;object-fit:cover;display:block;}
+.popup-gallery-item span{
+  position:absolute;left:5px;bottom:5px;
+  background:rgba(20,18,16,0.72);color:#F7F5F0;
+  font-size:8px;font-weight:700;padding:3px 7px;border-radius:20px;
+  white-space:nowrap;
+}
+.popup-gallery-item.no-photo,
+.verify-gallery-item.no-photo{
+  display:flex;align-items:center;justify-content:center;
+  padding:6px;text-align:center;
+  background:#E3DBC8;
+}
+.popup-gallery-item.no-photo span,
+.verify-gallery-item.no-photo span{
+  position:static;
+  background:none;color:#5F5E5A;
+  font-size:10px;font-weight:700;padding:0;
+  white-space:normal;line-height:1.3;
+}
+.popup-badge{
+  position:absolute;
+  left:5.5%;top:56%;
+  background:#3A3835;
+  border-radius:9px;
+  display:inline-flex;align-items:center;justify-content:center;
+  color:#F7F5F0;font-size:18px;font-weight:700;
+  padding:11px 18px;
+  max-width:75%;
+  overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+}
+.popup-sets{
+  position:absolute;
+  left:5.5%;top:68.5%;width:70%;height:4.5%;
+  display:flex;align-items:center;
+  color:#3A3835;font-size:15px;font-weight:700;
+}
+.popup-verify-btn{
+  position:absolute;
+  left:9.9%;top:80.9%;width:80.1%;height:11.3%;
+  background:none;border:none;cursor:pointer;
+}
+.popup-verify-btn.disabled::before{
+  content:'내일 또 도전해주세요!';
+  position:absolute;inset:0;
+  background:rgba(50,48,44,0.92);
+  color:#F7F5F0;font-size:11px;font-weight:700;
+  font-family:'HoonminjeongeumH','Gowun Batang',serif;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:14px;
+}
+
+/* ---------- Verify screen ---------- */
+#verify{padding:0;background:var(--ivory-light);}
+.verify-wrap{
+  position:relative;
+  width:100%;
+}
+.verify-wrap img.hero{width:100%;display:block;}
+.verify-back{
+  position:absolute;
+  left:6%;top:2.8%;width:45%;height:2.4%;
+  cursor:pointer;
+}
+.verify-back:active{opacity:0.6;}
+.verify-badge{
+  position:absolute;
+  left:6.9%;top:42%;
+  background:#3A3835;
+  border-radius:7px;
+  display:inline-flex;align-items:center;justify-content:center;
+  color:#F7F5F0;font-size:16px;font-weight:700;
+  padding:9px 14px;
+  max-width:70%;
+  overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+}
+.verify-sets{
+  position:absolute;
+  left:6.9%;top:47.4%;width:60%;height:2.6%;
+  display:flex;align-items:center;
+  color:#3A3835;font-size:15px;font-weight:700;
+}
+.verify-title{
+  position:absolute;
+  left:9%;top:7.6%;width:60%;
+  margin:0;
+  color:var(--ink);font-size:28px;font-weight:700;line-height:1.35;
+}
+.verify-subtitle{
+  position:absolute;
+  left:9.3%;top:16.85%;width:70%;height:2.3%;
+  background:#EAE7DD;
+  display:flex;align-items:center;
+  color:rgba(60,56,48,0.85);font-size:13px;font-weight:500;
+  white-space:nowrap;
+}
+.verify-gallery{
+  position:absolute;
+  left:6.94%;top:21.84%;width:86.4%;height:18.12%;
+  display:flex;gap:6px;overflow-x:auto;
+  border-radius:6px;
+}
+.verify-gallery::-webkit-scrollbar{display:none;}
+.verify-gallery-item{
+  position:relative;flex:0 0 auto;height:100%;
+  border-radius:6px;overflow:hidden;
+  background:#EDE8DD;
+}
+.verify-gallery-item img{width:100%;height:100%;object-fit:cover;display:block;}
+.verify-gallery-item span{
+  position:absolute;left:5px;bottom:5px;
+  background:rgba(20,18,16,0.72);color:#F7F5F0;
+  font-size:8px;font-weight:700;padding:3px 7px;border-radius:20px;
+  white-space:nowrap;
+}
+.verify-photo{
+  position:absolute;
+  left:6.85%;top:52%;width:86.4%;height:24%;
+  background:rgba(58,58,60,0.6);
+  border:3px dashed rgba(247,245,240,0.28);
+  border-radius:10px;
+  overflow:hidden;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-sizing:border-box;
+}
+.verify-photo img{width:100%;height:100%;object-fit:cover;display:none;}
+.verify-photo.has-photo img{display:block;}
+.verify-photo-placeholder{
+  display:flex;flex-direction:column;align-items:center;gap:9px;
+}
+.verify-photo.has-photo .verify-photo-placeholder{display:none;}
+.verify-photo-icon{
+  width:44px;height:44px;
+  border-radius:50%;
+  background:rgba(247,245,240,0.1);
+  display:flex;align-items:center;justify-content:center;
+}
+.verify-photo-icon svg{width:22px;height:22px;}
+.verify-photo-title{
+  color:#F7F5F0;font-size:13.5px;font-weight:700;
+}
+.verify-photo-subtitle{
+  color:#9C9990;font-size:11px;font-weight:500;
+}
+.verify-checkbox-row{
+  position:absolute;
+  left:10%;top:77.44%;width:79.9%;height:3.2%;
+  display:flex;align-items:center;gap:10px;
+  padding:0 14px;
+  pointer-events:none;
+}
+.verify-checkbox{
+  flex-shrink:0;
+  width:22px;height:22px;
+  border:2px solid var(--ink);
+  border-radius:5px;
+  background:#FBF9F4;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  pointer-events:auto;
+  transition:background .12s ease;
+}
+.verify-checkbox.checked{background:var(--teal);border-color:var(--teal);}
+.verify-checkbox svg{width:70%;height:70%;display:none;}
+.verify-checkbox.checked svg{display:block;}
+.verify-checkbox-label{
+  color:var(--ink);font-size:11.5px;font-weight:700;
+}
+.verify-complete-btn{
+  position:absolute;
+  left:10.1%;top:81.9%;width:80.1%;height:5.6%;
+  background:#CE6A30;
+  border:none;border-radius:14px;
+  color:#FBF9F4;font-family:'HoonminjeongeumH','Gowun Batang',serif;font-size:14px;font-weight:700;
+  cursor:pointer;
+  box-shadow:0 4px 10px rgba(206,106,48,0.35);
+}
+.verify-complete-btn:active{transform:scale(0.98);}
+.verify-complete-btn.disabled{background:#9C9990;box-shadow:none;cursor:default;}
+.verify-photo.review{cursor:default;pointer-events:none;}
+.verify-checkbox-row.review{pointer-events:none;}
+
+/* ---------- Puzzle entry button (map screen) ---------- */
+/* ---------- Puzzle collection screen ---------- */
+#puzzle{padding:0;background:var(--ivory-light);}
+.puzzle-wrap{position:relative;width:100%;}
+.puzzle-wrap img.hero{width:100%;display:block;}
+.puzzle-back{
+  position:absolute;
+  left:6%;top:2.8%;width:40%;height:3.6%;
+  cursor:pointer;
+}
+.puzzle-back:active{opacity:0.6;}
+.puzzle-title{
+  position:absolute;
+  left:7%;top:19%;width:86%;
+  margin:0;font-size:22px;color:var(--ink);
+}
+.puzzle-sub{
+  position:absolute;
+  left:7%;top:23%;width:86%;
+  margin:0;font-size:13px;color:var(--ink-soft);line-height:1.5;
+}
+.puzzle-grid{
+  position:absolute;
+  left:7%;top:29%;width:86%;
+  display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:10px;
+}
+.puzzle-slot{
+  position:relative;
+  min-width:0;
+  background:#EDE8DD;
+  border-radius:12px;
+}
+.puzzle-slot::before{
+  content:'';
+  display:block;
+  /* Percentage padding is always resolved against the containing
+     block's width in every browser, unlike the newer aspect-ratio
+     property (which Safari has been observed sizing inconsistently
+     for these grid items) — this keeps every slot a reliable square
+     regardless of fill state. */
+  padding-top:100%;
+}
+.puzzle-slot.filled{background:#F7F1E4;}
+.puzzle-slot > .puzzle-piece-icon,
+.puzzle-slot > .puzzle-slot-q{
+  position:absolute;
+  inset:12px;
+}
+.puzzle-slot > .puzzle-slot-q{
+  display:flex;align-items:center;justify-content:center;
+}
+.puzzle-piece-icon{
+  background-image:url('../images/health/sejong_portrait.png');
+  background-size:300% 200%;
+}
+.puzzle-slot-q{font-size:20px;font-weight:700;color:rgba(58,53,45,0.3);}
+.puzzle-progress{
+  position:absolute;
+  left:7%;top:58.5%;width:86%;
+  text-align:center;font-size:14px;font-weight:700;color:var(--ink);
+}
+.puzzle-play-btn{
+  position:absolute;
+  left:7%;top:62%;width:86%;
+  padding:14px;
+  background:var(--orange);border:none;border-radius:14px;
+  color:#FBF9F4;font-family:'HoonminjeongeumH','Gowun Batang',serif;font-size:14px;font-weight:700;
+  cursor:pointer;
+}
+.puzzle-play-btn:disabled{background:#C9C2B3;cursor:default;}
+#puzzlePlay{padding:0;background:#E5E3DD;}
+.puzzle-play-wrap{position:relative;width:100%;}
+.puzzle-play-wrap img.hero{width:100%;display:block;}
+.puzzle-play-back{
+  position:absolute;
+  left:6%;top:2.8%;width:40%;height:3.6%;
+  cursor:pointer;
+}
+.puzzle-play-back:active{opacity:0.6;}
+.puzzle-play-msg{padding:60px 10px;text-align:center;font-size:14px;color:var(--ink-soft);line-height:1.7;}
+.puzzle-play-title{
+  position:absolute;
+  left:7%;top:15%;width:86%;
+  margin:0;font-size:20px;color:var(--ink);
+}
+.puzzle-play-sub{
+  position:absolute;
+  left:7%;top:18.8%;width:86%;
+  margin:0;font-size:12.5px;color:var(--ink-soft);line-height:1.5;
+}
+.jigsaw-board-wrap{
+  position:absolute;
+  left:7%;top:23.5%;width:86%;
+}
+.jigsaw-board{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0,1fr));
+  grid-template-rows:repeat(2, minmax(0,1fr));
+  width:100%;
+  aspect-ratio:629/878;
+  background:#2A2320;
+  border-radius:10px;
+  overflow:hidden;
+  margin-bottom:14px;
+}
+.jigsaw-cell{position:relative;min-width:0;}
+.jigsaw-tile{
+  position:absolute;
+  inset:0;
+  background-image:url('../images/health/sejong_portrait.png');
+  background-size:300% 200%;
+  cursor:pointer;
+  transition:filter .12s ease;
+}
+.jigsaw-tile.selected{
+  filter:brightness(1.25) saturate(1.15);
+  z-index:2;
+}
+.jigsaw-tile::after{
+  content:'';
+  position:absolute;inset:0;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,0.35);
+}
+.jigsaw-tile.solved-flash{outline:3px solid var(--teal);outline-offset:-3px;}
+.jigsaw-hint{text-align:center;font-size:12.5px;color:var(--ink-soft);margin-bottom:6px;}
+.jigsaw-reset{
+  display:block;margin:10px auto 0;
+  background:none;border:none;
+  color:var(--ink-soft);font-size:12px;font-weight:700;
+  text-decoration:underline;cursor:pointer;
+}
+.puzzle-complete-overlay{
+  display:none;
+  position:absolute;
+  left:0;top:0;width:100%;height:100%;
+  background:rgba(15,20,18,0.86);
+  z-index:45;
+  align-items:center;justify-content:center;
+  padding:0 8%;
+}
+.puzzle-complete-overlay.show{display:flex;}
+.puzzle-complete-card{
+  width:100%;max-width:320px;
+  background:#FBF9F4;
+  border-radius:22px;
+  padding:22px 20px;
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;
+  max-height:88vh;
+  overflow-y:auto;
+  box-shadow:0 10px 30px rgba(0,0,0,0.35);
+  animation:cardPop .35s cubic-bezier(.34,1.56,.64,1);
+}
+.puzzle-complete-img{
+  width:96px;border-radius:10px;margin-bottom:12px;
+  box-shadow:0 4px 14px rgba(0,0,0,0.25);
+}
+.puzzle-complete-card h3{margin:0 0 12px;font-size:18px;color:var(--ink);}
+.puzzle-complete-text{
+  font-size:13px;line-height:1.7;color:var(--ink);
+  text-align:left;margin:0 0 18px;
+}
+.puzzle-complete-text p{margin:0 0 10px;}
+.puzzle-complete-text p:last-child{margin-bottom:0;}
+.puzzle-complete-btn{
+  width:100%;padding:12px 0;
+  background:var(--orange);border:none;border-radius:14px;
+  color:#FBF9F4;font-family:'HoonminjeongeumH','Gowun Batang',serif;font-size:14px;font-weight:700;
+  cursor:pointer;
+}
+.puzzle-complete-btn:active{transform:scale(0.98);}
+
+/* ---------- Sejong shrine hub popup ---------- */
+.sejong-hub-overlay{
+  display:none;
+  position:absolute;
+  left:0;top:0;width:100%;height:100%;
+  background:rgba(15,20,18,0.78);
+  z-index:35;
+  align-items:center;justify-content:center;
+  padding:0 10%;
+}
+.sejong-hub-overlay.show{display:flex;}
+.sejong-hub-card{
+  width:100%;max-width:300px;
+  background:#FBF9F4;
+  border-radius:20px;
+  padding:24px 20px;
+  display:flex;flex-direction:column;align-items:stretch;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.35);
+  animation:cardPop .3s cubic-bezier(.34,1.56,.64,1);
+}
+.sejong-hub-card h3{margin:0 0 4px;font-size:18px;color:var(--ink);}
+.sejong-hub-sub{margin:0 0 18px;font-size:12.5px;color:var(--ink-soft);}
+.sejong-hub-btn{
+  display:block;
+  padding:13px 0;margin-bottom:10px;
+  background:#C06648;border:none;border-radius:14px;
+  color:#FBF9F4;font-family:'HoonminjeongeumH','Gowun Batang',serif;font-size:14px;font-weight:700;
+  text-decoration:none;
+  cursor:pointer;
+}
+.sejong-hub-btn-alt{background:#1C614F;}
+.sejong-hub-btn:active{transform:scale(0.98);}
+.sejong-hub-close{
+  background:none;border:none;
+  color:var(--ink-soft);font-size:12px;font-weight:700;
+  text-decoration:underline;cursor:pointer;
+  padding:6px 0 0;
+}
+
+/* ---------- Mission-complete celebration overlay ---------- */
+.celebrate-overlay{
+  display:none;
+  position:absolute;
+  left:0;top:0;width:100%;height:100%;
+  background:rgba(15,20,18,0.82);
+  z-index:40;
+  align-items:center;justify-content:center;
+  overflow:hidden;
+  padding:0 8%;
+}
+.celebrate-overlay.show{display:flex;}
+.celebrate-particles{position:absolute;inset:0;pointer-events:none;}
+.celebrate-particle{
+  position:absolute;
+  left:50%;top:50%;
+  font-size:22px;
+  animation:particleBurst 1.1s ease-out forwards;
+  opacity:0;
+}
+@keyframes particleBurst{
+  0%{transform:translate(-50%,-50%) translate(0,0) scale(0.4) rotate(0deg); opacity:1;}
+  70%{opacity:1;}
+  100%{transform:translate(-50%,-50%) translate(var(--dx), var(--dy)) scale(1.1) rotate(var(--rot)); opacity:0;}
+}
+.celebrate-card{
+  position:relative;
+  width:100%;
+  max-width:300px;
+  background:#FBF9F4;
+  border-radius:22px;
+  padding:26px 20px 22px;
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.35);
+  animation:cardPop .35s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes cardPop{0%{transform:scale(0.75);opacity:0;}100%{transform:scale(1);opacity:1;}}
+.celebrate-character{width:120px;margin-bottom:6px;}
+.celebrate-character .char-mini{
+  animation:celebrateBounce 0.7s ease-in-out infinite;
+}
+@keyframes celebrateBounce{
+  0%,100%{transform:translateY(0) rotate(0deg);}
+  25%{transform:translateY(-16px) rotate(-7deg);}
+  50%{transform:translateY(-2px) rotate(0deg);}
+  75%{transform:translateY(-16px) rotate(7deg);}
+}
+.celebrate-message{
+  font-size:15px;font-weight:700;color:var(--ink);
+  margin-bottom:14px;line-height:1.4;
+}
+.celebrate-piece-box{
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  background:var(--ivory);
+  border-radius:14px;
+  padding:14px 18px;
+  margin-bottom:16px;
+  width:100%;
+  box-sizing:border-box;
+}
+.celebrate-piece-icon{width:56px;height:56px;}
+.celebrate-piece-icon .puzzle-piece-icon{width:100%;height:100%;}
+.celebrate-piece-caption{font-size:12px;font-weight:700;color:var(--ink-soft);}
+.celebrate-btn{
+  background:var(--orange);
+  border:none;border-radius:14px;
+  color:#FBF9F4;font-family:'HoonminjeongeumH','Gowun Batang',serif;font-size:14px;font-weight:700;
+  padding:12px 0;width:100%;
+  cursor:pointer;
+}
+.celebrate-btn:active{transform:scale(0.98);}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Screen 1: Landing -->
+  <section id="landing" class="screen active">
+    <div class="hero-wrap">
+      <img class="hero" src="../images/1.png">
+      <div class="gate-title">
+        <div class="gate-title-text">10월의<br>건강한 4주를<br>만들어보세요.</div>
+        <button class="btn-mini" onclick="goTo('select')">시작하기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen 2: Character select -->
+  <section id="select" class="screen">
+    <div class="hero-wrap">
+      <img class="hero" src="../images/2.png">
+      <div class="char-box">
+        <div class="stage">
+          <div class="char-wrap">
+            <svg id="charSvg" viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="skinGrad" cx="38%" cy="30%" r="75%">
+                  <stop offset="0%" stop-color="#FFF3E4"/>
+                  <stop offset="55%" stop-color="#FFDDB0"/>
+                  <stop offset="100%" stop-color="#F2C48C"/>
+                </radialGradient>
+                <radialGradient id="hatGrad" cx="40%" cy="30%" r="80%">
+                  <stop offset="0%" stop-color="#3A3A38"/>
+                  <stop offset="100%" stop-color="#111110"/>
+                </radialGradient>
+              </defs>
+
+              <!-- feet (shared) -->
+              <circle cx="99" cy="258" r="14" fill="#F0C79A"/>
+              <circle cx="141" cy="258" r="14" fill="#F0C79A"/>
+
+              <!-- ============ OUTFIT: 운동복 (gym wear) ============ -->
+              <g id="outfitGym" class="outfit-group show">
+                <path d="M 78 205 Q 120 194 162 205 L 154 240 Q 120 250 86 240 Z" fill="#1C1C1A"/>
+                <circle cx="100" cy="246" r="10" fill="#F0C79A"/>
+                <circle cx="140" cy="246" r="10" fill="#F0C79A"/>
+                <path d="M 82 150 Q 120 139 158 150 L 165 206 Q 120 220 75 206 Z" fill="#A2A29A"/>
+                <circle cx="76" cy="172" r="17" fill="#8C8C84"/>
+                <circle cx="164" cy="172" r="17" fill="#8C8C84"/>
+              </g>
+
+              <!-- ============ OUTFIT: 치마 세트 (jeogori + chima) ============ -->
+              <g id="outfitChima" class="outfit-group">
+                <path d="M 78 180 Q 120 168 162 180 L 182 264 Q 120 284 58 264 Z" fill="#1E2233"/>
+                <path d="M 96 196 L 92 258" fill="none" stroke="#3A4058" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                <path d="M 144 196 L 148 258" fill="none" stroke="#3A4058" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                <path d="M 82 150 Q 120 140 158 150 L 161 181 Q 120 191 79 181 Z" fill="#F5EFDD"/>
+                <path d="M 82 150 Q 120 140 158 150" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.85"/>
+                <path d="M 108 153 L 120 172 L 132 153" fill="none" stroke="#3D3A32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="110" y="177" width="10" height="9" rx="2" fill="#D85A30"/>
+                <path d="M 113 184 Q 106 196 113 208" fill="none" stroke="#D85A30" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="113" cy="212" r="2.3" fill="#E8B84B"/>
+                <circle cx="113" cy="216.5" r="2.8" fill="#E8B84B"/>
+                <circle cx="113" cy="221" r="3.3" fill="#E8B84B"/>
+                <g transform="translate(113,229)">
+                  <ellipse cx="0" cy="-5.5" rx="3.2" ry="5.5" fill="#D85A30" transform="rotate(0)"/>
+                  <ellipse cx="0" cy="-5.5" rx="3.2" ry="5.5" fill="#D85A30" transform="rotate(90)"/>
+                  <ellipse cx="0" cy="-5.5" rx="3.2" ry="5.5" fill="#D85A30" transform="rotate(180)"/>
+                  <ellipse cx="0" cy="-5.5" rx="3.2" ry="5.5" fill="#D85A30" transform="rotate(270)"/>
+                  <circle r="2.8" fill="#E8B84B"/>
+                </g>
+                <path d="M 108 235 L 106 248" fill="none" stroke="#D85A30" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M 113 236 L 113 250" fill="none" stroke="#D85A30" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M 118 235 L 120 248" fill="none" stroke="#D85A30" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="76" cy="172" r="16" fill="#F5EFDD"/>
+                <circle cx="164" cy="172" r="16" fill="#F5EFDD"/>
+              </g>
+
+              <!-- ============ OUTFIT: 바지 세트 (jeogori + baji) ============ -->
+              <g id="outfitBaji" class="outfit-group">
+                <path d="M 78 184 Q 120 173 162 184 L 150 244 Q 120 256 90 244 Z" fill="#1C1C1A"/>
+                <circle cx="100" cy="250" r="10" fill="#F0C79A"/>
+                <circle cx="140" cy="250" r="10" fill="#F0C79A"/>
+                <path d="M 82 150 Q 120 140 158 150 L 161 184 Q 120 194 79 184 Z" fill="#F5EFDD"/>
+                <path d="M 82 150 Q 120 140 158 150" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.85"/>
+                <path d="M 108 153 L 120 172 L 132 153" fill="none" stroke="#3D3A32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="110" y="177" width="10" height="9" rx="2" fill="#0F6E56"/>
+                <path d="M 113 184 Q 106 196 113 208" fill="none" stroke="#0F6E56" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="113" cy="212" r="2.3" fill="#E8B84B"/>
+                <circle cx="113" cy="216.5" r="2.8" fill="#E8B84B"/>
+                <circle cx="113" cy="221" r="3.3" fill="#E8B84B"/>
+                <g transform="translate(113,229)">
+                  <ellipse cx="0" cy="-5.5" rx="3.2" ry="5.5" fill="#0F6E56" transform="rotate(0)"/>
+                  <ellipse cx="0" cy="-5.5" rx="3.2" ry="5.5" fill="#0F6E56" transform="rotate(90)"/>
+                  <ellipse cx="0" cy="-5.5" rx="3.2" ry="5.5" fill="#0F6E56" transform="rotate(180)"/>
+                  <ellipse cx="0" cy="-5.5" rx="3.2" ry="5.5" fill="#0F6E56" transform="rotate(270)"/>
+                  <circle r="2.8" fill="#E8B84B"/>
+                </g>
+                <path d="M 108 235 L 106 248" fill="none" stroke="#0F6E56" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M 113 236 L 113 250" fill="none" stroke="#0F6E56" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M 118 235 L 120 248" fill="none" stroke="#0F6E56" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="76" cy="172" r="16" fill="#F5EFDD"/>
+                <circle cx="164" cy="172" r="16" fill="#F5EFDD"/>
+              </g>
+
+              <!-- hands (paws, drawn on top of torso, no arm limb) -->
+              <circle cx="60" cy="192" r="19" fill="url(#skinGrad)"/>
+              <circle cx="180" cy="192" r="19" fill="url(#skinGrad)"/>
+
+              <!-- binyeo (hairpin) overlay: worn on one side only, rest hidden behind the head -->
+              <g id="hatBinyeo" class="hat-group">
+                <rect x="70" y="132" width="152" height="7" rx="3.5" fill="#8B6F3D"/>
+                <circle cx="222" cy="135.5" r="8.5" fill="#7C2E22"/>
+                <path d="M 222 135 Q 229 150 222 166" fill="none" stroke="#7C2E22" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="221" cy="168" r="3.5" fill="#D85A30"/>
+                <g transform="translate(230,120)">
+                  <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#D85A30" transform="rotate(0)"/>
+                  <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#D85A30" transform="rotate(72)"/>
+                  <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#D85A30" transform="rotate(144)"/>
+                  <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#D85A30" transform="rotate(216)"/>
+                  <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#D85A30" transform="rotate(288)"/>
+                  <circle cx="0" cy="0" r="4" fill="#E8B84B"/>
+                </g>
+              </g>
+
+              <!-- ears (monkey-style, round and set low on the head) -->
+              <circle cx="41" cy="103" r="17" fill="url(#skinGrad)"/>
+              <circle cx="199" cy="103" r="17" fill="url(#skinGrad)"/>
+              <circle cx="44" cy="103" r="8" fill="#F5A28C" opacity="0.5"/>
+              <circle cx="196" cy="103" r="8" fill="#F5A28C" opacity="0.5"/>
+
+              <!-- head -->
+              <circle cx="120" cy="95" r="72" fill="url(#skinGrad)"/>
+
+              <!-- eyes -->
+              <circle cx="97" cy="97" r="6.5" fill="#241F1B"/>
+              <circle cx="143" cy="97" r="6.5" fill="#241F1B"/>
+              <path d="M 86 83 Q 96 77 106 82" fill="none" stroke="#241F1B" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M 134 82 Q 144 77 154 83" fill="none" stroke="#241F1B" stroke-width="3.5" stroke-linecap="round"/>
+
+              <!-- nose -->
+              <circle cx="120" cy="108" r="5.8" fill="#E8A96E"/>
+
+              <!-- mouth: sideways "3" -->
+              <path d="M 104 117 Q 112 126 120 117 Q 128 126 136 117" fill="none" stroke="#241F1B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- cheeks -->
+              <ellipse cx="86" cy="114" rx="13" ry="8" fill="#F5A28C" opacity="0.5"/>
+              <ellipse cx="154" cy="114" rx="13" ry="8" fill="#F5A28C" opacity="0.5"/>
+
+              <!-- hair: 5:5 가르마 (diagonal center part) -->
+              <path d="M 50 88 Q 44 18 120 15 Q 196 18 190 88 Q 190 58 120 58 Q 50 58 50 88 Z" fill="#2B2620"/>
+              <path d="M 108 16 L 132 56" fill="none" stroke="#3A342C" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/>
+
+              <!-- gat (hat) overlay -->
+              <g id="hatGat" class="hat-group">
+                <ellipse cx="120" cy="44" rx="98" ry="13" fill="url(#hatGrad)"/>
+                <path d="M 90 46 L 87 -14 L 153 -14 L 150 46 Z" fill="url(#hatGrad)"/>
+                <ellipse cx="120" cy="-14" rx="33" ry="6" fill="#454542"/>
+                <path d="M 84 51 L 78 148 Q 78 158 100 167" fill="none" stroke="#B5342A" stroke-width="7" stroke-linecap="round"/>
+                <path d="M 156 51 L 162 148 Q 162 158 140 167" fill="none" stroke="#B5342A" stroke-width="7" stroke-linecap="round"/>
+                <path d="M 120 168 L 106 158 L 106 178 Z" fill="#B5342A"/>
+                <path d="M 120 168 L 134 158 L 134 178 Z" fill="#B5342A"/>
+                <rect x="115" y="161" width="10" height="13" rx="3" fill="#7C2E22"/>
+              </g>
+            </svg>
+            <img id="charImg" alt="">
+          </div>
+          <div class="toast" id="toast">운동복 차림으로 시작할게요!</div>
+        </div>
+
+        <div class="name-row">
+          <span class="name-row-label">성함</span>
+          <input type="text" id="charNameInput" class="name-row-input" placeholder="이름" maxlength="20" autocomplete="name">
+          <select id="charCompanyInput" class="name-row-input name-row-company">
+            <option value="" disabled selected>입주사 선택</option>
+            <option value="샘플 A사">샘플 A사</option>
+            <option value="샘플 B사">샘플 B사</option>
+            <option value="샘플 C사">샘플 C사</option>
+            <option value="샘플 D사">샘플 D사</option>
+            <option value="샘플 E사">샘플 E사</option>
+            <option value="샘플 F사">샘플 F사</option>
+            <option value="샘플 G사">샘플 G사</option>
+            <option value="샘플 H사">샘플 H사</option>
+            <option value="샘플 I사">샘플 I사</option>
+            <option value="샘플 J사">샘플 J사</option>
+            <option value="샘플 K사">샘플 K사</option>
+            <option value="샘플 L사">샘플 L사</option>
+            <option value="샘플 M사">샘플 M사</option>
+            <option value="샘플 N사">샘플 N사</option>
+            <option value="샘플 O사">샘플 O사</option>
+            <option value="샘플 P사">샘플 P사</option>
+            <option value="샘플 Q사">샘플 Q사</option>
+            <option value="샘플 R사">샘플 R사</option>
+            <option value="샘플 S사">샘플 S사</option>
+          </select>
+        </div>
+
+        <button class="btn-quickstart" id="quickstartBtn">바로 시작하기 <span>(기본 운동복)</span></button>
+        <div class="divider"><span>또는 직접 꾸며보기</span></div>
+
+        <div class="picker-label">머리</div>
+        <div class="chip-row" id="hatRow">
+          <div class="chip active" data-hat="none">맨머리</div>
+          <div class="chip" data-hat="gat">삿갓</div>
+          <div class="chip" data-hat="binyeo">비녀</div>
+        </div>
+
+        <div class="picker-label">옷</div>
+        <div class="chip-row" id="outfitRow">
+          <div class="chip active" data-outfit="gym">운동복</div>
+          <div class="chip" data-outfit="chima">치마</div>
+          <div class="chip" data-outfit="baji">바지</div>
+        </div>
+
+        <button class="btn-start" id="startBtn">시작하기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen 3: Village map -->
+  <section id="map" class="screen">
+    <div class="village-wrap">
+      <img class="hero" src="../images/health/village_bg.png">
+
+      <a class="zone-hit" data-zone="stretch" style="left:9%;top:25.5%;width:30%;height:14%;"></a>
+      <a class="zone-hit" data-zone="gx" style="left:56%;top:31.5%;width:34%;height:15%;"></a>
+      <a class="zone-hit" data-zone="strength" style="left:9%;top:54%;width:32%;height:14%;"></a>
+      <a class="zone-hit" data-zone="cardio" style="left:56%;top:60%;width:33%;height:14%;"></a>
+      <a class="zone-hit" onclick="openSejongHub()" style="left:36%;top:35%;width:27%;height:16%;"></a>
+
+      <div class="char-block">
+        <div class="speech-bubble" id="speechBubble">오늘도 화이팅! 💪</div>
+        <div class="char-mini" id="charMini">
+          <svg id="charSvgMini" viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="skinGradMini" cx="38%" cy="30%" r="75%">
+                <stop offset="0%" stop-color="#FFF3E4"/>
+                <stop offset="55%" stop-color="#FFDDB0"/>
+                <stop offset="100%" stop-color="#F2C48C"/>
+              </radialGradient>
+              <radialGradient id="hatGradMini" cx="40%" cy="30%" r="80%">
+                <stop offset="0%" stop-color="#3A3A38"/>
+                <stop offset="100%" stop-color="#111110"/>
+              </radialGradient>
+            </defs>
+
+            <circle cx="99" cy="258" r="14" fill="#F0C79A"/>
+            <circle cx="141" cy="258" r="14" fill="#F0C79A"/>
+
+            <g id="outfitGymMini" class="outfit-group show">
+              <path d="M 78 205 Q 120 194 162 205 L 154 240 Q 120 250 86 240 Z" fill="#1C1C1A"/>
+              <circle cx="100" cy="246" r="10" fill="#F0C79A"/>
+              <circle cx="140" cy="246" r="10" fill="#F0C79A"/>
+              <path d="M 82 150 Q 120 139 158 150 L 165 206 Q 120 220 75 206 Z" fill="#A2A29A"/>
+              <circle cx="76" cy="172" r="17" fill="#8C8C84"/>
+              <circle cx="164" cy="172" r="17" fill="#8C8C84"/>
+            </g>
+
+            <g id="outfitChimaMini" class="outfit-group">
+              <path d="M 78 180 Q 120 168 162 180 L 182 264 Q 120 284 58 264 Z" fill="#1E2233"/>
+              <path d="M 96 196 L 92 258" fill="none" stroke="#3A4058" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+              <path d="M 144 196 L 148 258" fill="none" stroke="#3A4058" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+              <path d="M 82 150 Q 120 140 158 150 L 161 181 Q 120 191 79 181 Z" fill="#F5EFDD"/>
+              <path d="M 82 150 Q 120 140 158 150" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.85"/>
+              <path d="M 108 153 L 120 172 L 132 153" fill="none" stroke="#3D3A32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="110" y="177" width="10" height="9" rx="2" fill="#D85A30"/>
+              <path d="M 113 184 Q 106 196 113 208" fill="none" stroke="#D85A30" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="113" cy="212" r="2.3" fill="#E8B84B"/>
+              <circle cx="113" cy="216.5" r="2.8" fill="#E8B84B"/>
+              <circle cx="113" cy="221" r="3.3" fill="#E8B84B"/>
+              <g transform="translate(113,229)">
+                <ellipse cx="0" cy="-5.5" rx="3.2" ry="5.5" fill="#D85A30" transform="rotate(0)"/>
+                <ellipse cx="0" cy="-5.5" rx="3.2" ry="5.5" fill="#D85A30" transform="rotate(90)"/>
+                <ellipse cx="0" cy="-5.5" rx="3.2" ry="5.5" fill="#D85A30" transform="rotate(180)"/>
+                <ellipse cx="0" cy="-5.5" rx="3.2" ry="5.5" fill="#D85A30" transform="rotate(270)"/>
+                <circle r="2.8" fill="#E8B84B"/>
+              </g>
+              <path d="M 108 235 L 106 248" fill="none" stroke="#D85A30" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M 113 236 L 113 250" fill="none" stroke="#D85A30" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M 118 235 L 120 248" fill="none" stroke="#D85A30" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="76" cy="172" r="16" fill="#F5EFDD"/>
+              <circle cx="164" cy="172" r="16" fill="#F5EFDD"/>
+            </g>
+
+            <g id="outfitBajiMini" class="outfit-group">
+              <path d="M 78 184 Q 120 173 162 184 L 150 244 Q 120 256 90 244 Z" fill="#1C1C1A"/>
+              <circle cx="100" cy="250" r="10" fill="#F0C79A"/>
+              <circle cx="140" cy="250" r="10" fill="#F0C79A"/>
+              <path d="M 82 150 Q 120 140 158 150 L 161 184 Q 120 194 79 184 Z" fill="#F5EFDD"/>
+              <path d="M 82 150 Q 120 140 158 150" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.85"/>
+              <path d="M 108 153 L 120 172 L 132 153" fill="none" stroke="#3D3A32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="110" y="177" width="10" height="9" rx="2" fill="#0F6E56"/>
+              <path d="M 113 184 Q 106 196 113 208" fill="none" stroke="#0F6E56" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="113" cy="212" r="2.3" fill="#E8B84B"/>
+              <circle cx="113" cy="216.5" r="2.8" fill="#E8B84B"/>
+              <circle cx="113" cy="221" r="3.3" fill="#E8B84B"/>
+              <g transform="translate(113,229)">
+                <ellipse cx="0" cy="-5.5" rx="3.2" ry="5.5" fill="#0F6E56" transform="rotate(0)"/>
+                <ellipse cx="0" cy="-5.5" rx="3.2" ry="5.5" fill="#0F6E56" transform="rotate(90)"/>
+                <ellipse cx="0" cy="-5.5" rx="3.2" ry="5.5" fill="#0F6E56" transform="rotate(180)"/>
+                <ellipse cx="0" cy="-5.5" rx="3.2" ry="5.5" fill="#0F6E56" transform="rotate(270)"/>
+                <circle r="2.8" fill="#E8B84B"/>
+              </g>
+              <path d="M 108 235 L 106 248" fill="none" stroke="#0F6E56" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M 113 236 L 113 250" fill="none" stroke="#0F6E56" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M 118 235 L 120 248" fill="none" stroke="#0F6E56" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="76" cy="172" r="16" fill="#F5EFDD"/>
+              <circle cx="164" cy="172" r="16" fill="#F5EFDD"/>
+            </g>
+
+            <circle cx="60" cy="192" r="19" fill="url(#skinGradMini)"/>
+            <circle cx="180" cy="192" r="19" fill="url(#skinGradMini)"/>
+
+            <g id="hatBinyeoMini" class="hat-group">
+              <rect x="70" y="132" width="152" height="7" rx="3.5" fill="#8B6F3D"/>
+              <circle cx="222" cy="135.5" r="8.5" fill="#7C2E22"/>
+              <path d="M 222 135 Q 229 150 222 166" fill="none" stroke="#7C2E22" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="221" cy="168" r="3.5" fill="#D85A30"/>
+              <g transform="translate(230,120)">
+                <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#D85A30" transform="rotate(0)"/>
+                <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#D85A30" transform="rotate(72)"/>
+                <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#D85A30" transform="rotate(144)"/>
+                <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#D85A30" transform="rotate(216)"/>
+                <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#D85A30" transform="rotate(288)"/>
+                <circle cx="0" cy="0" r="4" fill="#E8B84B"/>
+              </g>
+            </g>
+
+            <circle cx="41" cy="103" r="17" fill="url(#skinGradMini)"/>
+            <circle cx="199" cy="103" r="17" fill="url(#skinGradMini)"/>
+            <circle cx="44" cy="103" r="8" fill="#F5A28C" opacity="0.5"/>
+            <circle cx="196" cy="103" r="8" fill="#F5A28C" opacity="0.5"/>
+
+            <circle cx="120" cy="95" r="72" fill="url(#skinGradMini)"/>
+
+            <circle cx="97" cy="97" r="6.5" fill="#241F1B"/>
+            <circle cx="143" cy="97" r="6.5" fill="#241F1B"/>
+            <path d="M 86 83 Q 96 77 106 82" fill="none" stroke="#241F1B" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M 134 82 Q 144 77 154 83" fill="none" stroke="#241F1B" stroke-width="3.5" stroke-linecap="round"/>
+
+            <circle cx="120" cy="108" r="5.8" fill="#E8A96E"/>
+
+            <path d="M 104 117 Q 112 126 120 117 Q 128 126 136 117" fill="none" stroke="#241F1B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <ellipse cx="86" cy="114" rx="13" ry="8" fill="#F5A28C" opacity="0.5"/>
+            <ellipse cx="154" cy="114" rx="13" ry="8" fill="#F5A28C" opacity="0.5"/>
+
+            <path d="M 50 88 Q 44 18 120 15 Q 196 18 190 88 Q 190 58 120 58 Q 50 58 50 88 Z" fill="#2B2620"/>
+            <path d="M 108 16 L 132 56" fill="none" stroke="#3A342C" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/>
+
+            <g id="hatGatMini" class="hat-group">
+              <ellipse cx="120" cy="44" rx="98" ry="13" fill="url(#hatGradMini)"/>
+              <path d="M 90 46 L 87 -14 L 153 -14 L 150 46 Z" fill="url(#hatGradMini)"/>
+              <ellipse cx="120" cy="-14" rx="33" ry="6" fill="#454542"/>
+              <path d="M 84 51 L 78 148 Q 78 158 100 167" fill="none" stroke="#B5342A" stroke-width="7" stroke-linecap="round"/>
+              <path d="M 156 51 L 162 148 Q 162 158 140 167" fill="none" stroke="#B5342A" stroke-width="7" stroke-linecap="round"/>
+              <path d="M 120 168 L 106 158 L 106 178 Z" fill="#B5342A"/>
+              <path d="M 120 168 L 134 158 L 134 178 Z" fill="#B5342A"/>
+              <rect x="115" y="161" width="10" height="13" rx="3" fill="#7C2E22"/>
+            </g>
+          </svg>
+          <img id="charImgMini" alt="">
+        </div>
+      </div>
+
+      <div class="dday-num" id="ddayBadge">D-13</div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      <div class="progress-count"><span id="progressDone">0</span><span class="progress-slash">/</span><span id="progressTotal">12</span></div>
+    </div>
+  </section>
+
+  <!-- Screen 2: Mission list -->
+  <section id="missions" class="screen">
+    <div class="mission-wrap">
+      <img class="hero" id="missionHero" src="">
+      <a class="mission-back" onclick="goTo('map')"></a>
+      <div class="mission-list" id="missionList"></div>
+
+      <div class="popup-overlay" id="missionPopup" onclick="if(event.target===this) closeMissionPopup();">
+        <div class="popup-card">
+          <div class="popup-header">아래 기구 중 하나를 선택하여 운동하세요</div>
+          <div class="popup-gallery" id="popupGallery"></div>
+          <div class="popup-badge" id="popupBadge"></div>
+          <div class="popup-sets"><span id="popupSets"></span></div>
+          <button class="popup-verify-btn" id="popupVerifyBtn" onclick="goToVerify()"></button>
+        </div>
+        <div class="popup-gx-alt" id="popupGxAlt" onclick="goToStretchInstead()">
+          <div class="popup-gx-alt-text">그룹운동 예약을 못하셨나요?<br><b>대신 스트레칭으로 쿨다운하기 →</b></div>
+          <div class="popup-gx-alt-photos">
+            <img src="../images/health/equipment/gx-cooldown-1.jpg">
+            <img src="../images/health/equipment/gx-cooldown-2.jpg">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen 3: Photo verification -->
+  <section id="verify" class="screen">
+    <div class="verify-wrap">
+      <img class="hero" src="../images/health/mission_verify_bg.png">
+      <a class="verify-back" onclick="closeVerify()"></a>
+      <div class="verify-title">인증샷을<br>올려주세요.</div>
+      <div class="verify-subtitle" id="verifySubtitle">기구가 보이는 사진 한 장이면 충분합니다.</div>
+      <div class="verify-gallery" id="verifyGallery"></div>
+      <div class="verify-badge" id="verifyBadge"></div>
+      <div class="verify-sets"><span id="verifySets"></span></div>
+      <div class="verify-photo" id="verifyPhoto" onclick="document.getElementById('verifyFileInput').click();">
+        <div class="verify-photo-placeholder">
+          <div class="verify-photo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#F7F5F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M8 8l4-4 4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          </div>
+          <div class="verify-photo-title">탭해서 사진 올리기</div>
+          <div class="verify-photo-subtitle">기구와 함께 나와야 인증돼요</div>
+        </div>
+        <img id="verifyPhotoImg" src="">
+      </div>
+      <input type="file" id="verifyFileInput" accept="image/*" capture="environment" style="display:none;">
+      <div class="verify-checkbox-row" id="verifyCheckboxRow">
+        <div class="verify-checkbox" id="verifyCheckbox" onclick="toggleVerifyCheckbox()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <div class="verify-checkbox-label" id="verifyCheckboxLabel">운동 기구 사진을 찍어 인증해주세요.</div>
+      </div>
+      <button class="verify-complete-btn" id="verifyCompleteBtn" onclick="completeVerify()">인증 완료하기</button>
+    </div>
+  </section>
+
+  <!-- Screen 4: Puzzle collection -->
+  <section id="puzzle" class="screen">
+    <div class="puzzle-wrap">
+      <img class="hero" src="../images/health/puzzle_collection_bg.png">
+      <a class="puzzle-back" onclick="goTo('map')"></a>
+      <h2 class="puzzle-title">십이교 놀이</h2>
+      <p class="puzzle-sub">미션을 인증할 때마다 조각을 하나씩 랜덤으로 모을 수 있어요. 12개를 모두 모으면 십이교 놀이를 시작할 수 있어요!</p>
+      <div class="puzzle-grid" id="puzzleGrid"></div>
+      <div class="puzzle-progress" id="puzzleProgress">0/12 조각 모음</div>
+      <button class="puzzle-play-btn" id="puzzlePlayBtn" onclick="if(!this.disabled) goTo('puzzlePlay')" disabled>모든 조각을 모으면 시작할 수 있어요</button>
+    </div>
+  </section>
+
+  <!-- Screen 5: Puzzle play -->
+  <section id="puzzlePlay" class="screen">
+    <div class="puzzle-play-wrap">
+      <img class="hero" src="../images/health/puzzle_play_bg.png">
+      <a class="puzzle-play-back" onclick="goTo('map')"></a>
+      <h2 class="puzzle-play-title">세종대왕 어진 맞추기</h2>
+      <p class="puzzle-play-sub">조각 두 개를 순서대로 탭하면 자리가 바뀌어요. 원래 그림대로 모두 맞춰보세요!</p>
+      <div class="jigsaw-board-wrap">
+        <div class="jigsaw-board" id="jigsawBoard"></div>
+        <button class="jigsaw-reset" onclick="shuffleJigsaw()">다시 섞기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Puzzle completion overlay -->
+  <div class="puzzle-complete-overlay" id="puzzleCompleteOverlay">
+    <div class="puzzle-complete-card">
+      <img class="puzzle-complete-img" src="../images/health/sejong_portrait.png" alt="세종대왕 어진">
+      <h3>십이교 완성!</h3>
+      <div class="puzzle-complete-text">
+        <p>세종대왕은 재위 기간 동안 백성을 위한 수많은 업적을 남긴 조선의 왕이에요.</p>
+        <p>백성이 글을 몰라 억울한 일을 당하지 않도록 훈민정음(한글)을 창제했고, 측우기·앙부일구·자격루 등 과학 기구도 만들었어요.</p>
+        <p>또한 4군 6진을 개척해 국경을 안정시키고, 농사직설을 펴내 농업 기술을 널리 전하는 등 다방면에서 나라를 튼튼하게 했습니다.</p>
+        <p>이 모든 업적은 백성을 아끼는 마음에서 비롯됐어요. 오늘 십이교를 완성한 것처럼, 작은 정성이 모여 큰 변화를 만든다는 걸 기억해주세요.</p>
+      </div>
+      <button class="puzzle-complete-btn" onclick="closePuzzleComplete()">닫기</button>
+    </div>
+  </div>
+
+  <!-- Sejong shrine hub: character customization + puzzle entry -->
+  <div class="sejong-hub-overlay" id="sejongHubOverlay" onclick="if(event.target===this) closeSejongHub();">
+    <div class="sejong-hub-card">
+      <h3>세종대왕 어전</h3>
+      <p class="sejong-hub-sub">무엇을 하고 싶으신가요?</p>
+      <a class="sejong-hub-btn" onclick="closeSejongHub(); goTo('select');">캐릭터 소품 변경하기</a>
+      <button class="sejong-hub-btn sejong-hub-btn-alt" onclick="closeSejongHub(); goTo('puzzle');">십이교 놀이 하러 가기</button>
+      <button class="sejong-hub-close" onclick="closeSejongHub()">닫기</button>
+    </div>
+  </div>
+
+  <!-- Mission-complete celebration overlay -->
+  <div class="celebrate-overlay" id="celebrateOverlay">
+    <div class="celebrate-particles" id="celebrateParticles"></div>
+    <div class="celebrate-card">
+      <div class="celebrate-character" id="celebrateCharacter"></div>
+      <div class="celebrate-message" id="celebrateMessage"></div>
+      <div class="celebrate-piece-box" id="celebratePieceBox">
+        <div class="celebrate-piece-icon" id="celebratePieceIcon"></div>
+        <div class="celebrate-piece-caption">십이교 조각을 획득했어요!</div>
+      </div>
+      <button class="celebrate-btn" onclick="closeCelebration()">좋아요!</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const missionIcons = {
+  stretch: `<svg viewBox="0 0 24 24" fill="none" stroke="#FBF9F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><circle cx="12" cy="4.5" r="2" fill="#FBF9F4" stroke="none"/><path d="M12 7v6M12 9l-5 3M12 9l5 3M12 13l-3 7M12 13l3 7"/></svg>`,
+  gx: `<svg viewBox="0 0 24 24" fill="none" stroke="#FBF9F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><circle cx="12" cy="4.5" r="2" fill="#FBF9F4" stroke="none"/><path d="M12 7v5M12 8l-5-3M12 8l5-3M12 12l-4 8M12 12l4 8"/></svg>`,
+  strength: `<svg viewBox="0 0 24 24" width="24" height="24"><rect x="1.5" y="9.5" width="4" height="5" rx="1.2" fill="#FBF9F4"/><rect x="18.5" y="9.5" width="4" height="5" rx="1.2" fill="#FBF9F4"/><rect x="4.5" y="11" width="15" height="2" fill="#FBF9F4"/></svg>`,
+  cardio: `<svg viewBox="0 0 24 24" fill="none" stroke="#FBF9F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><circle cx="15" cy="4.5" r="2" fill="#FBF9F4" stroke="none"/><path d="M4 20l4-5 3 2 3-6 2 3h4"/><path d="M11 11l2-3-3-2-2 3 2 2z" fill="#FBF9F4" stroke="none"/></svg>`
+};
+
+const GH_RAW = '../images/health/';
+const zones = {
+  stretch: { name:'스트레칭', color:'#AD8A45', bg: GH_RAW + 'mission_stretch_bg.png', sets:'1세트', reps:'10분', missions:['기구 스트레칭','폼롤러·매트 스트레칭','엘라스코 스트레칭'] },
+  gx: { name:'그룹운동', color:'#D85A30', bg: GH_RAW + 'mission_gx_bg.png', sets:'1세트', reps:'30분', missions:['그룹운동 프로그램'] },
+  strength: { name:'근력', color:'#1C1C1A', bg: GH_RAW + 'mission_strength_bg.png', sets:'3세트', reps:'12회', missions:['등 운동','하체 운동','가슴 운동','어깨 운동','프리웨이트'] },
+  cardio: { name:'유산소', color:'#0F6E56', bg: GH_RAW + 'mission_cardio_bg.png', sets:'1세트', reps:'20분', missions:['사이클 타기','트레드밀·계단·일립티컬','무동력·싱크로'] }
+};
+
+const ordinalKo = ['첫 번째','두 번째','세 번째','네 번째','다섯 번째','여섯 번째'];
+
+/* ---------- Google Sheet challenge log (shared Apps Script backend) ---------- */
+// 자강피트니스 챌린지 백엔드(8월/9월과 같은 배포)의 웹앱 URL.
+// doPost가 month:"10월" 필드를 보고 10월 전용 분기로 자동 라우팅하므로,
+// 9월 사이트가 쓰는 배포와 URL이 같아도 서로 섞이지 않아요.
+const SHEET_LOG_URL = 'https://demo.invalid/sheet';
+function logMissionToSheet(missionKey, photoDataUrl){
+  if(!SHEET_LOG_URL) return;
+  let name = '';
+  let company = '';
+  try{
+    name = (localStorage.getItem('gsf_name') || '').trim();
+    company = (localStorage.getItem('gsf_company') || '').trim();
+  }catch(e){}
+  if(!name) return;
+  // 동명이인이어도 시트에서 서로 다른 사람으로 구분되도록, 입주사명을 이름에
+  // 붙여서 보내요. (백엔드는 이름 문자열만으로 사람을 구분하기 때문에 백엔드
+  // 코드를 안 건드리고 이 방법으로 해결해요.)
+  const displayName = company ? `${name}(${company})` : name;
+  const zoneKey = missionKey.split('-')[0];
+  const equipOptions = EQUIP_OPTIONS[missionKey] || [];
+  const payload = {
+    month: '10월',
+    name: displayName,
+    zoneKey,
+    missionId: missionKey,
+    title: missionNameFromKey(missionKey),
+    equipment: equipOptions.map(o => o.name).join(' · '),
+    photo: photoDataUrl || ''
+  };
+  try{
+    fetch(SHEET_LOG_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+  }catch(e){}
+}
+
+const EQUIP_DIR = GH_RAW + 'equipment/';
+const EQUIP_OPTIONS = {
+  'strength-0': [ // 등 운동
+    {name:'랫풀다운', img:'back-lat.jpg'},
+    {name:'로우머신', img:'back-lowrow.jpg'},
+    {name:'암풀다운·펑셔널', img:'back-cable.jpg'},
+    {name:'플레이트로드 로우', img:'back-platerow.jpg'},
+  ],
+  'strength-1': [ // 하체 운동 (머신)
+    {name:'레그프레스', img:'legs-press.jpg'},
+    {name:'레그익스텐션·컬', img:'legs-extcurl.jpg'},
+    {name:'어덕터·어브덕터', img:'legs-abd.jpg'},
+    {name:'플레이트로드 스쿼트', img:'legs-squat.jpg'},
+  ],
+  'strength-2': [ // 가슴 운동 (머신 + 프리웨이트: 스미스 머신·바벨·덤벨)
+    {name:'체스트프레스', img:'chest-press.jpg'},
+    {name:'펙덱', img:'chest-pectoral.jpg'},
+    {name:'인클라인 체스트프레스', img:'chest-incline.jpg'},
+    {name:'벤치프레스', img:'chest-bench.jpg'},
+    {name:'스미스 머신', img:'strength-smith.jpg'},
+    {name:'바벨', img:'strength-barbell.jpg'},
+    {name:'덤벨', img:'strength-dumbbell.jpg'},
+  ],
+  'strength-3': [ // 어깨 운동 (머신 + 프리웨이트: 스미스 머신·덤벨)
+    {name:'숄더프레스 머신', img:'strength-shoulderpress.jpg'},
+    {name:'스미스 머신', img:'strength-smith.jpg'},
+    {name:'덤벨', img:'strength-dumbbell.jpg'},
+  ],
+  'strength-4': [ // 프리웨이트 (상체: 덤벨로우·바벨로우·데드리프트 / 하체: 스쿼트·불가리안 스플릿 스쿼트·런지·스티프 데드리프트 등) - 사진은 아래 기구 중 하나로 인증
+    {name:'덤벨', img:'strength-dumbbell.jpg'},
+    {name:'바벨', img:'strength-barbell.jpg'},
+  ],
+  'cardio-0': [ // 사이클 타기
+    {name:'사이클', img:'cardio-bike.jpg'},
+    {name:'로잉머신', img:'cardio-row.jpg'},
+  ],
+  'cardio-1': [ // 트레드밀·계단·일립티컬
+    {name:'러닝머신', img:'cardio-treadmill.jpg'},
+    {name:'천국의 계단', img:'cardio-stepmill.jpg'},
+    {name:'일립티컬', img:'cardio-elliptical.jpg'},
+  ],
+  'cardio-2': [ // 무동력·싱크로
+    {name:'무동력머신', img:'cardio-manual.jpg'},
+    {name:'싱크로', img:'cardio-synchro.jpg'},
+  ],
+  'gx-0': [ // 그룹운동 프로그램
+    {name:'파워코어 트레이닝', img:'gx-powercore.jpg'},
+    {name:'덤벨 트레이닝', img:'gx-dumbbell.jpg'},
+    {name:'요가', img:'gx-yoga.jpg'},
+    {name:'매트필라테스', img:'gx-matpilates.jpg'},
+  ],
+  'stretch-0': [ // 기구 스트레칭
+    {name:'스트레칭 기구 (전면)', img:'stretch-anterior.jpg'},
+    {name:'스트레칭 기구 (후면)', img:'stretch-posterior.jpg'},
+  ],
+  'stretch-1': [ // 폼롤러·매트 스트레칭
+    {name:'폼롤러', img:'stretch-foamroll.jpg'},
+  ],
+  'stretch-2': [ // 엘라스코 스트레칭
+    {name:'엘라스코', img:'stretch-elasko.jpg'},
+  ],
+};
+
+function renderGallery(containerEl, missionKey){
+  const options = EQUIP_OPTIONS[missionKey] || [];
+  const single = options.length <= 1;
+  containerEl.innerHTML = options.map(opt => `
+    <div class="popup-gallery-item verify-gallery-item${opt.img ? '' : ' no-photo'}" style="width:${single ? '100%' : '68%'};">
+      ${opt.img ? `<img src="${EQUIP_DIR + opt.img}">` : ''}
+      <span>${opt.name}</span>
+    </div>
+  `).join('');
+}
+
+/* ---------- Daily certification limit (once per day, like the Sept challenge) ---------- */
+function todayStr(){
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function usedStampToday(){
+  try{ return localStorage.getItem('gsf_last_certify_date') === todayStr(); }
+  catch(e){ return false; }
+}
+function markStampToday(){
+  try{ localStorage.setItem('gsf_last_certify_date', todayStr()); }catch(e){}
+}
+
+function closeAllOverlays(){
+  ['sejongHubOverlay','missionPopup','celebrateOverlay','puzzleCompleteOverlay'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.classList.remove('show');
+  });
+}
+function applyScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  if(id === 'map'){ updateProgressUI(); restoreCharacterMini(); }
+  if(id === 'puzzle') renderPuzzleGrid();
+  if(id === 'puzzlePlay') shuffleJigsaw();
+}
+function goTo(id){
+  applyScreen(id);
+  // 안드로이드/갤럭시 뒤로가기가 이 앱 안의 화면 이동으로 인식되도록, 화면을
+  // 바꿀 때마다 히스토리 항목을 하나씩 쌓아요. 그래야 뒤로가기를 눌렀을 때
+  // 바로 이전 화면(예: 미션 목록)으로 돌아가지, 앱을 나가거나 맨 처음 화면으로
+  // 튕기지 않아요.
+  try{ history.pushState({screen:id}, ''); }catch(e){}
+}
+window.addEventListener('popstate', (e)=>{
+  closeAllOverlays();
+  applyScreen((e.state && e.state.screen) || 'map');
+});
+
+function openSejongHub(){
+  document.getElementById('sejongHubOverlay').classList.add('show');
+}
+function closeSejongHub(){
+  document.getElementById('sejongHubOverlay').classList.remove('show');
+}
+
+let currentZoneKey = null;
+
+document.querySelectorAll('.zone-hit[data-zone]').forEach(zoneEl=>{
+  zoneEl.addEventListener('click', ()=>{
+    const key = zoneEl.dataset.zone;
+    currentZoneKey = key;
+    const z = zones[key];
+    document.getElementById('missionHero').src = z.bg;
+    renderMissionList(key);
+    goTo('missions');
+  });
+});
+
+function renderMissionList(key){
+  const z = zones[key];
+  const done = getDoneSet();
+  const list = document.getElementById('missionList');
+  list.innerHTML = '';
+  z.missions.forEach((m,i)=>{
+    const missionKey = key + '-' + i;
+    const isDone = !!done[missionKey];
+    const ordinal = ordinalKo[i] || `${i+1}번째`;
+    const item = document.createElement('div');
+    item.className = 'mission-item' + (isDone ? ' done' : '');
+    item.dataset.key = missionKey;
+    item.innerHTML = `
+      <div class="mission-icon">${isDone ? '✓' : missionIcons[key]}</div>
+      <div class="mission-badge">미션 ${ordinal}</div>
+      <div class="mission-name-bar">${m}</div>`;
+    list.appendChild(item);
+  });
+}
+
+document.getElementById('missionList').addEventListener('click', (e)=>{
+  const item = e.target.closest('.mission-item');
+  if(!item) return;
+  const key = item.dataset.key;
+  const done = getDoneSet();
+  if(done[key]){
+    openMissionReview(key);
+  } else {
+    openMissionPopup(key);
+  }
+});
+
+/* ---------- Mission verification popup + photo verify screen ---------- */
+let currentMissionKey = null;
+let verifyReviewMode = false;
+let pendingVerifyPhoto = null;
+
+function getMissionPhotos(){
+  try{ return JSON.parse(localStorage.getItem('gsf_mission_photos') || '{}'); }
+  catch(e){ return {}; }
+}
+function saveMissionPhoto(key, dataUrl){
+  const photos = getMissionPhotos();
+  photos[key] = dataUrl;
+  try{ localStorage.setItem('gsf_mission_photos', JSON.stringify(photos)); }catch(e){}
+}
+
+function missionNameFromKey(key){
+  const [zoneKey, idx] = key.split('-');
+  return zones[zoneKey].missions[Number(idx)];
+}
+
+function openMissionPopup(key){
+  currentMissionKey = key;
+  const zoneKey = key.split('-')[0];
+  const z = zones[zoneKey];
+  document.getElementById('popupBadge').textContent = missionNameFromKey(key);
+  document.getElementById('popupSets').textContent = `${z.sets} X ${z.reps}씩`;
+  renderGallery(document.getElementById('popupGallery'), key);
+  document.getElementById('popupVerifyBtn').classList.toggle('disabled', usedStampToday());
+  document.getElementById('popupGxAlt').classList.toggle('show', zoneKey === 'gx');
+  document.getElementById('missionPopup').classList.add('show');
+}
+
+// 그룹운동 수업 예약을 못 했을 때 쓰라고 넣은 대체 동선이에요. gx-0를 완료 처리하지
+// 않고, 그냥 스트레칭 존의 미션 목록으로 자연스럽게 넘어가게만 해줍니다 - 그 사람이
+// 이미 완료한 스트레칭 미션이 있으면 평소처럼 알아서 "완료" 표시로 보여요.
+function goToStretchInstead(){
+  closeMissionPopup();
+  currentZoneKey = 'stretch';
+  document.getElementById('missionHero').src = zones.stretch.bg;
+  renderMissionList('stretch');
+  goTo('missions');
+}
+function closeMissionPopup(){
+  document.getElementById('missionPopup').classList.remove('show');
+}
+
+function resetVerifyScreen(){
+  verifyReviewMode = false;
+  pendingVerifyPhoto = null;
+  const photoBox = document.getElementById('verifyPhoto');
+  photoBox.classList.remove('has-photo');
+  photoBox.classList.remove('review');
+  document.getElementById('verifyPhotoImg').src = '';
+  document.getElementById('verifyFileInput').value = '';
+  document.getElementById('verifyCheckbox').classList.remove('checked');
+  document.getElementById('verifyCheckboxRow').classList.remove('review');
+  document.getElementById('verifySubtitle').textContent = '기구가 보이는 사진 한 장이면 충분합니다.';
+  document.getElementById('verifyCheckboxLabel').textContent = '운동 기구 사진을 찍어 인증해주세요.';
+  const btn = document.getElementById('verifyCompleteBtn');
+  btn.textContent = '인증 완료하기';
+  btn.classList.remove('disabled');
+}
+
+function goToVerify(){
+  if(!currentMissionKey) return;
+  if(usedStampToday()) return;
+  const zoneKey = currentMissionKey.split('-')[0];
+  const z = zones[zoneKey];
+  document.getElementById('verifyBadge').textContent = missionNameFromKey(currentMissionKey);
+  document.getElementById('verifySets').textContent = `${z.sets} X ${z.reps}씩`;
+  renderGallery(document.getElementById('verifyGallery'), currentMissionKey);
+  resetVerifyScreen();
+  closeMissionPopup();
+  goTo('verify');
+}
+
+/* ---------- Review a mission already certified (like the Sept challenge) ---------- */
+function openMissionReview(key){
+  currentMissionKey = key;
+  verifyReviewMode = true;
+  const zoneKey = key.split('-')[0];
+  const z = zones[zoneKey];
+  document.getElementById('verifyBadge').textContent = missionNameFromKey(key);
+  document.getElementById('verifySets').textContent = `${z.sets} X ${z.reps}씩`;
+  renderGallery(document.getElementById('verifyGallery'), key);
+
+  const photo = getMissionPhotos()[key];
+  const photoBox = document.getElementById('verifyPhoto');
+  document.getElementById('verifyPhotoImg').src = photo || '';
+  photoBox.classList.toggle('has-photo', !!photo);
+  photoBox.classList.add('review');
+
+  document.getElementById('verifyCheckbox').classList.add('checked');
+  document.getElementById('verifyCheckboxRow').classList.add('review');
+  document.getElementById('verifySubtitle').textContent = '인증했던 사진과 기구예요.';
+  document.getElementById('verifyCheckboxLabel').textContent = '이미 인증을 완료한 미션이에요.';
+
+  const btn = document.getElementById('verifyCompleteBtn');
+  btn.textContent = '인증 완료됨';
+  btn.classList.add('disabled');
+
+  closeMissionPopup();
+  goTo('verify');
+}
+
+function closeVerify(){
+  verifyReviewMode = false;
+  goTo('missions');
+}
+
+document.getElementById('verifyFileInput').addEventListener('change', (e)=>{
+  const file = e.target.files && e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev)=>{
+    const img = new Image();
+    img.onload = ()=>{
+      const maxDim = 640;
+      let w = img.width, h = img.height;
+      if(w > maxDim || h > maxDim){
+        if(w >= h){ h = Math.round(h * maxDim / w); w = maxDim; }
+        else { w = Math.round(w * maxDim / h); h = maxDim; }
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      pendingVerifyPhoto = canvas.toDataURL('image/jpeg', 0.82);
+      document.getElementById('verifyPhotoImg').src = pendingVerifyPhoto;
+      document.getElementById('verifyPhoto').classList.add('has-photo');
+      document.getElementById('verifyCheckbox').classList.add('checked');
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+function toggleVerifyCheckbox(){
+  if(verifyReviewMode) return;
+  document.getElementById('verifyCheckbox').classList.toggle('checked');
+}
+
+function completeVerify(){
+  if(verifyReviewMode) return;
+  if(!document.getElementById('verifyCheckbox').classList.contains('checked')){
+    const box = document.getElementById('verifyCheckbox');
+    box.style.transition = 'transform .1s ease';
+    box.style.transform = 'translateX(-4px)';
+    setTimeout(()=>{ box.style.transform = 'translateX(4px)'; }, 80);
+    setTimeout(()=>{ box.style.transform = ''; }, 160);
+    return;
+  }
+  setDone(currentMissionKey, true);
+  markStampToday();
+  if(pendingVerifyPhoto){ saveMissionPhoto(currentMissionKey, pendingVerifyPhoto); }
+  logMissionToSheet(currentMissionKey, pendingVerifyPhoto);
+  updateProgressUI();
+  const zoneKey = currentMissionKey.split('-')[0];
+  renderMissionList(zoneKey);
+  showCelebration();
+}
+
+/* ---------- 십이교 놀이 (12-piece puzzle) ---------- */
+const PUZZLE_PIECE_COUNT = 12;
+const celebrateMessages = [
+  '오늘도 운동 완료! 정말 멋져요',
+  '꾸준함이 최고예요, 잘하고 있어요!',
+  '땀 흘린 당신, 오늘도 승리!',
+  '한 걸음 더 건강해졌어요',
+  '역시! 계속 이렇게만 해봐요',
+  '오늘도 스스로와의 약속을 지켰어요',
+  '건강한 습관이 하나씩 쌓이고 있어요',
+];
+function getPuzzlePieces(){
+  try{ return JSON.parse(localStorage.getItem('gsf_puzzle_pieces') || '[]'); }
+  catch(e){ return []; }
+}
+function savePuzzlePieces(arr){
+  try{ localStorage.setItem('gsf_puzzle_pieces', JSON.stringify(arr)); }catch(e){}
+}
+function awardRandomPiece(){
+  const owned = getPuzzlePieces();
+  if(owned.length >= PUZZLE_PIECE_COUNT) return null;
+  const remaining = [...Array(PUZZLE_PIECE_COUNT).keys()].filter(i => !owned.includes(i));
+  const pick = remaining[Math.floor(Math.random()*remaining.length)];
+  owned.push(pick);
+  savePuzzlePieces(owned);
+  return pick;
+}
+function puzzlePieceIconHTML(i){
+  return `<div class="puzzle-piece-icon" style="clip-path:${jigsawClipPath(i)};background-position:${jigsawBackgroundPos(i)};"></div>`;
+}
+function renderPuzzleGrid(){
+  const owned = getPuzzlePieces();
+  const grid = document.getElementById('puzzleGrid');
+  grid.innerHTML = [...Array(PUZZLE_PIECE_COUNT).keys()].map(i => {
+    const has = owned.includes(i);
+    return `<div class="puzzle-slot${has ? ' filled' : ''}">${
+      has ? puzzlePieceIconHTML(i) : '<span class="puzzle-slot-q">?</span>'
+    }</div>`;
+  }).join('');
+  document.getElementById('puzzleProgress').textContent = `${owned.length}/${PUZZLE_PIECE_COUNT} 조각 모음`;
+  const playBtn = document.getElementById('puzzlePlayBtn');
+  if(owned.length >= PUZZLE_PIECE_COUNT){
+    playBtn.disabled = false;
+    playBtn.textContent = '십이교 놀이 시작하기';
+  } else {
+    playBtn.disabled = true;
+    playBtn.textContent = '모든 조각을 모으면 시작할 수 있어요';
+  }
+}
+
+/* ---------- 세종대왕 어진 맞추기 (photo jigsaw, triangular tangram-style tap-to-swap) ---------- */
+const JIGSAW_CELL_COLS = 3;
+const JIGSAW_CELL_ROWS = 2;
+const JIGSAW_TOTAL = JIGSAW_CELL_COLS * JIGSAW_CELL_ROWS * 2;
+let jigsawState = [];
+let jigsawSelected = null;
+
+function isSolved(state){
+  return state.every((pieceIdx, slotIdx) => pieceIdx === slotIdx);
+}
+function shuffleJigsaw(){
+  jigsawSelected = null;
+  const arr = [...Array(JIGSAW_TOTAL).keys()];
+  do {
+    for(let i = arr.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+  } while(isSolved(arr));
+  jigsawState = arr;
+  renderJigsaw();
+}
+function jigsawCellRowCol(cellIdx){
+  return { row: Math.floor(cellIdx / JIGSAW_CELL_COLS), col: cellIdx % JIGSAW_CELL_COLS };
+}
+function jigsawDiagonal(cellIdx){
+  const { row, col } = jigsawCellRowCol(cellIdx);
+  return (row + col) % 2 === 0 ? 'nwse' : 'nesw';
+}
+function jigsawClipPath(slotIdx){
+  const cellIdx = Math.floor(slotIdx / 2);
+  const half = slotIdx % 2;
+  const dir = jigsawDiagonal(cellIdx);
+  if(dir === 'nwse'){
+    return half === 0
+      ? 'polygon(0% 0%, 100% 0%, 100% 100%)'
+      : 'polygon(0% 0%, 100% 100%, 0% 100%)';
+  }
+  return half === 0
+    ? 'polygon(0% 0%, 100% 0%, 0% 100%)'
+    : 'polygon(100% 0%, 100% 100%, 0% 100%)';
+}
+function jigsawBackgroundPos(pieceIdx){
+  const cellIdx = Math.floor(pieceIdx / 2);
+  const { row, col } = jigsawCellRowCol(cellIdx);
+  const posX = (col / (JIGSAW_CELL_COLS - 1)) * 100;
+  const posY = (row / (JIGSAW_CELL_ROWS - 1)) * 100;
+  return `${posX}% ${posY}%`;
+}
+function renderJigsaw(){
+  const board = document.getElementById('jigsawBoard');
+  const cellCount = JIGSAW_CELL_COLS * JIGSAW_CELL_ROWS;
+  let html = '';
+  for(let cellIdx = 0; cellIdx < cellCount; cellIdx++){
+    html += '<div class="jigsaw-cell">';
+    for(let half = 0; half < 2; half++){
+      const slotIdx = cellIdx * 2 + half;
+      const pieceIdx = jigsawState[slotIdx];
+      const sel = slotIdx === jigsawSelected ? ' selected' : '';
+      html += `<div class="jigsaw-tile${sel}" style="clip-path:${jigsawClipPath(slotIdx)};background-position:${jigsawBackgroundPos(pieceIdx)};" onclick="onJigsawTileClick(${slotIdx})"></div>`;
+    }
+    html += '</div>';
+  }
+  board.innerHTML = html;
+}
+function onJigsawTileClick(slotIdx){
+  if(jigsawSelected === null){
+    jigsawSelected = slotIdx;
+    renderJigsaw();
+    return;
+  }
+  if(jigsawSelected === slotIdx){
+    jigsawSelected = null;
+    renderJigsaw();
+    return;
+  }
+  [jigsawState[jigsawSelected], jigsawState[slotIdx]] = [jigsawState[slotIdx], jigsawState[jigsawSelected]];
+  jigsawSelected = null;
+  renderJigsaw();
+  if(isSolved(jigsawState)){
+    setTimeout(showPuzzleComplete, 350);
+  }
+}
+function showPuzzleComplete(){
+  document.getElementById('puzzleCompleteOverlay').classList.add('show');
+}
+function closePuzzleComplete(){
+  document.getElementById('puzzleCompleteOverlay').classList.remove('show');
+  goTo('puzzle');
+}
+
+function renderCelebrationCharacter(){
+  const container = document.getElementById('celebrateCharacter');
+  const original = document.getElementById('charMini');
+  let html = original.outerHTML;
+  html = html.replace(/skinGradMini/g, 'skinGradCelebrate').replace(/hatGradMini/g, 'hatGradCelebrate');
+  html = html.replace('id="charMini"', 'id="charMiniCelebrate"').replace('id="charSvgMini"', 'id="charSvgCelebrate"');
+  html = html.replace('id="outfitGymMini"', 'id="outfitGymCelebrate"').replace('id="outfitChimaMini"', 'id="outfitChimaCelebrate"').replace('id="outfitBajiMini"', 'id="outfitBajiCelebrate"');
+  html = html.replace('id="hatGatMini"', 'id="hatGatCelebrate"').replace('id="hatBinyeoMini"', 'id="hatBinyeoCelebrate"');
+  html = html.replace('id="charImgMini"', 'id="charImgCelebrate"');
+  container.innerHTML = html;
+  let hatKey, outfitKey;
+  try{
+    hatKey = localStorage.getItem('gsf_hat');
+    outfitKey = localStorage.getItem('gsf_outfit');
+  }catch(e){}
+  const hatMap = { gat: container.querySelector('#hatGatCelebrate'), binyeo: container.querySelector('#hatBinyeoCelebrate') };
+  Object.values(hatMap).forEach(el=>el && el.classList.remove('show'));
+  if(hatKey && hatMap[hatKey]) hatMap[hatKey].classList.add('show');
+  const outfitMap = { gym: container.querySelector('#outfitGymCelebrate'), chima: container.querySelector('#outfitChimaCelebrate'), baji: container.querySelector('#outfitBajiCelebrate') };
+  Object.values(outfitMap).forEach(el=>el && el.classList.remove('show'));
+  (outfitMap[outfitKey] || outfitMap.gym).classList.add('show');
+  syncCharImgFor('charSvgCelebrate', 'charImgCelebrate');
+}
+function spawnCelebrationParticles(){
+  const container = document.getElementById('celebrateParticles');
+  container.innerHTML = '';
+  const emojis = ['🌸','🌷','🦋','✨','🌼','🎉'];
+  const count = 32;
+  for(let i = 0; i < count; i++){
+    const el = document.createElement('span');
+    el.className = 'celebrate-particle';
+    el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    const angle = Math.random()*Math.PI*2;
+    const dist = 90 + Math.random()*170;
+    el.style.fontSize = (16 + Math.random()*14) + 'px';
+    el.style.setProperty('--dx', (Math.cos(angle)*dist)+'px');
+    el.style.setProperty('--dy', (Math.sin(angle)*dist)+'px');
+    el.style.setProperty('--rot', (Math.random()*360-180)+'deg');
+    el.style.animationDuration = (1.1 + Math.random()*0.5) + 's';
+    el.style.animationDelay = (Math.random()*0.25)+'s';
+    container.appendChild(el);
+  }
+}
+function showCelebration(){
+  document.getElementById('celebrateMessage').textContent = celebrateMessages[Math.floor(Math.random()*celebrateMessages.length)];
+  const pieceIdx = awardRandomPiece();
+  const pieceBox = document.getElementById('celebratePieceBox');
+  if(pieceIdx !== null){
+    document.getElementById('celebratePieceIcon').innerHTML = puzzlePieceIconHTML(pieceIdx);
+    pieceBox.style.display = 'flex';
+  } else {
+    pieceBox.style.display = 'none';
+  }
+  renderCelebrationCharacter();
+  spawnCelebrationParticles();
+  document.getElementById('celebrateOverlay').classList.add('show');
+}
+function closeCelebration(){
+  document.getElementById('celebrateOverlay').classList.remove('show');
+  document.getElementById('celebrateParticles').innerHTML = '';
+  goTo('missions');
+}
+
+/* ---------- Mission progress (localStorage) ---------- */
+function getDoneSet(){
+  try{ return JSON.parse(localStorage.getItem('gsf_missions_done') || '{}'); }
+  catch(e){ return {}; }
+}
+function setDone(key, val){
+  const done = getDoneSet();
+  if(val) done[key] = true; else delete done[key];
+  try{ localStorage.setItem('gsf_missions_done', JSON.stringify(done)); }catch(e){}
+}
+function totalMissionCount(){
+  return Object.values(zones).reduce((sum,z)=>sum+z.missions.length, 0);
+}
+function updateProgressUI(){
+  const total = totalMissionCount();
+  const done = Object.keys(getDoneSet()).length;
+  document.getElementById('progressDone').textContent = done;
+  document.getElementById('progressTotal').textContent = total;
+  document.getElementById('progressFill').style.width = (total ? done/total*100 : 0) + '%';
+}
+
+/* ---------- Character (restored from health_challenge.html's choice) ---------- */
+const hatElsMini = { gat: document.getElementById('hatGatMini'), binyeo: document.getElementById('hatBinyeoMini') };
+const outfitElsMini = { gym: document.getElementById('outfitGymMini'), chima: document.getElementById('outfitChimaMini'), baji: document.getElementById('outfitBajiMini') };
+
+function syncCharImgFor(svgId, imgId){
+  try{
+    const svg = document.getElementById(svgId);
+    const img = document.getElementById(imgId);
+    if(!svg || !img) return;
+    const clone = svg.cloneNode(true);
+    const style = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+    style.textContent = '.outfit-group{display:none;}.outfit-group.show{display:block;}.hat-group{opacity:0;}.hat-group.show{opacity:1;}';
+    clone.insertBefore(style, clone.firstChild);
+    const svgString = new XMLSerializer().serializeToString(clone);
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgString);
+  }catch(e){}
+}
+
+function restoreCharacterMini(){
+  let hatKey, outfitKey;
+  try{
+    hatKey = localStorage.getItem('gsf_hat');
+    outfitKey = localStorage.getItem('gsf_outfit');
+  }catch(e){}
+  Object.values(hatElsMini).forEach(el=>el.classList.remove('show'));
+  if(hatKey && hatElsMini[hatKey]) hatElsMini[hatKey].classList.add('show');
+  Object.values(outfitElsMini).forEach(el=>el.classList.remove('show'));
+  outfitElsMini[(outfitKey && outfitElsMini[outfitKey]) ? outfitKey : 'gym'].classList.add('show');
+  syncCharImgFor('charSvgMini', 'charImgMini');
+}
+
+/* ---------- Speech bubble (tap to cycle) ---------- */
+const speechPhrases = [
+  '오늘도 화이팅! 💪',
+  '세종대왕도 응원하고 있어요',
+  '한 존씩 차근차근!',
+  '작은 걸음이 큰 변화를 만들어요',
+  '벌써 여기까지 왔어요, 대단해요!',
+  '오늘 미션 하나만 더 해볼까요?',
+  '꾸준함이 최고의 운동이에요',
+  '오늘의 나는 어제보다 강해요',
+  '잠깐이라도 몸을 움직여봐요',
+  '고을 한 바퀴 돌아볼까요?',
+  '땀 흘린 만큼 건강해져요',
+  '쉬는 것도 미션의 일부예요',
+  '오늘 컨디션은 어때요?',
+  '작은 습관이 큰 변화를 만들어요'
+];
+let speechIndex = 0;
+const speechBubbleEl = document.getElementById('speechBubble');
+function cycleSpeechBubble(){
+  speechIndex = (speechIndex + 1) % speechPhrases.length;
+  speechBubbleEl.textContent = speechPhrases[speechIndex];
+  speechBubbleEl.classList.remove('popped');
+  void speechBubbleEl.offsetWidth;
+  speechBubbleEl.classList.add('popped');
+}
+speechBubbleEl.addEventListener('click', cycleSpeechBubble);
+
+/* ---------- D-day ---------- */
+const CHALLENGE_END = new Date('2026-10-31T23:59:59+09:00');
+function updateDday(){
+  const now = new Date();
+  const diffDays = Math.ceil((CHALLENGE_END - now) / 86400000);
+  document.getElementById('ddayBadge').textContent = diffDays > 0 ? `D-${diffDays}` : 'D-DAY';
+}
+
+updateDday();
+updateProgressUI();
+restoreCharacterMini();
+
+/* QA convenience: pre-fill all 12 puzzle pieces so 십이교 놀이 can be
+   tested immediately, without completing 12 real missions first. */
+try{ localStorage.setItem('gsf_puzzle_pieces', JSON.stringify([0,1,2,3,4,5,6,7,8,9,10,11])); }catch(e){}
+
+const hatEls = { gat: document.getElementById('hatGat'), binyeo: document.getElementById('hatBinyeo') };
+const outfitEls = { gym: document.getElementById('outfitGym'), chima: document.getElementById('outfitChima'), baji: document.getElementById('outfitBaji') };
+
+function syncCharImg(){
+  try{
+    const svg = document.getElementById('charSvg');
+    const img = document.getElementById('charImg');
+    if(!svg || !img) return;
+    const clone = svg.cloneNode(true);
+    const style = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+    style.textContent = '.outfit-group{display:none;}.outfit-group.show{display:block;}.hat-group{opacity:0;}.hat-group.show{opacity:1;}';
+    clone.insertBefore(style, clone.firstChild);
+    const svgString = new XMLSerializer().serializeToString(clone);
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgString);
+  }catch(e){}
+}
+
+function saveCharacter(hatKey, outfitKey){
+  try{
+    localStorage.setItem('gsf_hat', hatKey);
+    localStorage.setItem('gsf_outfit', outfitKey);
+  }catch(e){}
+}
+
+document.getElementById('hatRow').addEventListener('click', (e)=>{
+  const chip = e.target.closest('.chip');
+  if(!chip) return;
+  document.querySelectorAll('#hatRow .chip').forEach(c=>c.classList.remove('active'));
+  chip.classList.add('active');
+  Object.values(hatEls).forEach(el=>el.classList.remove('show'));
+  const key = chip.dataset.hat;
+  if(hatEls[key]) hatEls[key].classList.add('show');
+  saveCharacter(key, document.querySelector('#outfitRow .chip.active').dataset.outfit);
+  syncCharImg();
+});
+
+document.getElementById('outfitRow').addEventListener('click', (e)=>{
+  const chip = e.target.closest('.chip');
+  if(!chip) return;
+  document.querySelectorAll('#outfitRow .chip').forEach(c=>c.classList.remove('active'));
+  chip.classList.add('active');
+  Object.values(outfitEls).forEach(el=>el.classList.remove('show'));
+  const key = chip.dataset.outfit;
+  if(outfitEls[key]) outfitEls[key].classList.add('show');
+  saveCharacter(document.querySelector('#hatRow .chip.active').dataset.hat, key);
+  syncCharImg();
+});
+
+const charNameInput = document.getElementById('charNameInput');
+const charCompanyInput = document.getElementById('charCompanyInput');
+function saveCharacterName(){
+  try{
+    localStorage.setItem('gsf_name', charNameInput.value.trim());
+    localStorage.setItem('gsf_company', charCompanyInput.value);
+  }catch(e){}
+}
+function flashInvalid(el, placeholder){
+  el.classList.remove('invalid');
+  void el.offsetWidth;
+  el.classList.add('invalid');
+  if(placeholder) el.placeholder = placeholder;
+}
+function checkCharacterName(){
+  const nameOk = !!charNameInput.value.trim();
+  const companyOk = !!charCompanyInput.value;
+  if(!nameOk){
+    flashInvalid(charNameInput, '성함을 입력해주세요!');
+    charNameInput.focus();
+    return false;
+  }
+  if(!companyOk){
+    charCompanyInput.classList.remove('invalid');
+    void charCompanyInput.offsetWidth;
+    charCompanyInput.classList.add('invalid');
+    charCompanyInput.focus();
+    return false;
+  }
+  charNameInput.classList.remove('invalid');
+  charCompanyInput.classList.remove('invalid');
+  saveCharacterName();
+  return true;
+}
+charNameInput.addEventListener('input', ()=>{ charNameInput.classList.remove('invalid'); });
+charCompanyInput.addEventListener('change', ()=>{ charCompanyInput.classList.remove('invalid'); });
+
+document.getElementById('quickstartBtn').addEventListener('click', ()=>{
+  if(!checkCharacterName()) return;
+
+  document.querySelectorAll('#hatRow .chip').forEach(c=>c.classList.remove('active'));
+  document.querySelector('#hatRow .chip[data-hat="none"]').classList.add('active');
+  Object.values(hatEls).forEach(el=>el.classList.remove('show'));
+
+  document.querySelectorAll('#outfitRow .chip').forEach(c=>c.classList.remove('active'));
+  document.querySelector('#outfitRow .chip[data-outfit="gym"]').classList.add('active');
+  Object.values(outfitEls).forEach(el=>el.classList.remove('show'));
+  outfitEls.gym.classList.add('show');
+  saveCharacter('none', 'gym');
+  syncCharImg();
+
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(()=>{ goTo('map'); }, 900);
+});
+
+document.getElementById('startBtn').addEventListener('click', ()=>{
+  if(!checkCharacterName()) return;
+  goTo('map');
+});
+
+(function restoreCharacterName(){
+  try{
+    const savedName = localStorage.getItem('gsf_name');
+    const savedCompany = localStorage.getItem('gsf_company');
+    if(savedName){
+      charNameInput.value = savedName;
+      charNameInput.readOnly = true;
+      charNameInput.classList.add('locked');
+    }
+    if(savedCompany){
+      charCompanyInput.value = savedCompany;
+      charCompanyInput.disabled = true;
+      charCompanyInput.classList.add('locked');
+    }
+  }catch(e){}
+})();
+
+(function restoreCharacter(){
+  let hatKey, outfitKey;
+  try{
+    hatKey = localStorage.getItem('gsf_hat');
+    outfitKey = localStorage.getItem('gsf_outfit');
+  }catch(e){}
+  if(hatKey && hatEls[hatKey]){
+    document.querySelectorAll('#hatRow .chip').forEach(c=>c.classList.remove('active'));
+    document.querySelector(`#hatRow .chip[data-hat="${hatKey}"]`).classList.add('active');
+    Object.values(hatEls).forEach(el=>el.classList.remove('show'));
+    hatEls[hatKey].classList.add('show');
+  }
+  if(outfitKey && outfitEls[outfitKey]){
+    document.querySelectorAll('#outfitRow .chip').forEach(c=>c.classList.remove('active'));
+    document.querySelector(`#outfitRow .chip[data-outfit="${outfitKey}"]`).classList.add('active');
+    Object.values(outfitEls).forEach(el=>el.classList.remove('show'));
+    outfitEls[outfitKey].classList.add('show');
+  }
+  syncCharImg();
+})();
+
+if (location.hash === '#select') {
+  goTo('select');
+}
+
+/* ---------- Tap the character: butterflies & flowers pop out ---------- */
+const charWrapEl = document.querySelector('.char-wrap');
+charWrapEl.style.cursor = 'pointer';
+charWrapEl.addEventListener('click', () => {
+  spawnEmojiBurst(charWrapEl);
+  charWrapEl.classList.remove('tapped');
+  void charWrapEl.offsetWidth;
+  charWrapEl.classList.add('tapped');
+});
+
+try{ history.replaceState({screen:'map'}, ''); }catch(e){}
+
+/* ---------- Tap the character: butterflies & flowers pop out ---------- */
+let tapBurstIdCounter = 0;
+function najeonButterflySVG(uid){
+  return `<svg viewBox="0 0 40 32" width="26" height="21">
+    <defs>
+      <linearGradient id="pearl${uid}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#F8F6F2"/>
+        <stop offset="35%" stop-color="#CFE0DE"/>
+        <stop offset="65%" stop-color="#D9CBE8"/>
+        <stop offset="100%" stop-color="#F0D9E2"/>
+      </linearGradient>
+    </defs>
+    <path d="M20 16 C14 2 2 2 3 12 C4 20 14 20 20 16 Z" fill="url(#pearl${uid})" stroke="#8B93A8" stroke-width="0.6"/>
+    <path d="M20 16 C26 2 38 2 37 12 C36 20 26 20 20 16 Z" fill="url(#pearl${uid})" stroke="#8B93A8" stroke-width="0.6"/>
+    <path d="M20 16 C15 20 8 26 10 30 C13 32 18 26 20 16 Z" fill="url(#pearl${uid})" stroke="#8B93A8" stroke-width="0.6" opacity="0.9"/>
+    <path d="M20 16 C25 20 32 26 30 30 C27 32 22 26 20 16 Z" fill="url(#pearl${uid})" stroke="#8B93A8" stroke-width="0.6" opacity="0.9"/>
+    <line x1="20" y1="10" x2="20" y2="20" stroke="#5B5F6E" stroke-width="1.2"/>
+  </svg>`;
+}
+function najeonBlossomSVG(uid){
+  return `<svg viewBox="0 0 32 32" width="22" height="22">
+    <defs>
+      <linearGradient id="pearlB${uid}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#F8F6F2"/>
+        <stop offset="40%" stop-color="#E6D6E8"/>
+        <stop offset="100%" stop-color="#CFE0DE"/>
+      </linearGradient>
+    </defs>
+    <g fill="url(#pearlB${uid})" stroke="#8B93A8" stroke-width="0.6">
+      <ellipse cx="16" cy="7" rx="5" ry="7"/>
+      <ellipse cx="25" cy="16" rx="7" ry="5"/>
+      <ellipse cx="16" cy="25" rx="5" ry="7"/>
+      <ellipse cx="7" cy="16" rx="7" ry="5"/>
+    </g>
+    <circle cx="16" cy="16" r="3.5" fill="#E9C9A9"/>
+  </svg>`;
+}
+function spawnEmojiBurst(anchorEl){
+  /* Particles are appended inside the character's own (already
+     position:relative/absolute) container and placed with left:50%/
+     top:50% in CSS, so the effect is anchored purely by local layout —
+     no getBoundingClientRect()/position:fixed, which on real mobile
+     browsers can misread the viewport (URL bar show/hide) and make the
+     burst appear in the wrong place or shift the whole page. */
+  const parent = anchorEl.parentElement;
+  const count = 7;
+  for(let i = 0; i < count; i++){
+    const el = document.createElement('div');
+    el.className = 'tap-burst-particle';
+    tapBurstIdCounter++;
+    el.innerHTML = (i % 2 === 0) ? najeonButterflySVG(tapBurstIdCounter) : najeonBlossomSVG(tapBurstIdCounter);
+    const angle = (Math.PI * 2 / count) * i + (Math.random() * 0.5 - 0.25);
+    const dist = 46 + Math.random() * 30;
+    el.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+    el.style.setProperty('--dy', (Math.sin(angle) * dist - 20) + 'px');
+    el.style.setProperty('--rot', (Math.random() * 80 - 40) + 'deg');
+    parent.appendChild(el);
+    setTimeout(() => el.remove(), 950);
+  }
+}
+
+const charMiniEl = document.getElementById('charMini');
+charMiniEl.style.cursor = 'pointer';
+charMiniEl.addEventListener('click', () => {
+  spawnEmojiBurst(charMiniEl);
+  charMiniEl.classList.remove('tapped');
+  void charMiniEl.offsetWidth;
+  charMiniEl.classList.add('tapped');
+  cycleSpeechBubble();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>데일리핏 · 4주 건강 챌린지</title>
+<!-- Google tag (gtag.js) -->
+
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '');
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+@font-face{
+  font-family:'HoonminjeongeumH';
+  src:url('../fonts/HancomHoonminjeongeumH.woff2') format('woff2');
+  font-weight:400 700;
+  font-display:swap;
+}
+:root{
+  --ink:#1C1C1A;
+  --ink-soft:#5F5E5A;
+  --ivory:#EDE6D6;
+  --ivory-light:#F7F5F0;
+  --paper2:#E3DBC8;
+  --teal:#0F6E56;
+  --orange:#D85A30;
+  --gold:#AD8A45;
+  --hanok-red:#7C2E22;
+}
+/* We only have one look (light/hanji paper theme). Redeclaring the same
+   values here tells browsers "this site already handles dark mode" so
+   their automatic re-coloring (e.g. Samsung Internet's "view websites in
+   dark mode") backs off instead of guessing new colors on its own. */
+@media (prefers-color-scheme: dark){
+  :root{
+    --ink:#1C1C1A;
+    --ink-soft:#5F5E5A;
+    --ivory:#EDE6D6;
+    --ivory-light:#F7F5F0;
+    --paper2:#E3DBC8;
+    --teal:#0F6E56;
+    --orange:#D85A30;
+    --gold:#AD8A45;
+    --hanok-red:#7C2E22;
+  }
+  html, body{background:#F7F5F0;color:#1C1C1A;}
+}
+*{box-sizing:border-box;}
+html{overflow-x:hidden;width:100%;color-scheme:light;}
+body{
+  margin:0;
+  overflow-x:hidden;
+  width:100%;
+  font-family:'HoonminjeongeumH','Gowun Batang',serif;
+  background:var(--ivory-light);
+  color:var(--ink);
+  display:flex;
+  justify-content:center;
+}
+.app{
+  width:100%;
+  max-width:420px;
+  min-height:100vh;
+  background:var(--ivory-light);
+  position:relative;
+  overflow:hidden;
+}
+.screen{display:none;min-height:100vh;flex-direction:column;position:relative;}
+.screen.active{display:flex;animation:screenFadeIn .5s ease;}
+@keyframes screenFadeIn{
+  0%{opacity:0;transform:scale(1.015) translateY(6px);filter:blur(8px);}
+  60%{filter:blur(1.5px);}
+  100%{opacity:1;transform:scale(1) translateY(0);filter:blur(0);}
+}
+
+/* ---------- Tap feedback: smoother, bouncier press for all buttons ---------- */
+button, .btn-mini, .btn-quickstart, .btn-start{
+  transition:transform .16s cubic-bezier(.34,1.56,.64,1), opacity .16s ease, box-shadow .16s ease;
+}
+
+/* ---------- Tap-burst particles (butterflies/flowers when the character is tapped) ---------- */
+.tap-burst-particle{
+  position:absolute;
+  left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  z-index:999;
+  animation:tapBurst .9s ease-out forwards;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,0.18));
+}
+@keyframes tapBurst{
+  0%{transform:translate(-50%,-50%) translate(0,0) scale(0.5) rotate(0deg);opacity:1;}
+  65%{opacity:1;}
+  100%{transform:translate(-50%,-50%) translate(var(--dx),var(--dy)) scale(1.15) rotate(var(--rot));opacity:0;}
+}
+.char-wrap.tapped{animation:charTapPop .5s ease;}
+@keyframes charTapPop{
+  0%{transform:scale(1) rotate(0deg);}
+  35%{transform:scale(1.18) rotate(-6deg);}
+  65%{transform:scale(0.95) rotate(4deg);}
+  100%{transform:scale(1) rotate(0deg);}
+}
+
+/* ---------- Landing ---------- */
+#landing{padding:0;background:#C7C3B8;}
+.hero-wrap{position:relative;width:100%;}
+.hero-wrap img.hero{width:100%;display:block;}
+
+.gate-title{
+  position:absolute;
+  top:49.8%;left:31.1%;width:39.4%;height:16%;
+  z-index:2;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;
+  padding:4%;
+}
+.gate-title-text{
+  font-weight:700;
+  font-size:clamp(11px, 3.1vw, 13.5px);
+  line-height:1.5;
+  color:var(--ink);
+  text-align:center;
+}
+.btn-mini{
+  font-family:'HoonminjeongeumH','Gowun Batang',serif;
+  font-weight:700;
+  font-size:11.5px;
+  color:var(--ivory-light);
+  background:var(--ink);
+  border:none;
+  padding:8px 22px;
+  cursor:pointer;
+  letter-spacing:0.5px;
+  animation:ctaPulse 2.6s ease-in-out infinite;
+}
+.btn-mini:active{animation-play-state:paused;transform:scale(0.94);}
+@keyframes ctaPulse{
+  0%,100%{ box-shadow:0 0 0 0 rgba(28,28,26,0.28); }
+  50%{ box-shadow:0 0 0 7px rgba(28,28,26,0); }
+}
+
+/* ---------- Character select ---------- */
+#select{padding:0;background:#C1BDB2;}
+
+.char-box{
+  position:absolute;
+  top:24.9%;left:10%;width:78.5%;height:54.2%;
+  z-index:2;
+  display:flex;flex-direction:column;
+  padding:6% 7%;
+}
+
+.stage{
+  position:relative;
+  width:100%;
+  flex:0 0 auto;
+  aspect-ratio:1/0.92;
+  margin-bottom:3%;
+}
+.stage::before{
+  content:'';position:absolute;left:50%;bottom:4%;width:56%;height:12px;
+  background:rgba(28,28,26,0.14);border-radius:50%;transform:translateX(-50%);filter:blur(2px);
+}
+.char-wrap{
+  position:relative;width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  animation:charBob 3s ease-in-out infinite;
+}
+@keyframes charBob{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+#charSvg{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;}
+#charImg{width:58%;height:auto;}
+.outfit-group{display:none;}
+.outfit-group.show{display:block;}
+.hat-group{opacity:0;transition:opacity .25s ease;}
+.hat-group.show{opacity:1;}
+
+.toast{
+  position:absolute;left:50%;bottom:2%;transform:translate(-50%,6px);
+  background:var(--ink);color:var(--ivory-light);font-size:10.5px;font-weight:700;
+  padding:6px 12px;border-radius:20px;white-space:nowrap;opacity:0;pointer-events:none;
+  transition:opacity .25s ease, transform .25s ease;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+.name-row{display:flex;align-items:center;gap:5px;margin-bottom:5px;}
+.name-row-label{font-size:8.5px;letter-spacing:1px;color:var(--ink-soft);flex:0 0 auto;}
+.name-row-input{
+  flex:1;min-width:0;box-sizing:border-box;
+  font-family:'HoonminjeongeumH','Gowun Batang',serif;font-size:11px;
+  padding:5px 8px;border:1px solid var(--ink);border-radius:6px;
+  background:rgba(255,255,255,0.55);color:var(--ink);
+  outline:none;transition:border-color .15s ease;
+}
+.name-row-input.name-row-company{
+  flex:1.5;font-size:9px;padding:5px 4px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  appearance:none;-webkit-appearance:none;
+  background-image:linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position: calc(100% - 12px) 55%, calc(100% - 7px) 55%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat:no-repeat;
+}
+.name-row-input:focus{border-color:var(--orange);}
+.name-row-input::placeholder{color:var(--ink-soft);opacity:0.7;}
+.name-row-input.invalid{border-color:var(--orange);animation:nameShake .3s ease;}
+.name-row-input.invalid::placeholder{color:var(--orange);}
+.name-row-input.locked{
+  background:rgba(28,28,26,0.08);color:var(--ink-soft);
+  border-color:#c9c2ae;cursor:not-allowed;
+}
+@keyframes nameShake{
+  0%,100%{transform:translateX(0);}
+  25%{transform:translateX(-4px);}
+  75%{transform:translateX(4px);}
+}
+
+.btn-quickstart{
+  display:block;width:100%;
+  font-family:'HoonminjeongeumH','Gowun Batang',serif;font-weight:700;font-size:11px;
+  color:var(--ivory-light);background:var(--ink);border:none;padding:7px;
+  cursor:pointer;letter-spacing:0.3px;margin-bottom:5px;
+  animation:ctaPulse 2.6s ease-in-out infinite;
+}
+.btn-quickstart span{font-size:9.5px;font-weight:400;opacity:0.75;}
+.btn-quickstart:active{animation-play-state:paused;transform:scale(0.97);}
+
+.btn-start{
+  display:block;width:100%;
+  font-family:'HoonminjeongeumH','Gowun Batang',serif;font-weight:700;font-size:13px;
+  color:#FBF9F4;background:var(--orange);border:none;border-radius:12px;
+  padding:10px;margin-top:8px;
+  cursor:pointer;letter-spacing:0.3px;
+  box-shadow:0 4px 10px rgba(216,90,48,0.35);
+}
+.btn-start:active{transform:scale(0.98);}
+
+.divider{
+  display:flex;align-items:center;text-align:center;color:var(--ink-soft);
+  font-size:9px;letter-spacing:0.5px;margin-bottom:5px;
+}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:#c9c2ae;}
+.divider span{padding:0 7px;}
+
+.picker-label{font-size:9.5px;letter-spacing:1.5px;color:var(--ink-soft);margin:0 1px 3px;}
+.chip-row{display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;}
+.chip{
+  flex:1;min-width:0;background:rgba(255,255,255,0.55);border:1px solid var(--ink);
+  padding:5px 3px;text-align:center;font-size:10.5px;font-weight:700;cursor:pointer;
+  transition:transform .15s ease, background .15s ease;
+}
+.chip.active{background:var(--ink);color:var(--ivory-light);}
+.chip:active{transform:scale(0.96);}
+
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Screen 1: Landing -->
+  <section id="landing" class="screen active">
+    <div class="hero-wrap">
+      <img class="hero" src="../images/1.png">
+      <div class="gate-title">
+        <div class="gate-title-text">10월의<br>건강한 4주를<br>만들어보세요.</div>
+        <button class="btn-mini" onclick="goTo('select')">시작하기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen 2: Character select -->
+  <section id="select" class="screen">
+    <div class="hero-wrap">
+      <img class="hero" src="../images/2.png">
+      <div class="char-box">
+        <div class="stage">
+          <div class="char-wrap">
+            <svg id="charSvg" viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="skinGrad" cx="38%" cy="30%" r="75%">
+                  <stop offset="0%" stop-color="#FFF3E4"/>
+                  <stop offset="55%" stop-color="#FFDDB0"/>
+                  <stop offset="100%" stop-color="#F2C48C"/>
+                </radialGradient>
+                <radialGradient id="hatGrad" cx="40%" cy="30%" r="80%">
+                  <stop offset="0%" stop-color="#3A3A38"/>
+                  <stop offset="100%" stop-color="#111110"/>
+                </radialGradient>
+              </defs>
+
+              <!-- feet (shared) -->
+              <circle cx="99" cy="258" r="14" fill="#F0C79A"/>
+              <circle cx="141" cy="258" r="14" fill="#F0C79A"/>
+
+              <!-- ============ OUTFIT: 운동복 (gym wear) ============ -->
+              <g id="outfitGym" class="outfit-group show">
+                <path d="M 78 205 Q 120 194 162 205 L 154 240 Q 120 250 86 240 Z" fill="#1C1C1A"/>
+                <circle cx="100" cy="246" r="10" fill="#F0C79A"/>
+                <circle cx="140" cy="246" r="10" fill="#F0C79A"/>
+                <path d="M 82 150 Q 120 139 158 150 L 165 206 Q 120 220 75 206 Z" fill="#A2A29A"/>
+                <circle cx="76" cy="172" r="17" fill="#8C8C84"/>
+                <circle cx="164" cy="172" r="17" fill="#8C8C84"/>
+              </g>
+
+              <!-- ============ OUTFIT: 치마 세트 (jeogori + chima) ============ -->
+              <g id="outfitChima" class="outfit-group">
+                <path d="M 78 180 Q 120 168 162 180 L 182 264 Q 120 284 58 264 Z" fill="#1E2233"/>
+                <path d="M 96 196 L 92 258" fill="none" stroke="#3A4058" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                <path d="M 144 196 L 148 258" fill="none" stroke="#3A4058" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                <path d="M 82 150 Q 120 140 158 150 L 161 181 Q 120 191 79 181 Z" fill="#F5EFDD"/>
+                <path d="M 82 150 Q 120 140 158 150" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.85"/>
+                <path d="M 108 153 L 120 172 L 132 153" fill="none" stroke="#3D3A32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="110" y="177" width="10" height="9" rx="2" fill="#D85A30"/>
+                <path d="M 113 184 Q 106 196 113 208" fill="none" stroke="#D85A30" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="113" cy="212" r="2.3" fill="#E8B84B"/>
+                <circle cx="113" cy="216.5" r="2.8" fill="#E8B84B"/>
+                <circle cx="113" cy="221" r="3.3" fill="#E8B84B"/>
+                <g transform="translate(113,229)">
+                  <ellipse cx="0" cy="-5.5" rx="3.2" ry="5.5" fill="#D85A30" transform="rotate(0)"/>
+                  <ellipse cx="0" cy="-5.5" rx="3.2" ry="5.5" fill="#D85A30" transform="rotate(90)"/>
+                  <ellipse cx="0" cy="-5.5" rx="3.2" ry="5.5" fill="#D85A30" transform="rotate(180)"/>
+                  <ellipse cx="0" cy="-5.5" rx="3.2" ry="5.5" fill="#D85A30" transform="rotate(270)"/>
+                  <circle r="2.8" fill="#E8B84B"/>
+                </g>
+                <path d="M 108 235 L 106 248" fill="none" stroke="#D85A30" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M 113 236 L 113 250" fill="none" stroke="#D85A30" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M 118 235 L 120 248" fill="none" stroke="#D85A30" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="76" cy="172" r="16" fill="#F5EFDD"/>
+                <circle cx="164" cy="172" r="16" fill="#F5EFDD"/>
+              </g>
+
+              <!-- ============ OUTFIT: 바지 세트 (jeogori + baji) ============ -->
+              <g id="outfitBaji" class="outfit-group">
+                <path d="M 78 184 Q 120 173 162 184 L 150 244 Q 120 256 90 244 Z" fill="#1C1C1A"/>
+                <circle cx="100" cy="250" r="10" fill="#F0C79A"/>
+                <circle cx="140" cy="250" r="10" fill="#F0C79A"/>
+                <path d="M 82 150 Q 120 140 158 150 L 161 184 Q 120 194 79 184 Z" fill="#F5EFDD"/>
+                <path d="M 82 150 Q 120 140 158 150" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.85"/>
+                <path d="M 108 153 L 120 172 L 132 153" fill="none" stroke="#3D3A32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="110" y="177" width="10" height="9" rx="2" fill="#0F6E56"/>
+                <path d="M 113 184 Q 106 196 113 208" fill="none" stroke="#0F6E56" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="113" cy="212" r="2.3" fill="#E8B84B"/>
+                <circle cx="113" cy="216.5" r="2.8" fill="#E8B84B"/>
+                <circle cx="113" cy="221" r="3.3" fill="#E8B84B"/>
+                <g transform="translate(113,229)">
+                  <ellipse cx="0" cy="-5.5" rx="3.2" ry="5.5" fill="#0F6E56" transform="rotate(0)"/>
+                  <ellipse cx="0" cy="-5.5" rx="3.2" ry="5.5" fill="#0F6E56" transform="rotate(90)"/>
+                  <ellipse cx="0" cy="-5.5" rx="3.2" ry="5.5" fill="#0F6E56" transform="rotate(180)"/>
+                  <ellipse cx="0" cy="-5.5" rx="3.2" ry="5.5" fill="#0F6E56" transform="rotate(270)"/>
+                  <circle r="2.8" fill="#E8B84B"/>
+                </g>
+                <path d="M 108 235 L 106 248" fill="none" stroke="#0F6E56" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M 113 236 L 113 250" fill="none" stroke="#0F6E56" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M 118 235 L 120 248" fill="none" stroke="#0F6E56" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="76" cy="172" r="16" fill="#F5EFDD"/>
+                <circle cx="164" cy="172" r="16" fill="#F5EFDD"/>
+              </g>
+
+              <!-- hands (paws, drawn on top of torso, no arm limb) -->
+              <circle cx="60" cy="192" r="19" fill="url(#skinGrad)"/>
+              <circle cx="180" cy="192" r="19" fill="url(#skinGrad)"/>
+
+              <!-- binyeo (hairpin) overlay: worn on one side only, rest hidden behind the head -->
+              <g id="hatBinyeo" class="hat-group">
+                <rect x="70" y="132" width="152" height="7" rx="3.5" fill="#8B6F3D"/>
+                <circle cx="222" cy="135.5" r="8.5" fill="#7C2E22"/>
+                <path d="M 222 135 Q 229 150 222 166" fill="none" stroke="#7C2E22" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="221" cy="168" r="3.5" fill="#D85A30"/>
+                <g transform="translate(230,120)">
+                  <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#D85A30" transform="rotate(0)"/>
+                  <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#D85A30" transform="rotate(72)"/>
+                  <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#D85A30" transform="rotate(144)"/>
+                  <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#D85A30" transform="rotate(216)"/>
+                  <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#D85A30" transform="rotate(288)"/>
+                  <circle cx="0" cy="0" r="4" fill="#E8B84B"/>
+                </g>
+              </g>
+
+              <!-- ears (monkey-style, round and set low on the head) -->
+              <circle cx="41" cy="103" r="17" fill="url(#skinGrad)"/>
+              <circle cx="199" cy="103" r="17" fill="url(#skinGrad)"/>
+              <circle cx="44" cy="103" r="8" fill="#F5A28C" opacity="0.5"/>
+              <circle cx="196" cy="103" r="8" fill="#F5A28C" opacity="0.5"/>
+
+              <!-- head -->
+              <circle cx="120" cy="95" r="72" fill="url(#skinGrad)"/>
+
+              <!-- eyes -->
+              <circle cx="97" cy="97" r="6.5" fill="#241F1B"/>
+              <circle cx="143" cy="97" r="6.5" fill="#241F1B"/>
+              <path d="M 86 83 Q 96 77 106 82" fill="none" stroke="#241F1B" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M 134 82 Q 144 77 154 83" fill="none" stroke="#241F1B" stroke-width="3.5" stroke-linecap="round"/>
+
+              <!-- nose -->
+              <circle cx="120" cy="108" r="5.8" fill="#E8A96E"/>
+
+              <!-- mouth: sideways "3" -->
+              <path d="M 104 117 Q 112 126 120 117 Q 128 126 136 117" fill="none" stroke="#241F1B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- cheeks -->
+              <ellipse cx="86" cy="114" rx="13" ry="8" fill="#F5A28C" opacity="0.5"/>
+              <ellipse cx="154" cy="114" rx="13" ry="8" fill="#F5A28C" opacity="0.5"/>
+
+              <!-- hair: 5:5 가르마 (diagonal center part) -->
+              <path d="M 50 88 Q 44 18 120 15 Q 196 18 190 88 Q 190 58 120 58 Q 50 58 50 88 Z" fill="#2B2620"/>
+              <path d="M 108 16 L 132 56" fill="none" stroke="#3A342C" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/>
+
+              <!-- gat (hat) overlay -->
+              <g id="hatGat" class="hat-group">
+                <ellipse cx="120" cy="44" rx="98" ry="13" fill="url(#hatGrad)"/>
+                <path d="M 90 46 L 87 -14 L 153 -14 L 150 46 Z" fill="url(#hatGrad)"/>
+                <ellipse cx="120" cy="-14" rx="33" ry="6" fill="#454542"/>
+                <path d="M 84 51 L 78 148 Q 78 158 100 167" fill="none" stroke="#B5342A" stroke-width="7" stroke-linecap="round"/>
+                <path d="M 156 51 L 162 148 Q 162 158 140 167" fill="none" stroke="#B5342A" stroke-width="7" stroke-linecap="round"/>
+                <path d="M 120 168 L 106 158 L 106 178 Z" fill="#B5342A"/>
+                <path d="M 120 168 L 134 158 L 134 178 Z" fill="#B5342A"/>
+                <rect x="115" y="161" width="10" height="13" rx="3" fill="#7C2E22"/>
+              </g>
+            </svg>
+            <img id="charImg" alt="">
+          </div>
+          <div class="toast" id="toast">운동복 차림으로 시작할게요!</div>
+        </div>
+
+        <div class="name-row">
+          <span class="name-row-label">성함</span>
+          <input type="text" id="charNameInput" class="name-row-input" placeholder="이름" maxlength="20" autocomplete="name">
+          <select id="charCompanyInput" class="name-row-input name-row-company">
+            <option value="" disabled selected>입주사 선택</option>
+            <option value="샘플 A사">샘플 A사</option>
+            <option value="샘플 B사">샘플 B사</option>
+            <option value="샘플 C사">샘플 C사</option>
+            <option value="샘플 D사">샘플 D사</option>
+            <option value="샘플 E사">샘플 E사</option>
+            <option value="샘플 F사">샘플 F사</option>
+            <option value="샘플 G사">샘플 G사</option>
+            <option value="샘플 H사">샘플 H사</option>
+            <option value="샘플 I사">샘플 I사</option>
+            <option value="샘플 J사">샘플 J사</option>
+            <option value="샘플 K사">샘플 K사</option>
+            <option value="샘플 L사">샘플 L사</option>
+            <option value="샘플 M사">샘플 M사</option>
+            <option value="샘플 N사">샘플 N사</option>
+            <option value="샘플 O사">샘플 O사</option>
+            <option value="샘플 P사">샘플 P사</option>
+            <option value="샘플 Q사">샘플 Q사</option>
+            <option value="샘플 R사">샘플 R사</option>
+            <option value="샘플 S사">샘플 S사</option>
+          </select>
+        </div>
+
+        <button class="btn-quickstart" id="quickstartBtn">바로 시작하기 <span>(기본 운동복)</span></button>
+        <div class="divider"><span>또는 직접 꾸며보기</span></div>
+
+        <div class="picker-label">머리</div>
+        <div class="chip-row" id="hatRow">
+          <div class="chip active" data-hat="none">맨머리</div>
+          <div class="chip" data-hat="gat">삿갓</div>
+          <div class="chip" data-hat="binyeo">비녀</div>
+        </div>
+
+        <div class="picker-label">옷</div>
+        <div class="chip-row" id="outfitRow">
+          <div class="chip active" data-outfit="gym">운동복</div>
+          <div class="chip" data-outfit="chima">치마</div>
+          <div class="chip" data-outfit="baji">바지</div>
+        </div>
+
+        <button class="btn-start" id="startBtn">시작하기</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+function applyScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function goTo(id){
+  applyScreen(id);
+  try{ history.pushState({screen:id}, ''); }catch(e){}
+}
+window.addEventListener('popstate', (e)=>{
+  applyScreen((e.state && e.state.screen) || 'landing');
+});
+try{ history.replaceState({screen:'landing'}, ''); }catch(e){}
+
+const hatEls = { gat: document.getElementById('hatGat'), binyeo: document.getElementById('hatBinyeo') };
+const outfitEls = { gym: document.getElementById('outfitGym'), chima: document.getElementById('outfitChima'), baji: document.getElementById('outfitBaji') };
+
+function syncCharImg(){
+  try{
+    const svg = document.getElementById('charSvg');
+    const img = document.getElementById('charImg');
+    if(!svg || !img) return;
+    const clone = svg.cloneNode(true);
+    const style = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+    style.textContent = '.outfit-group{display:none;}.outfit-group.show{display:block;}.hat-group{opacity:0;}.hat-group.show{opacity:1;}';
+    clone.insertBefore(style, clone.firstChild);
+    const svgString = new XMLSerializer().serializeToString(clone);
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgString);
+  }catch(e){}
+}
+
+function saveCharacter(hatKey, outfitKey){
+  try{
+    localStorage.setItem('gsf_hat', hatKey);
+    localStorage.setItem('gsf_outfit', outfitKey);
+  }catch(e){}
+}
+
+document.getElementById('hatRow').addEventListener('click', (e)=>{
+  const chip = e.target.closest('.chip');
+  if(!chip) return;
+  document.querySelectorAll('#hatRow .chip').forEach(c=>c.classList.remove('active'));
+  chip.classList.add('active');
+  Object.values(hatEls).forEach(el=>el.classList.remove('show'));
+  const key = chip.dataset.hat;
+  if(hatEls[key]) hatEls[key].classList.add('show');
+  saveCharacter(key, document.querySelector('#outfitRow .chip.active').dataset.outfit);
+  syncCharImg();
+});
+
+document.getElementById('outfitRow').addEventListener('click', (e)=>{
+  const chip = e.target.closest('.chip');
+  if(!chip) return;
+  document.querySelectorAll('#outfitRow .chip').forEach(c=>c.classList.remove('active'));
+  chip.classList.add('active');
+  Object.values(outfitEls).forEach(el=>el.classList.remove('show'));
+  const key = chip.dataset.outfit;
+  if(outfitEls[key]) outfitEls[key].classList.add('show');
+  saveCharacter(document.querySelector('#hatRow .chip.active').dataset.hat, key);
+  syncCharImg();
+});
+
+const charNameInput = document.getElementById('charNameInput');
+const charCompanyInput = document.getElementById('charCompanyInput');
+function saveCharacterName(){
+  try{
+    localStorage.setItem('gsf_name', charNameInput.value.trim());
+    localStorage.setItem('gsf_company', charCompanyInput.value);
+  }catch(e){}
+}
+function flashInvalid(el, placeholder){
+  el.classList.remove('invalid');
+  void el.offsetWidth;
+  el.classList.add('invalid');
+  if(placeholder) el.placeholder = placeholder;
+}
+function checkCharacterName(){
+  const nameOk = !!charNameInput.value.trim();
+  const companyOk = !!charCompanyInput.value;
+  if(!nameOk){
+    flashInvalid(charNameInput, '성함을 입력해주세요!');
+    charNameInput.focus();
+    return false;
+  }
+  if(!companyOk){
+    charCompanyInput.classList.remove('invalid');
+    void charCompanyInput.offsetWidth;
+    charCompanyInput.classList.add('invalid');
+    charCompanyInput.focus();
+    return false;
+  }
+  charNameInput.classList.remove('invalid');
+  charCompanyInput.classList.remove('invalid');
+  saveCharacterName();
+  return true;
+}
+charNameInput.addEventListener('input', ()=>{ charNameInput.classList.remove('invalid'); });
+charCompanyInput.addEventListener('change', ()=>{ charCompanyInput.classList.remove('invalid'); });
+
+document.getElementById('quickstartBtn').addEventListener('click', ()=>{
+  if(!checkCharacterName()) return;
+
+  document.querySelectorAll('#hatRow .chip').forEach(c=>c.classList.remove('active'));
+  document.querySelector('#hatRow .chip[data-hat="none"]').classList.add('active');
+  Object.values(hatEls).forEach(el=>el.classList.remove('show'));
+
+  document.querySelectorAll('#outfitRow .chip').forEach(c=>c.classList.remove('active'));
+  document.querySelector('#outfitRow .chip[data-outfit="gym"]').classList.add('active');
+  Object.values(outfitEls).forEach(el=>el.classList.remove('show'));
+  outfitEls.gym.classList.add('show');
+  saveCharacter('none', 'gym');
+  syncCharImg();
+
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(()=>{ location.href = 'gym_map.html'; }, 900);
+});
+
+document.getElementById('startBtn').addEventListener('click', ()=>{
+  if(!checkCharacterName()) return;
+  location.href = 'gym_map.html';
+});
+
+(function restoreCharacterName(){
+  try{
+    const savedName = localStorage.getItem('gsf_name');
+    const savedCompany = localStorage.getItem('gsf_company');
+    if(savedName){
+      charNameInput.value = savedName;
+      charNameInput.readOnly = true;
+      charNameInput.classList.add('locked');
+    }
+    if(savedCompany){
+      charCompanyInput.value = savedCompany;
+      charCompanyInput.disabled = true;
+      charCompanyInput.classList.add('locked');
+    }
+  }catch(e){}
+})();
+
+(function restoreCharacter(){
+  let hatKey, outfitKey;
+  try{
+    hatKey = localStorage.getItem('gsf_hat');
+    outfitKey = localStorage.getItem('gsf_outfit');
+  }catch(e){}
+  if(hatKey && hatEls[hatKey]){
+    document.querySelectorAll('#hatRow .chip').forEach(c=>c.classList.remove('active'));
+    document.querySelector(`#hatRow .chip[data-hat="${hatKey}"]`).classList.add('active');
+    Object.values(hatEls).forEach(el=>el.classList.remove('show'));
+    hatEls[hatKey].classList.add('show');
+  }
+  if(outfitKey && outfitEls[outfitKey]){
+    document.querySelectorAll('#outfitRow .chip').forEach(c=>c.classList.remove('active'));
+    document.querySelector(`#outfitRow .chip[data-outfit="${outfitKey}"]`).classList.add('active');
+    Object.values(outfitEls).forEach(el=>el.classList.remove('show'));
+    outfitEls[outfitKey].classList.add('show');
+  }
+  syncCharImg();
+})();
+
+if (location.hash === '#select') {
+  goTo('select');
+}
+
+/* ---------- Tap the character: butterflies & flowers pop out ---------- */
+let tapBurstIdCounter = 0;
+function najeonButterflySVG(uid){
+  return `<svg viewBox="0 0 40 32" width="26" height="21">
+    <defs>
+      <linearGradient id="pearl${uid}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#F8F6F2"/>
+        <stop offset="35%" stop-color="#CFE0DE"/>
+        <stop offset="65%" stop-color="#D9CBE8"/>
+        <stop offset="100%" stop-color="#F0D9E2"/>
+      </linearGradient>
+    </defs>
+    <path d="M20 16 C14 2 2 2 3 12 C4 20 14 20 20 16 Z" fill="url(#pearl${uid})" stroke="#8B93A8" stroke-width="0.6"/>
+    <path d="M20 16 C26 2 38 2 37 12 C36 20 26 20 20 16 Z" fill="url(#pearl${uid})" stroke="#8B93A8" stroke-width="0.6"/>
+    <path d="M20 16 C15 20 8 26 10 30 C13 32 18 26 20 16 Z" fill="url(#pearl${uid})" stroke="#8B93A8" stroke-width="0.6" opacity="0.9"/>
+    <path d="M20 16 C25 20 32 26 30 30 C27 32 22 26 20 16 Z" fill="url(#pearl${uid})" stroke="#8B93A8" stroke-width="0.6" opacity="0.9"/>
+    <line x1="20" y1="10" x2="20" y2="20" stroke="#5B5F6E" stroke-width="1.2"/>
+  </svg>`;
+}
+function najeonBlossomSVG(uid){
+  return `<svg viewBox="0 0 32 32" width="22" height="22">
+    <defs>
+      <linearGradient id="pearlB${uid}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#F8F6F2"/>
+        <stop offset="40%" stop-color="#E6D6E8"/>
+        <stop offset="100%" stop-color="#CFE0DE"/>
+      </linearGradient>
+    </defs>
+    <g fill="url(#pearlB${uid})" stroke="#8B93A8" stroke-width="0.6">
+      <ellipse cx="16" cy="7" rx="5" ry="7"/>
+      <ellipse cx="25" cy="16" rx="7" ry="5"/>
+      <ellipse cx="16" cy="25" rx="5" ry="7"/>
+      <ellipse cx="7" cy="16" rx="7" ry="5"/>
+    </g>
+    <circle cx="16" cy="16" r="3.5" fill="#E9C9A9"/>
+  </svg>`;
+}
+function spawnEmojiBurst(anchorEl){
+  /* Particles are appended inside the character's own container and
+     placed with left:50%/top:50% in CSS, so the effect is anchored
+     purely by local layout — no getBoundingClientRect()/position:fixed,
+     which on real mobile browsers can misread the viewport (URL bar
+     show/hide) and make the burst appear in the wrong place or shift
+     the whole page. */
+  const parent = anchorEl.parentElement;
+  const count = 7;
+  for(let i = 0; i < count; i++){
+    const el = document.createElement('div');
+    el.className = 'tap-burst-particle';
+    tapBurstIdCounter++;
+    el.innerHTML = (i % 2 === 0) ? najeonButterflySVG(tapBurstIdCounter) : najeonBlossomSVG(tapBurstIdCounter);
+    const angle = (Math.PI * 2 / count) * i + (Math.random() * 0.5 - 0.25);
+    const dist = 50 + Math.random() * 34;
+    el.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+    el.style.setProperty('--dy', (Math.sin(angle) * dist - 24) + 'px');
+    el.style.setProperty('--rot', (Math.random() * 80 - 40) + 'deg');
+    parent.appendChild(el);
+    setTimeout(() => el.remove(), 950);
+  }
+}
+
+const charWrapEl = document.querySelector('.char-wrap');
+charWrapEl.style.cursor = 'pointer';
+charWrapEl.addEventListener('click', () => {
+  spawnEmojiBurst(charWrapEl);
+  charWrapEl.classList.remove('tapped');
+  void charWrapEl.offsetWidth;
+  charWrapEl.classList.add('tapped');
+});
+</script>
+</body>
+</html>
