@@ -530,7 +530,8 @@ html.plain #cover img{width:44%;max-width:180px;border-radius:28%;filter:drop-sh
 .round>b{display:block;font-size:16px;margin-bottom:6px}.round p{margin:0 0 12px;font-size:13px;line-height:1.55;color:var(--sub)}.round p b{color:var(--ink)}
 .round .rb{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:13px 14px;margin-top:8px;border-radius:16px;border:1px solid rgba(29,26,24,.1);background:#fff}
 .round .rb i{font-style:normal;font-size:22px}.round .rb span>b{display:block;font-size:15px}.round .rb small b{color:var(--ink)}.round .rb small{display:block;font-size:12px;color:var(--sub);margin-top:2px;line-height:1.4}
-</style></head>
+</style><style>/* 포트폴리오: 서고 탭 삭제 */.tabs{grid-template-columns:repeat(4,1fr)!important}</style>
+</head>
 <body><div class="phone">
 
 <div id="warp"><div class="stage" id="stage3d"></div><div class="fl"></div><button class="skip" id="warpSkip">건너뛰기</button></div>
@@ -569,7 +570,7 @@ html.plain #cover img{width:44%;max-width:180px;border-radius:28%;filter:drop-sh
   <div id="list"></div>
   <button class="btn dark finish" id="finishBtn">오늘 운동 마치기</button>
   <div id="find"></div>
-  <button class="libgo" id="libGo"><span class="spines" aria-hidden="true"><i style="--c:#7a2420;height:78%"></i><i style="--c:#2f4a35;height:92%"></i><i style="--c:#c9a46a;height:70%"></i><i style="--c:#26365e;height:86%"></i><i style="--c:#8a5a2e;height:96%"></i><i style="--c:#e6d8bd;height:74%"></i><i style="--c:#5a3420;height:88%"></i><i style="--c:#a8432c;height:80%"></i><i style="--c:#1f4d4a;height:94%"></i></span><span class="lamp"></span><span class="lt"><b>산타의 서고로</b><small>8~12월 웰니스 레터가 꽂혀 있다네</small></span><span class="ar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
+  
 </section>
 
 <section class="scr" id="s-map">
@@ -637,28 +638,12 @@ html.plain #cover img{width:44%;max-width:180px;border-radius:28%;filter:drop-sh
   <div class="sec">최근 운동</div>
   <div class="hist" id="hist"></div>
 </section>
-<section class="scr" id="s-lib">
-  <h2>산타의 서고</h2>
-  <p class="lead">산타가 꽂아 둔 웰니스 레터라네. 빛나는 책을 꺼내 <b>왜</b>를 읽고, 끝에 이어지는 운동으로 <b>어떻게</b>를 따라 해 보게.</p>
-  <div class="shelf case" id="shelf"></div>
-</section>
-
-<section class="scr" id="s-read">
-  <button class="back" id="libBack">‹ 서고로</button>
-  <div class="rhead"><span id="rVol"></span><h2 id="rTitle"></h2></div>
-  <div class="letter" id="letter"></div>
-  <div class="santa" id="rNote"></div>
-  <div class="sec">오늘 운동에서 해 보기</div>
-  <div id="rLinks"></div>
-  <button class="btn dark keep" id="rKeep">이 레터 소장하기 (이미지 저장)</button><p class="lead" id="rKeepMsg" style="text-align:center;font-size:12.5px"></p>
-</section>
 </main>
 
 <nav class="tabs" id="tabs">
   <button class="on" data-s="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>오늘</button>
   <button data-s="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="4.5" r="2"/><path d="M7 9h10M12 9v6M9 21l3-6 3 6"/></svg>부위</button>
   <button data-s="detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h3M17 12h3M7 8v8M17 8v8M7 12h10"/></svg>운동</button>
-  <button data-s="lib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4v16H5zM10 4h4v16h-4zM15.5 5l3.6 1 -3.8 14.2-3.6-1"/></svg>서고</button>
   <button data-s="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19V9M12 19V5M19 19v-7"/></svg>기록</button>
 </nav>
 

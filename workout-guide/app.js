@@ -224,7 +224,7 @@ function bindEx(root) { root.querySelectorAll('.ex[data-ex]').forEach(b => b.onc
 $('#finishBtn').onclick = () => openSheet();
 
 /* ---------- 화면 전환 ---------- */
-function show(s, noWarp) {
+function show(s, noWarp) { if (s === 'lib' || s === 'read') { s = 'today'; noWarp = true; } /* 포트폴리오: 서고 삭제 */
   if (s !== 'detail') stopGuide();
   if (s === 'lib' && !noWarp && screen !== 'lib' && screen !== 'read' && !matchMedia('(prefers-reduced-motion: reduce)').matches) { warp(() => show('lib', true)); return; }
   $('.phone').classList.toggle('night', s === 'lib' || s === 'read');
@@ -427,18 +427,7 @@ function tick() {
   if (!gLeft) { stopGuide(); $('#gGo').textContent = '끝!'; const b = $('#logbox .ck:not(.on)'); if (b) b.click(); }
 }
 /* ---------- 산타의 서고 ---------- */
-const LETTERS = [
-  { v: 'Vol.01', m: '2026. 08', s: '목은 뇌로 가는 길', t: '목은 뇌로 가는 길', bk: '#5f7f6f', fg: '#fff', h: 214, img: 'letters/vol1.webp', stamp: 86,
-    note: '목뼈 안에는 뇌와 온몸을 잇는 <b>척수</b>가 지나간다네. 목이 굳으면 어깨·등·허리·골반까지 <b>도미노</b>처럼 무너지지. 담은 근육이 놀라서 생긴 반응이니, 굳히지 말고 <b>부드럽게 자주 움직여</b> 주게.', links: ['catcow', 'tspine', 'wallang'] },
-  { v: 'Vol.02', m: '2026. 09', s: '눈 · 턱 · 귀', t: '목이 안 돌아가는 진짜 이유', bk: '#4f6f94', fg: '#fff', h: 226, img: 'letters/vol2.webp', stamp: 93,
-    note: '목을 돌리는 힘의 절반은 <b>위쪽 목뼈(C1·C2)</b>가 맡고, 그 신호는 <b>눈·턱·귀</b>로 뻗어 있다네. 목이 뻐근할 땐 억지로 꺾지 말고 눈동자, 턱, 귀부터 풀어 주게. 그다음에 등을 돌려 주면 목이 한결 가볍지.', links: ['tspine', 'catcow', 'wallang'] },
-  { v: 'Vol.03', m: '2026. 10', s: '라운드 숄더', t: '내가 정말 라운드 숄더일까?', bk: '#e2c89c', fg: '#2a2520', h: 206, img: 'letters/vol3.webp', stamp: 94,
-    note: '라운드 숄더는 느낌이 아니라 <b>구조</b>의 문제라네. 등(흉추)이 굽으면 그 위의 어깨뼈가 앞으로 밀리고, 쇄골 아래·소흉근 밑 <b>좁은 통로</b>가 눌리지. 등을 펴고 날개뼈를 제자리로 돌려놓는 운동부터 시작하게.', links: ['wallang', 'tspine', 'facepull', 'rdfly'] },
-  { v: 'Vol.04', m: '2026. 11', s: '호흡', t: '나는 호흡을 제대로 하고 있을까?', bk: '#e8742a', fg: '#fff', h: 232, img: 'letters/vol4.webp', stamp: 95,
-    note: '<b>횡격막</b>이 제대로 내려가지 않으면 목과 어깨가 대신 숨을 쉬느라 뻐근해진다네. 숨은 앞뒤가 아니라 <b>360°</b>로. 무거운 걸 들 땐 버티는 구간에 들이마시고, 힘쓰는 순간에 내쉬게.', links: ['breath', 'squat', 'latpd'] },
-  { v: 'Vol.05', m: '2026. 12', s: '무릎', t: '무릎이 아파 보신 적 있습니까?', bk: '#b4573a', fg: '#fff', h: 200, img: 'letters/vol5.webp', stamp: 95, stampFrom: '2027-01-01',
-    note: '무릎은 <b>뼈는 기둥, 연골은 쿠션, 인대는 밧줄</b>처럼 한 덩어리로 움직인다네. 앉고 설 땐 무릎이 <b>안으로 꺾이지 않게</b> 엉덩이 힘으로 잡아 주고, 서 있을 땐 <b>뒤로 쫙 펴지 말게</b>. 연골은 스펀지라 걸을 때 영양을 받으니, 트레드밀에선 <b>보폭은 짧게, 발걸음은 빠르게</b> 걸어 보게.', links: ['boxsq', 'rlunge', 'hipthrust', 'incwalk'] }
-];
+const LETTERS = []; /* 포트폴리오: 서고 삭제 */
 function renderShelf() {
   const MUTE = ['#a0623e', '#c48a5c', '#7a4a2e', '#d6a879', '#8c5a3c', '#e2c29a', '#5e3a24', '#b67a4c', '#9a6d4f', '#c9a27a', '#6d4a34', '#e8d2b0', '#8a8a6a', '#7a6f86', '#b2563a'];
   let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
@@ -465,8 +454,6 @@ function openLetter(i) {
   $('#rKeepMsg').textContent = ''; $('#rKeep').onclick = () => keepLetter(L);
   show('read');
 }
-$('#libBack').onclick = () => show('lib', true);
-$('#libGo').onclick = () => show('lib');
 let warping = false;
 async function warp(done) {   // 촤라라락 종이가 흩날리고 → 웅장한 원형 도서관을 위에서부터 훑어 내려와 → 서재 문으로 들어가기
   if (warping) return; warping = true; const w = $('#warp'); w.className = ''; void w.offsetWidth; w.classList.add('go');
