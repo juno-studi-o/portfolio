@@ -144,10 +144,11 @@ label span{display:block;font-size:12.5px;font-weight:600;color:var(--sub);margi
 <style>
 .bm{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:14px;align-items:start}
 .bm svg{width:100%;height:auto;display:block}
-.bp{fill:rgba(255,255,255,.92);stroke:#b9c3ee;stroke-width:1.4;cursor:pointer;transition:fill .15s}
-.bp:hover{fill:#eef1fd}
+.bp{fill:#e3e8fc;stroke:#fff;stroke-width:2.2;cursor:pointer;transition:fill .15s}
+.bp:hover{fill:#cfd8fa}
 .bp:focus-visible{outline:none;stroke:#4a63d6;stroke-width:3}
-.bp.m-pain{fill:#f28b6e;stroke:#d9583a}.bp.m-goal{fill:#7f97f2;stroke:#4a63d6}.bp.m-worry{fill:#f3c05e;stroke:#d79b22}
+.bp.m-pain{fill:#f07a5c}.bp.m-goal{fill:#6f88ee}.bp.m-worry{fill:#f2b947}
+.bm .fig{background:radial-gradient(70% 60% at 50% 45%,rgba(255,255,255,.75),rgba(255,255,255,0) 75%);border-radius:18px}
 .bmh{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .bmode{border:1px solid var(--line);background:rgba(255,255,255,.75);border-radius:99px;padding:0 12px;min-height:36px;font-size:13.5px;font-weight:600;cursor:pointer}
 .bmode.on.pain{background:#fde3da;border-color:#f28b6e;color:#b3401f}.bmode.on.goal{background:#e3e9fd;border-color:#7f97f2;color:#3247a8}.bmode.on.worry{background:#fdf0d4;border-color:#f3c05e;color:#8a5d06}
@@ -286,18 +287,18 @@ function bpName(id){const [v,b,s]=id.split('-');const p=BP.find(x=>x[0]===b);if(
 let bmMode='pain',bmView='f';
 function bmSvg(m){
  const sh=BP.flatMap(([b,tag,a1,a2])=>(a2?[[`${bmView}-${b}-L`,a1],[`${bmView}-${b}-R`,a2]]:[[`${bmView}-${b}`,a1]]).map(([id,a])=>{const mk=m.body[id];return `<${tag} ${a} class="bp${mk?' m-'+mk.t:''}" data-bm="${id}" tabindex="0" role="button" aria-label="${bpName(id)}${mk?' · '+BM_T[mk.t][1]:''}"><title>${bpName(id)}</title></${tag}>`}));
- return `<svg viewBox="0 0 200 410" role="group" aria-label="${bmView==='f'?'앞':'뒤'}에서 본 몸">${sh.join('')}<text x="100" y="408" text-anchor="middle" font-size="11" fill="#8d8279">${bmView==='f'?'앞':'뒤'} · 내 몸 기준 좌우</text></svg>`;
+ return `<svg viewBox="0 0 200 410" role="group" aria-label="${bmView==='f'?'앞':'뒤'}에서 본 몸"><ellipse cx="100" cy="399" rx="38" ry="6" fill="rgba(74,99,214,.12)"/>${sh.join('')}<text x="100" y="408" text-anchor="middle" font-size="11" fill="#8d8279">${bmView==='f'?'앞':'뒤'} · 내 몸 기준 좌우</text></svg>`;
 }
 function bmHtml(m,who){
  const ks=Object.keys(m.body).sort((a,b)=>Object.keys(BM_T).indexOf(m.body[a].t)-Object.keys(BM_T).indexOf(m.body[b].t));
  return `<div class="bmh">${Object.entries(BM_T).map(([k,[e,l]])=>`<button type="button" class="bmode ${k}${bmMode===k?' on':''}" data-bmode="${k}" aria-pressed="${bmMode===k}">${e} ${l}</button>`).join('')}<span style="flex:1"></span><button type="button" class="bmode view${bmView==='f'?' on':''}" data-bview="f">앞</button><button type="button" class="bmode view${bmView==='b'?' on':''}" data-bview="b">뒤</button></div>
- <div class="bm"><div>${bmSvg(m)}</div><div><div class="bml">${ks.length?ks.map(k=>{const v=m.body[k];return `<div><span>${BM_T[v.t][0]} ${bpName(k)} <b style="font-weight:600">${BM_T[v.t][1]}</b></span><small>${v.by==='member'?'회원':'강사'} · ${md(v.date)}</small></div>`}).join(''):'<p class="empty">아직 체크한 부위가 없어요.</p>'}</div>
+ <div class="bm"><div class="fig">${bmSvg(m)}</div><div><div class="bml">${ks.length?ks.map(k=>{const v=m.body[k];return `<div><span>${BM_T[v.t][0]} ${bpName(k)} <b style="font-weight:600">${BM_T[v.t][1]}</b></span><small>${v.by==='member'?'회원':'강사'} · ${md(v.date)}</small></div>`}).join(''):'<p class="empty">아직 체크한 부위가 없어요.</p>'}</div>
  <p class="bmtip">${who==='member'?'아픈 곳이나 신경 쓰이는 곳을 눌러 주세요. 선생님께 바로 전달돼요.':'위에서 종류를 고르고 부위를 누르세요. 한 번 더 누르면 지워져요.'}</p></div></div>`;
 }
 let bmCtx=null;
 function bmRender(){if(!bmCtx)return;const el=$(bmCtx.box);if(el)el.innerHTML=bmHtml(bmCtx.m,bmCtx.who)}
 function bmToggle(id){const m=bmCtx.m,cur=m.body[id];if(cur&&cur.t===bmMode)delete m.body[id];else m.body[id]={t:bmMode,by:bmCtx.who,date:TD};save();bmRender();if(bmCtx.who==='coach'){renderList()}
- const nm=bpName(id);toast(m.body[id]?`${BM_T[bmMode][0]} ${nm} · ${BM_T[bmMode][1]}로 체크했어요`:`${nm} 체크를 지웠어요`)}
+ const nm=bpName(id);toast(m.body[id]?`${BM_T[bmMode][0]} ${nm}: ${BM_T[bmMode][1]} 체크`:`${nm} 체크를 지웠어요`)}
 document.addEventListener('click',e=>{const p=e.target.closest('[data-bm]');if(p&&bmCtx){bmToggle(p.dataset.bm);return}const b=e.target.closest('[data-bmode],[data-bview]');if(b&&bmCtx){if(b.dataset.bmode)bmMode=b.dataset.bmode;if(b.dataset.bview)bmView=b.dataset.bview;bmRender()}});
 document.addEventListener('keydown',e=>{const p=e.target.closest&&e.target.closest('[data-bm]');if(p&&bmCtx&&(e.key==='Enter'||e.key===' ')){e.preventDefault();bmToggle(p.dataset.bm);const n=document.querySelector(`[data-bm="${p.dataset.bm}"]`);if(n)n.focus()}});
 
