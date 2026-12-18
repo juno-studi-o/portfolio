@@ -196,7 +196,7 @@ label span{display:block;font-size:12.5px;font-weight:600;color:var(--sub);margi
 
 <script>
 {
-const KEY='member-demo-v2',AKEY='member-demo-auth';
+const KEY='member-demo-v3',AKEY='member-demo-auth';
 const st={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -222,9 +222,11 @@ function seed(){
   const log=[];for(let k=0;k<Math.min(used,4);k++)log.push({date:ymd(addDays(TODAY,-(k*3+2+i%3))),note:notes[(i+k)%notes.length]});
   return {id:'m'+(i+1),token:'k'+(7301+i*389).toString(36)+'x'+(i+3).toString(36),name:n,phone:'010-0000-'+String(2000+i*173).slice(-4),program:pt?'PT':'필라테스',total,used,start:ymd(start),end:ymd(end),goal:goals[i%goals.length],memo:i%4===0?'평일 저녁 선호, 왼쪽 무릎 주의':'',log,regs:[{date:ymd(start),count:total}]};
  });
+ const act=members.filter(m=>m.used<m.total&&parse(m.end)>=TODAY);
  const sessions=[],times=['07:00','10:00','12:30','19:00','20:00'];let sid=1;
- for(let d=0;d<6;d++){const day=addDays(MON,d);for(let k=0;k<(d===5?2:3);k++){const m=members[(d*3+k)%13];sessions.push({id:'s'+(sid++),mid:m.id,date:ymd(day),time:times[(k+d)%5],done:day<TODAY})}}
- for(let d=7;d<10;d++){const m=members[(d*2)%13];sessions.push({id:'s'+(sid++),mid:m.id,date:ymd(addDays(MON,d)),time:times[d%5],done:false})}
+ for(let d=0;d<6;d++){const day=addDays(MON,d);for(let k=0;k<(d===5?2:3);k++){const m=act[(d*3+k)%act.length];sessions.push({id:'s'+(sid++),mid:m.id,date:ymd(day),time:times[(k*2+d)%5],done:day<TODAY})}}
+ for(let d=7;d<10;d++){const m=act[(d*2)%act.length];sessions.push({id:'s'+(sid++),mid:m.id,date:ymd(addDays(MON,d)),time:times[d%5],done:false})}
+ sessions.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
  return {members,sessions};
 }
 let D=null;
@@ -245,7 +247,7 @@ const ddTxt=s=>{const n=dday(s);return n<0?`${-n}일 지남`:n===0?'오늘 만�
 /* ---------- 관리자 ---------- */
 let tab='today',filter='전체',query='';
 function render(){
- const act=D.members.filter(m=>status(m)!=='off'),todayS=D.sessions.filter(s=>s.date===TD);
+ const act=D.members.filter(m=>status(m)!=='off'),todayS=D.sessions.filter(s=>s.date===TD).sort((a,b)=>a.time.localeCompare(b.time));
  const weekS=D.sessions.filter(s=>parse(s.date)>=MON&&parse(s.date)<addDays(MON,7)),soon=D.members.filter(m=>status(m)==='warn');
  $('sum').innerHTML=[['이용 중 회원',act.length,''],['오늘 수업',`${todayS.filter(s=>s.done).length}/${todayS.length}`,''],['이번 주 수업',`${weekS.filter(s=>s.done).length}/${weekS.length}`,''],['재등록 챙길 회원',soon.length,'w']].map(([l,v,c])=>`<div class="card ${c}"><b class="num">${v}</b><span>${l}</span></div>`).join('');
  $('todayLbl').textContent=md(TD);
@@ -262,7 +264,7 @@ function renderList(){
  $('list').innerHTML=L.length?L.map(m=>{const s=status(m),n=nextOf(m);return `<button type="button" class="card mrow ${s}" data-open="${m.id}"><div><b>${esc(m.name)}</b> ${pTag(m.program)} ${s!=='ok'?sTag(m):''}<div class="left">${esc(m.goal)}</div></div><div class="rem"><span class="num">${Math.max(0,left(m))}</span><small>/ ${m.total}회 남음</small></div><div class="bar"><i style="width:${Math.max(0,left(m))/m.total*100}%"></i></div><div class="foot"><span>${n?`다음 수업 ${md(n.date)} ${esc(n.time)}`:'다음 수업 없음'}</span><span>${md(m.end)}까지 · ${ddTxt(m.end)}</span></div></button>`}).join(''):'<p class="empty">조건에 맞는 회원이 없어요.</p>';
 }
 function renderDays(){
- $('days').innerHTML=[0,1,2,3,4,5].map(i=>{const k=ymd(addDays(MON,i)),S=D.sessions.filter(s=>s.date===k);
+ $('days').innerHTML=[0,1,2,3,4,5].map(i=>{const k=ymd(addDays(MON,i)),S=D.sessions.filter(s=>s.date===k).sort((a,b)=>a.time.localeCompare(b.time));
   return `<div class="card day${k===TD?' now':''}"><h3>${md(k)}${k===TD?' · 오늘':''}</h3>${S.map(s=>{const m=byId(s.mid);return `<div class="ses${s.done?' done':''}"><span><b class="num">${esc(s.time)}</b> ${esc(m.name)}</span>${s.done?'<span>완료</span>':`<button class="btn sm" style="min-height:28px;padding:0 9px" type="button" data-done="${s.id}" aria-label="${esc(m.name)} ${esc(s.time)} 수업 완료">✓</button>`}</div>`}).join('')||'<p class="empty">수업 없음</p>'}</div>`}).join('');
 }
 function finish(sid,note){
