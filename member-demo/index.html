@@ -7,10 +7,11 @@
 <title>회원관리 · 체험판</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Urbanist:wght@600;700;800&display=swap">
 <style>
-:root{--bg:#efe5da;--ink:#1d1a18;--sub:#5f554e;--mute:#8d8279;--blue:#4a63d6;--b2:#6a85f0;--b3:#dfe5fb;--card:rgba(255,255,255,.74);--gb:rgba(255,255,255,.92);--line:rgba(29,26,24,.09);--warn:#c0562a;--w2:#fbe4d8;--off:#8d8279;--o2:#ece6df;--sh:0 8px 24px rgba(150,95,50,.10)}
+:root{--bg:#efe5da;--ink:#1d1a18;--sub:#5f554e;--mute:#8d8279;--blue:#4a63d6;--b2:#6a85f0;--b3:#dfe5fb;--card:rgba(255,255,255,.78);--gb:rgba(255,255,255,.92);--line:rgba(29,26,24,.09);--warn:#c0562a;--w2:#fbe4d8;--off:#8d8279;--o2:#ece6df;--sh:0 10px 28px rgba(74,99,214,.12)}
 *{box-sizing:border-box;min-width:0}
-html{background:var(--bg)}
-body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;word-break:keep-all;background:radial-gradient(520px 420px at 105% -5%,rgba(106,133,240,.42),transparent 70%),radial-gradient(460px 380px at -10% 55%,rgba(159,178,246,.38),transparent 70%),var(--bg);background-attachment:fixed}
+html{background:#dfe2fb}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;word-break:keep-all;background:radial-gradient(640px 520px at 100% 0%,rgba(150,196,255,.75),transparent 70%),radial-gradient(560px 480px at 0% 70%,rgba(196,180,250,.7),transparent 70%),linear-gradient(165deg,#d6e6ff 0%,#e2dcfb 48%,#f3ecf8 100%);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:url(grain.png) repeat;background-size:240px 240px;mix-blend-mode:soft-light;opacity:.38}
 button,input,select,textarea{font:inherit;color:inherit}
 .num{font-family:Urbanist,"IBM Plex Sans KR",sans-serif;font-weight:800;letter-spacing:-.01em}
 .hide{display:none!important}
@@ -68,7 +69,8 @@ label span{display:block;font-size:12.5px;font-weight:600;color:var(--sub);margi
 .tab{border:1px solid var(--line);background:rgba(255,255,255,.6);border-radius:99px;padding:0 16px;min-height:40px;font-weight:600;color:var(--sub);cursor:pointer}
 .tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
-.sum div{padding:12px 14px}
+.sum div{padding:12px 14px;position:relative}
+.sum .ico{position:absolute;right:12px;top:10px;width:34px;height:34px;border-radius:12px;background:rgba(223,229,251,.9);display:flex;align-items:center;justify-content:center;font-size:18px}
 .sum b{display:block;font-size:26px;line-height:1.1}
 .sum span{font-size:12.5px;color:var(--sub)}
 .sum .w b{color:var(--warn)}
@@ -91,13 +93,13 @@ label span{display:block;font-size:12.5px;font-weight:600;color:var(--sub);margi
 </style>
 <section id="vApp" class="hide">
 <div class="top"><div><b>데일리핏 스튜디오</b><small>회원관리 · 김코치</small></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sm" type="button" id="bAdd">+ 회원</button><button class="btn line sm" type="button" id="bCsv">엑셀 받기</button><button class="btn line sm" type="button" id="bOut">로그아웃</button></div></div>
-<nav class="tabs" aria-label="화면"><button class="tab on" type="button" data-tab="today">오늘</button><button class="tab" type="button" data-tab="mem">회원</button><button class="tab" type="button" data-tab="sch">이번 주</button></nav>
+<nav class="tabs" aria-label="화면"><button class="tab on" type="button" data-tab="today"><span aria-hidden="true">🏠</span> 오늘</button><button class="tab" type="button" data-tab="mem"><span aria-hidden="true">👥</span> 회원</button><button class="tab" type="button" data-tab="sch"><span aria-hidden="true">🗓️</span> 이번 주</button></nav>
 
 <div id="pToday">
 <div class="sum" id="sum"></div>
 <div class="cols">
-<div class="card sec"><h2>오늘 수업 <small id="todayLbl"></small></h2><div id="today"></div></div>
-<div class="card sec"><h2>재등록 챙길 회원 <small>잔여 2회 이하 · 7일 안 만료</small></h2><div id="soon"></div></div>
+<div class="card sec"><h2>⏰ 오늘 수업 <small id="todayLbl"></small></h2><div id="today"></div></div>
+<div class="card sec"><h2>🔔 재등록 챙길 회원 <small>잔여 2회 이하 · 7일 안 만료</small></h2><div id="soon"></div></div>
 </div>
 </div>
 
@@ -140,6 +142,23 @@ label span{display:block;font-size:12.5px;font-weight:600;color:var(--sub);margi
 </section>
 
 <style>
+.bm{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:14px;align-items:start}
+.bm svg{width:100%;height:auto;display:block}
+.bp{fill:rgba(255,255,255,.92);stroke:#b9c3ee;stroke-width:1.4;cursor:pointer;transition:fill .15s}
+.bp:hover{fill:#eef1fd}
+.bp:focus-visible{outline:none;stroke:#4a63d6;stroke-width:3}
+.bp.m-pain{fill:#f28b6e;stroke:#d9583a}.bp.m-goal{fill:#7f97f2;stroke:#4a63d6}.bp.m-worry{fill:#f3c05e;stroke:#d79b22}
+.bmh{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.bmode{border:1px solid var(--line);background:rgba(255,255,255,.75);border-radius:99px;padding:0 12px;min-height:36px;font-size:13.5px;font-weight:600;cursor:pointer}
+.bmode.on.pain{background:#fde3da;border-color:#f28b6e;color:#b3401f}.bmode.on.goal{background:#e3e9fd;border-color:#7f97f2;color:#3247a8}.bmode.on.worry{background:#fdf0d4;border-color:#f3c05e;color:#8a5d06}
+.bmode.on.view{background:var(--ink);border-color:var(--ink);color:#fff}
+.bml{display:grid;gap:6px;font-size:13.5px}
+.bml div{display:flex;justify-content:space-between;gap:8px;align-items:center;background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:12px;padding:7px 10px}
+.bml small{color:var(--mute);font-size:11.5px;white-space:nowrap}
+.bmtip{font-size:12.5px;color:var(--sub);margin:8px 0 0}
+@media(max-width:420px){.bm{grid-template-columns:minmax(0,150px) minmax(0,1fr)}}
+</style>
+<style>
 .mv{max-width:440px;margin:0 auto;display:grid;gap:12px}
 .mv .hello{padding:6px 4px 2px}
 .mv .hello small{color:var(--sub);font-size:13px}
@@ -173,7 +192,7 @@ label span{display:block;font-size:12.5px;font-weight:600;color:var(--sub);margi
 
 <style>
 .dim{position:fixed;inset:0;background:rgba(29,26,24,.38);z-index:30;display:flex;justify-content:flex-end}
-.drawer{background:var(--bg);background-image:radial-gradient(420px 320px at 110% 0%,rgba(106,133,240,.30),transparent 70%);width:min(500px,100%);height:100%;overflow-y:auto;padding:18px 16px 40px;display:grid;gap:12px;align-content:start}
+.drawer{background:linear-gradient(170deg,#dbe8ff 0%,#e6e0fb 55%,#f4eef8 100%);width:min(500px,100%);height:100%;overflow-y:auto;padding:18px 16px 40px;display:grid;gap:12px;align-content:start}
 .dh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .dh h2{margin:0;font-size:23px}
 .box{padding:14px 16px}
@@ -196,7 +215,7 @@ label span{display:block;font-size:12.5px;font-weight:600;color:var(--sub);margi
 
 <script>
 {
-const KEY='member-demo-v3',AKEY='member-demo-auth';
+const KEY='member-demo-v4',AKEY='member-demo-auth';
 const st={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -220,7 +239,8 @@ function seed(){
   const start=addDays(TODAY,-(10+i*5));let end=addDays(start,pt?(total>10?120:60):(total>10?150:60));
   if(i===4)end=addDays(TODAY,5);if(i===13)end=addDays(TODAY,-3);
   const log=[];for(let k=0;k<Math.min(used,4);k++)log.push({date:ymd(addDays(TODAY,-(k*3+2+i%3))),note:notes[(i+k)%notes.length]});
-  return {id:'m'+(i+1),token:'k'+(7301+i*389).toString(36)+'x'+(i+3).toString(36),name:n,phone:'010-0000-'+String(2000+i*173).slice(-4),program:pt?'PT':'필라테스',total,used,start:ymd(start),end:ymd(end),goal:goals[i%goals.length],memo:i%4===0?'평일 저녁 선호, 왼쪽 무릎 주의':'',log,regs:[{date:ymd(start),count:total}]};
+  const body=[{'f-knee-R':{t:'pain',by:'member',date:ymd(addDays(TODAY,-3))},'b-abd':{t:'worry',by:'coach',date:ymd(addDays(TODAY,-6))}},{'b-neck':{t:'pain',by:'member',date:ymd(addDays(TODAY,-2))},'f-sh-L':{t:'goal',by:'coach',date:ymd(addDays(TODAY,-8))}},{'b-abd':{t:'pain',by:'member',date:ymd(addDays(TODAY,-1))},'f-pelvis':{t:'goal',by:'coach',date:ymd(addDays(TODAY,-5))},'b-calf-R':{t:'worry',by:'member',date:ymd(addDays(TODAY,-4))}}][i%3];
+  return {body,id:'m'+(i+1),token:'k'+(7301+i*389).toString(36)+'x'+(i+3).toString(36),name:n,phone:'010-0000-'+String(2000+i*173).slice(-4),program:pt?'PT':'필라테스',total,used,start:ymd(start),end:ymd(end),goal:goals[i%goals.length],memo:i%4===0?'평일 저녁 선호, 왼쪽 무릎 주의':'',log,regs:[{date:ymd(start),count:total}]};
  });
  const act=members.filter(m=>m.used<m.total&&parse(m.end)>=TODAY);
  const sessions=[],times=['07:00','10:00','12:30','19:00','20:00'];let sid=1;
@@ -230,7 +250,7 @@ function seed(){
  return {members,sessions};
 }
 let D=null;
-function load(){const s=st.get(KEY);try{D=s?JSON.parse(s):null}catch(e){D=null}if(!D){D=seed();save()}}
+function load(){const s=st.get(KEY);try{D=s?JSON.parse(s):null}catch(e){D=null}if(!D){D=seed();save()}D.members.forEach(m=>{if(!m.body)m.body={}})}
 function save(){st.set(KEY,JSON.stringify(D))}
 const left=m=>m.total-m.used;
 function status(m){const l=left(m);if(l<=0||parse(m.end)<TODAY)return 'off';if(l<=2||dday(m.end)<=7)return 'warn';return 'ok'}
@@ -244,15 +264,52 @@ const shareUrl=m=>location.origin+location.pathname+'?share='+encodeURIComponent
 function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('hide');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.add('hide'),2300)}
 const ddTxt=s=>{const n=dday(s);return n<0?`${-n}일 지남`:n===0?'오늘 만료':`D-${n}`};
 
+
+/* ---------- 바디 체크 지도 ---------- */
+const BM_T={pain:['😣','통증'],goal:['🎯','개선 희망'],worry:['🤔','고민']};
+const BP=[ // id, tag, 왼쪽 attrs, 오른쪽 attrs(없으면 가운데 하나), 앞 이름, 뒤 이름
+ ['head','ellipse','cx="100" cy="36" rx="21" ry="25"',null,'머리','머리'],
+ ['neck','rect','x="90" y="60" width="20" height="18" rx="7"',null,'목','목·승모근'],
+ ['sh','ellipse','cx="67" cy="92" rx="17" ry="13"','cx="133" cy="92" rx="17" ry="13"','어깨','날개뼈'],
+ ['chest','rect','x="77" y="80" width="46" height="48" rx="14"',null,'가슴','등 위쪽'],
+ ['abd','rect','x="79" y="131" width="42" height="42" rx="12"',null,'복부','허리'],
+ ['pelvis','rect','x="75" y="176" width="50" height="34" rx="15"',null,'골반·고관절','엉덩이'],
+ ['uarm','rect','x="46" y="104" width="17" height="54" rx="8.5"','x="137" y="104" width="17" height="54" rx="8.5"','위팔','위팔 뒤'],
+ ['farm','rect','x="42" y="162" width="16" height="56" rx="8"','x="142" y="162" width="16" height="56" rx="8"','팔꿈치·아래팔','팔꿈치·아래팔'],
+ ['hand','circle','cx="50" cy="229" r="9"','cx="150" cy="229" r="9"','손목','손목'],
+ ['thigh','rect','x="77" y="213" width="21" height="76" rx="10.5"','x="102" y="213" width="21" height="76" rx="10.5"','허벅지 앞','햄스트링'],
+ ['knee','circle','cx="87.5" cy="301" r="11"','cx="112.5" cy="301" r="11"','무릎','오금'],
+ ['calf','rect','x="78" y="315" width="19" height="66" rx="9.5"','x="103" y="315" width="19" height="66" rx="9.5"','정강이','종아리'],
+ ['foot','ellipse','cx="87.5" cy="392" rx="11" ry="8"','cx="112.5" cy="392" rx="11" ry="8"','발목','아킬레스·발목'],
+];
+function bpName(id){const [v,b,s]=id.split('-');const p=BP.find(x=>x[0]===b);if(!p)return id;const nm=v==='f'?p[4]:p[5];if(!s)return (v==='f'?'':'뒤 ')+nm;const side=(v==='f')===(s==='L')?'오른쪽':'왼쪽';return `${side} ${nm}`}
+let bmMode='pain',bmView='f';
+function bmSvg(m){
+ const sh=BP.flatMap(([b,tag,a1,a2])=>(a2?[[`${bmView}-${b}-L`,a1],[`${bmView}-${b}-R`,a2]]:[[`${bmView}-${b}`,a1]]).map(([id,a])=>{const mk=m.body[id];return `<${tag} ${a} class="bp${mk?' m-'+mk.t:''}" data-bm="${id}" tabindex="0" role="button" aria-label="${bpName(id)}${mk?' · '+BM_T[mk.t][1]:''}"><title>${bpName(id)}</title></${tag}>`}));
+ return `<svg viewBox="0 0 200 410" role="group" aria-label="${bmView==='f'?'앞':'뒤'}에서 본 몸">${sh.join('')}<text x="100" y="408" text-anchor="middle" font-size="11" fill="#8d8279">${bmView==='f'?'앞':'뒤'} · 내 몸 기준 좌우</text></svg>`;
+}
+function bmHtml(m,who){
+ const ks=Object.keys(m.body).sort((a,b)=>Object.keys(BM_T).indexOf(m.body[a].t)-Object.keys(BM_T).indexOf(m.body[b].t));
+ return `<div class="bmh">${Object.entries(BM_T).map(([k,[e,l]])=>`<button type="button" class="bmode ${k}${bmMode===k?' on':''}" data-bmode="${k}" aria-pressed="${bmMode===k}">${e} ${l}</button>`).join('')}<span style="flex:1"></span><button type="button" class="bmode view${bmView==='f'?' on':''}" data-bview="f">앞</button><button type="button" class="bmode view${bmView==='b'?' on':''}" data-bview="b">뒤</button></div>
+ <div class="bm"><div>${bmSvg(m)}</div><div><div class="bml">${ks.length?ks.map(k=>{const v=m.body[k];return `<div><span>${BM_T[v.t][0]} ${bpName(k)} <b style="font-weight:600">${BM_T[v.t][1]}</b></span><small>${v.by==='member'?'회원':'강사'} · ${md(v.date)}</small></div>`}).join(''):'<p class="empty">아직 체크한 부위가 없어요.</p>'}</div>
+ <p class="bmtip">${who==='member'?'아픈 곳이나 신경 쓰이는 곳을 눌러 주세요. 선생님께 바로 전달돼요.':'위에서 종류를 고르고 부위를 누르세요. 한 번 더 누르면 지워져요.'}</p></div></div>`;
+}
+let bmCtx=null;
+function bmRender(){if(!bmCtx)return;const el=$(bmCtx.box);if(el)el.innerHTML=bmHtml(bmCtx.m,bmCtx.who)}
+function bmToggle(id){const m=bmCtx.m,cur=m.body[id];if(cur&&cur.t===bmMode)delete m.body[id];else m.body[id]={t:bmMode,by:bmCtx.who,date:TD};save();bmRender();if(bmCtx.who==='coach'){renderList()}
+ const nm=bpName(id);toast(m.body[id]?`${BM_T[bmMode][0]} ${nm} · ${BM_T[bmMode][1]}로 체크했어요`:`${nm} 체크를 지웠어요`)}
+document.addEventListener('click',e=>{const p=e.target.closest('[data-bm]');if(p&&bmCtx){bmToggle(p.dataset.bm);return}const b=e.target.closest('[data-bmode],[data-bview]');if(b&&bmCtx){if(b.dataset.bmode)bmMode=b.dataset.bmode;if(b.dataset.bview)bmView=b.dataset.bview;bmRender()}});
+document.addEventListener('keydown',e=>{const p=e.target.closest&&e.target.closest('[data-bm]');if(p&&bmCtx&&(e.key==='Enter'||e.key===' ')){e.preventDefault();bmToggle(p.dataset.bm);const n=document.querySelector(`[data-bm="${p.dataset.bm}"]`);if(n)n.focus()}});
+
 /* ---------- 관리자 ---------- */
 let tab='today',filter='전체',query='';
 function render(){
  const act=D.members.filter(m=>status(m)!=='off'),todayS=D.sessions.filter(s=>s.date===TD).sort((a,b)=>a.time.localeCompare(b.time));
  const weekS=D.sessions.filter(s=>parse(s.date)>=MON&&parse(s.date)<addDays(MON,7)),soon=D.members.filter(m=>status(m)==='warn');
- $('sum').innerHTML=[['이용 중 회원',act.length,''],['오늘 수업',`${todayS.filter(s=>s.done).length}/${todayS.length}`,''],['이번 주 수업',`${weekS.filter(s=>s.done).length}/${weekS.length}`,''],['재등록 챙길 회원',soon.length,'w']].map(([l,v,c])=>`<div class="card ${c}"><b class="num">${v}</b><span>${l}</span></div>`).join('');
+ $('sum').innerHTML=[['👥','이용 중 회원',act.length,''],['⏰','오늘 수업',`${todayS.filter(s=>s.done).length}/${todayS.length}`,''],['🗓️','이번 주 수업',`${weekS.filter(s=>s.done).length}/${weekS.length}`,''],['🔔','재등록 챙길 회원',soon.length,'w']].map(([i,l,v,c])=>`<div class="card ${c}"><span class="ico" aria-hidden="true">${i}</span><b class="num">${v}</b><span>${l}</span></div>`).join('');
  $('todayLbl').textContent=md(TD);
- $('today').innerHTML=todayS.length?todayS.map(s=>{const m=byId(s.mid);return `<div class="cls${s.done?' done':''}"><span class="time num">${esc(s.time)}</span><div><b>${esc(m.name)}</b> ${pTag(m.program)}<div class="left">잔여 <span class="num">${left(m)}</span>회 · ${esc(m.goal)}</div></div><div class="acts">${s.done?'<span class="tag t-off">완료</span>':`<button class="btn sm" type="button" data-done="${s.id}">완료</button>`}<button class="btn line sm" type="button" data-open="${m.id}" aria-label="${esc(m.name)} 회원 보기">보기</button></div></div>`}).join(''):'<p class="empty">오늘은 수업이 없어요.</p>';
- $('soon').innerHTML=soon.length?soon.map(m=>`<div class="mini warn"><div><b>${esc(m.name)}</b> ${pTag(m.program)}<div class="left">잔여 <span class="num">${left(m)}</span>회 · ${md(m.end)} 만료 (${ddTxt(m.end)})</div></div><div style="display:flex;gap:6px"><button class="btn soft sm" type="button" data-share="${m.id}">공유</button><button class="btn line sm" type="button" data-open="${m.id}">보기</button></div></div>`).join(''):'<p class="empty">지금은 없어요.</p>';
+ $('today').innerHTML=todayS.length?todayS.map(s=>{const m=byId(s.mid);return `<div class="cls${s.done?' done':''}"><span class="time num">${esc(s.time)}</span><div><b>${esc(m.name)}</b> ${pTag(m.program)}<div class="left">잔여 <span class="num">${left(m)}</span>회 · ${esc(m.goal)}</div></div><div class="acts">${s.done?'<span class="tag t-off">완료</span>':`<button class="btn sm" type="button" data-done="${s.id}">완료</button>`}<button class="btn line sm" type="button" data-open="${m.id}" aria-label="${esc(m.name)} 회원 보기">보기</button></div></div>`}).join(''):'<p class="empty">☕ 오늘은 수업이 없어요.</p>';
+ $('soon').innerHTML=soon.length?soon.map(m=>`<div class="mini warn"><div><b>${esc(m.name)}</b> ${pTag(m.program)}<div class="left">잔여 <span class="num">${left(m)}</span>회 · ${md(m.end)} 만료 (${ddTxt(m.end)})</div></div><div style="display:flex;gap:6px"><button class="btn soft sm" type="button" data-share="${m.id}">공유</button><button class="btn line sm" type="button" data-open="${m.id}">보기</button></div></div>`).join(''):'<p class="empty">👍 지금은 없어요.</p>';
  renderList();renderDays();
 }
 const match=(m,f)=>f==='전체'||(f==='PT'||f==='필라테스'?m.program===f:f==='만료 임박'?status(m)==='warn':status(m)==='off');
@@ -261,7 +318,7 @@ function renderList(){
  $('chips').innerHTML=F.map(f=>`<button type="button" class="chip${f===filter?' on':''}" data-f="${f}">${f} ${D.members.filter(m=>match(m,f)).length}</button>`).join('');
  const q=query.replace(/-/g,'').toLowerCase();
  const L=D.members.filter(m=>match(m,filter)&&(!q||m.name.toLowerCase().includes(q)||m.phone.replace(/-/g,'').includes(q)));
- $('list').innerHTML=L.length?L.map(m=>{const s=status(m),n=nextOf(m);return `<button type="button" class="card mrow ${s}" data-open="${m.id}"><div><b>${esc(m.name)}</b> ${pTag(m.program)} ${s!=='ok'?sTag(m):''}<div class="left">${esc(m.goal)}</div></div><div class="rem"><span class="num">${Math.max(0,left(m))}</span><small>/ ${m.total}회 남음</small></div><div class="bar"><i style="width:${Math.max(0,left(m))/m.total*100}%"></i></div><div class="foot"><span>${n?`다음 수업 ${md(n.date)} ${esc(n.time)}`:'다음 수업 없음'}</span><span>${md(m.end)}까지 · ${ddTxt(m.end)}</span></div></button>`}).join(''):'<p class="empty">조건에 맞는 회원이 없어요.</p>';
+ $('list').innerHTML=L.length?L.map(m=>{const s=status(m),n=nextOf(m);return `<button type="button" class="card mrow ${s}" data-open="${m.id}"><div><b>${esc(m.name)}</b> ${pTag(m.program)} ${s!=='ok'?sTag(m):''}<div class="left">${esc(m.goal)}${(()=>{const p=Object.values(m.body).filter(v=>v.t==='pain').length;return p?` · 😣 통증 ${p}곳`:''})()}</div></div><div class="rem"><span class="num">${Math.max(0,left(m))}</span><small>/ ${m.total}회 남음</small></div><div class="bar"><i style="width:${Math.max(0,left(m))/m.total*100}%"></i></div><div class="foot"><span>${n?`다음 수업 ${md(n.date)} ${esc(n.time)}`:'다음 수업 없음'}</span><span>${md(m.end)}까지 · ${ddTxt(m.end)}</span></div></button>`}).join(''):'<p class="empty">조건에 맞는 회원이 없어요.</p>';
 }
 function renderDays(){
  $('days').innerHTML=[0,1,2,3,4,5].map(i=>{const k=ymd(addDays(MON,i)),S=D.sessions.filter(s=>s.date===k).sort((a,b)=>a.time.localeCompare(b.time));
@@ -276,12 +333,14 @@ function openMember(id,focusShare){
  const m=byId(id);if(!m)return;const n=nextOf(m),url=shareUrl(m);
  $('drawer').innerHTML=`<div class="dh"><div><h2 id="dTitle">${esc(m.name)}</h2><div style="margin-top:4px">${pTag(m.program)} ${sTag(m)} <span class="mute" style="font-size:13px">${esc(m.phone)}</span></div></div><button class="btn line sm" type="button" data-close>닫기</button></div>
  <div class="card box"><div class="rem2"><div><span class="mute" style="font-size:12.5px">남은 횟수</span><div class="num">${Math.max(0,left(m))}<small> / ${m.total}회</small></div></div><div style="text-align:right;font-size:13px" class="sub">${md(m.start)} 시작<br><b style="color:var(--ink)">${md(m.end)} 만료</b> · ${ddTxt(m.end)}</div></div><div class="bar" style="margin-top:12px"><i style="width:${Math.max(0,left(m))/m.total*100}%"></i></div></div>
- <div class="card box" id="shareBox"><h3>회원과 공유 <small>회원 전용 링크</small></h3><p class="sub" style="margin:0 0 10px;font-size:13.5px">회원은 남은 횟수, 만료일, 다음 수업, 코치 코멘트만 볼 수 있어요. 강사 메모와 다른 회원 정보는 보이지 않아요.</p><div class="share"><input id="shUrl" readonly value="${esc(url)}" aria-label="공유 링크"><button class="btn sm" type="button" data-copy>복사</button></div><div class="row3" style="margin-top:8px"><a class="btn soft sm" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(url)}" target="_blank" rel="noopener">회원 화면 미리보기</a></div></div>
- <div class="card box"><h3>오늘 수업 기록 <small>회원 화면에 코치 코멘트로 보여요</small></h3><textarea id="dNote" rows="2" placeholder="예: 스쿼트 자세 교정, 집에서 벽 스쿼트 10회"></textarea><button class="btn" style="width:100%;margin-top:8px" type="button" data-use="${m.id}">수업 완료 · 1회 차감</button></div>
- <div class="card box"><h3>다음 수업 잡기 <small>${n?`예정 ${md(n.date)} ${esc(n.time)}`:'예정 없음'}</small></h3><div class="row2"><label><span>날짜</span><input id="nDate" type="date" value="${ymd(addDays(TODAY,2))}" min="${TD}"></label><label><span>시간</span><input id="nTime" type="time" value="19:00" step="1800"></label></div><button class="btn soft" style="width:100%;margin-top:8px" type="button" data-sched="${m.id}">일정에 추가</button></div>
- <div class="card box"><h3>재등록 <small>등록 이력 ${m.regs.map(r=>`${md(r.date)} ${r.count}회`).join(', ')}</small></h3><div class="row3"><button class="btn line sm" type="button" data-renew="${m.id}" data-n="10">+10회</button><button class="btn line sm" type="button" data-renew="${m.id}" data-n="20">+20회</button><button class="btn line sm" type="button" data-renew="${m.id}" data-n="30">+30회</button></div></div>
- <div class="card box"><h3>강사 메모 <small>나만 보여요</small></h3><textarea id="dMemo" rows="2" placeholder="부상 이력, 선호 시간 등">${esc(m.memo)}</textarea><button class="btn line sm" style="margin-top:8px" type="button" data-memo="${m.id}">메모 저장</button></div>
- <div class="card box"><h3>수업 기록 <small>${m.log.length}개</small></h3><div class="logs">${m.log.length?m.log.map(l=>`<div><small>${md(l.date)}</small>${esc(l.note)}</div>`).join(''):'<p class="empty">아직 기록이 없어요.</p>'}</div></div>`;
+ <div class="card box"><h3>🧍 바디 체크 <small>통증 · 개선 희망 · 고민 부위</small></h3><div id="bmA"></div></div>
+ <div class="card box" id="shareBox"><h3>🔗 회원과 공유 <small>회원 전용 링크</small></h3><p class="sub" style="margin:0 0 10px;font-size:13.5px">회원은 남은 횟수, 만료일, 다음 수업, 코치 코멘트, 바디 체크만 볼 수 있어요. 강사 메모와 다른 회원 정보는 보이지 않아요.</p><div class="share"><input id="shUrl" readonly value="${esc(url)}" aria-label="공유 링크"><button class="btn sm" type="button" data-copy>복사</button></div><div class="row3" style="margin-top:8px"><a class="btn soft sm" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(url)}" target="_blank" rel="noopener">회원 화면 미리보기</a></div></div>
+ <div class="card box"><h3>✍️ 오늘 수업 기록 <small>회원 화면에 코치 코멘트로 보여요</small></h3><textarea id="dNote" rows="2" placeholder="예: 스쿼트 자세 교정, 집에서 벽 스쿼트 10회"></textarea><button class="btn" style="width:100%;margin-top:8px" type="button" data-use="${m.id}">수업 완료 · 1회 차감</button></div>
+ <div class="card box"><h3>📅 다음 수업 잡기 <small>${n?`예정 ${md(n.date)} ${esc(n.time)}`:'예정 없음'}</small></h3><div class="row2"><label><span>날짜</span><input id="nDate" type="date" value="${ymd(addDays(TODAY,2))}" min="${TD}"></label><label><span>시간</span><input id="nTime" type="time" value="19:00" step="1800"></label></div><button class="btn soft" style="width:100%;margin-top:8px" type="button" data-sched="${m.id}">일정에 추가</button></div>
+ <div class="card box"><h3>🔁 재등록 <small>등록 이력 ${m.regs.map(r=>`${md(r.date)} ${r.count}회`).join(', ')}</small></h3><div class="row3"><button class="btn line sm" type="button" data-renew="${m.id}" data-n="10">+10회</button><button class="btn line sm" type="button" data-renew="${m.id}" data-n="20">+20회</button><button class="btn line sm" type="button" data-renew="${m.id}" data-n="30">+30회</button></div></div>
+ <div class="card box"><h3>🔒 강사 메모 <small>나만 보여요</small></h3><textarea id="dMemo" rows="2" placeholder="부상 이력, 선호 시간 등">${esc(m.memo)}</textarea><button class="btn line sm" style="margin-top:8px" type="button" data-memo="${m.id}">메모 저장</button></div>
+ <div class="card box"><h3>📋 수업 기록 <small>${m.log.length}개</small></h3><div class="logs">${m.log.length?m.log.map(l=>`<div><small>${md(l.date)}</small>${esc(l.note)}</div>`).join(''):'<p class="empty">아직 기록이 없어요.</p>'}</div></div>`;
+ bmCtx={m,who:'coach',box:'bmA'};bmRender();
  $('dim').classList.remove('hide');
  const t=focusShare?$('shUrl'):$('drawer').querySelector('[data-close]');t.focus();if(focusShare)$('shareBox').scrollIntoView({block:'start'});
 }
@@ -291,7 +350,7 @@ function openAdd(){
  <form class="card box" id="fAdd" style="display:grid;gap:10px"><label><span>이름</span><input id="aName" required maxlength="20"></label><label><span>연락처</span><input id="aPhone" inputmode="tel" placeholder="010-0000-0000" maxlength="13"></label><div class="row2"><label><span>프로그램</span><select id="aProg"><option>PT</option><option>필라테스</option></select></label><label><span>등록 횟수</span><select id="aCnt"><option>10</option><option>20</option><option>30</option></select></label></div><label><span>목표</span><input id="aGoal" placeholder="예: 자세 교정"></label><button class="btn" type="submit">등록하기</button></form>`;
  $('dim').classList.remove('hide');$('aName').focus();
  $('fAdd').addEventListener('submit',e=>{e.preventDefault();const n=+$('aCnt').value,name=$('aName').value.trim();if(!name)return;
-  const id='m'+Date.now();D.members.unshift({id,token:'n'+Math.random().toString(36).slice(2,9),name,phone:$('aPhone').value.trim()||'-',program:$('aProg').value,total:n,used:0,start:TD,end:ymd(addDays(TODAY,n*6)),goal:$('aGoal').value.trim()||'-',memo:'',log:[],regs:[{date:TD,count:n}]});
+  const id='m'+Date.now();D.members.unshift({id,token:'n'+Math.random().toString(36).slice(2,9),name,phone:$('aPhone').value.trim()||'-',program:$('aProg').value,total:n,used:0,start:TD,end:ymd(addDays(TODAY,n*6)),goal:$('aGoal').value.trim()||'-',memo:'',log:[],body:{},regs:[{date:TD,count:n}]});
   save();filter='전체';render();openMember(id,true);toast(`${name} 님을 등록했어요. 공유 링크를 보내 보세요.`)});
 }
 function setTab(t){tab=t;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.tab===t));$('pToday').classList.toggle('hide',t!=='today');$('pMem').classList.toggle('hide',t!=='mem');$('pSch').classList.toggle('hide',t!=='sch')}
@@ -305,13 +364,15 @@ function renderMemberView(token){
  v.innerHTML=`<div class="mv">
  <div class="hello"><small>데일리핏 스튜디오 · 김코치</small><h1>${esc(m.name)} 회원님,<br>오늘도 반가워요</h1></div>
  <div class="card ringc"><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="#dfe5fb" stroke-width="12"/><circle cx="60" cy="60" r="54" fill="none" stroke="#4a63d6" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-l/m.total)}"/></svg><div><span class="num">${l}</span><small>회 남았어요</small></div></div>
- <div class="kv"><div><span class="mute">이용권</span><b>${esc(m.program)} ${m.total}회</b></div><div><span class="mute">만료일</span><b>${md(m.end)}</b><span class="${dday(m.end)<=7?'tag t-warn':'tag t-pt'}">${ddTxt(m.end)}</span></div><div><span class="mute">목표</span><b>${esc(m.goal)}</b></div></div></div>
+ <div class="kv"><div><span class="mute">💪 이용권</span><b>${esc(m.program)} ${m.total}회</b></div><div><span class="mute">⏳ 만료일</span><b>${md(m.end)}</b><span class="${dday(m.end)<=7?'tag t-warn':'tag t-pt'}">${ddTxt(m.end)}</span></div><div><span class="mute">🎯 목표</span><b>${esc(m.goal)}</b></div></div></div>
  ${status(m)==='warn'?'<div class="card note" style="border-color:#f3c6b0"><p>이용권이 곧 끝나요. 재등록은 담당 선생님께 편하게 말씀해 주세요.</p></div>':''}
  <div class="card next">${n?`<div class="cal"><small>${parse(n.date).getMonth()+1}월</small><span class="num">${parse(n.date).getDate()}</span><small>${WD[parse(n.date).getDay()]}요일</small></div><div><span class="mute" style="font-size:13px">다음 수업</span><div style="font-size:18px;font-weight:700">${md(n.date)} <span class="num">${esc(n.time)}</span></div><span class="sub" style="font-size:13px">${dday(n.date)===0?'오늘이에요!':`${dday(n.date)}일 남았어요`}</span></div>`:'<div><span class="mute" style="font-size:13px">다음 수업</span><div style="font-size:16px;font-weight:600">아직 잡힌 수업이 없어요</div></div>'}</div>
- ${last?`<div class="card note"><h2>코치 코멘트 <span class="mute" style="font-size:12px;font-weight:500">${md(last.date)}</span></h2><p>${esc(last.note)}</p></div>`:''}
- <div class="card"><div style="padding:14px 18px 0;display:flex;justify-content:space-between;font-size:14px"><b>지금까지 ${m.used}회 함께했어요</b><span class="mute">${m.used} / ${m.total}</span></div><div class="dots">${dots}</div></div>
- <div class="card hist"><h2>수업 기록</h2>${m.log.length?m.log.map(x=>`<div class="hrow"><small>${md(x.date)}</small>${esc(x.note)}</div>`).join(''):'<p class="empty">첫 수업 후에 기록이 쌓여요.</p>'}</div>
- <p class="priv">이 페이지는 ${esc(m.name)} 회원님만 볼 수 있는 전용 링크예요.</p></div>`;
+ <div class="card note"><h2>🧍 내 몸 체크</h2><div id="bmM"></div></div>
+ ${last?`<div class="card note"><h2>💬 코치 코멘트 <span class="mute" style="font-size:12px;font-weight:500">${md(last.date)}</span></h2><p>${esc(last.note)}</p></div>`:''}
+ <div class="card"><div style="padding:14px 18px 0;display:flex;justify-content:space-between;font-size:14px"><b>🔥 지금까지 ${m.used}회 함께했어요</b><span class="mute">${m.used} / ${m.total}</span></div><div class="dots">${dots}</div></div>
+ <div class="card hist"><h2>📋 수업 기록</h2>${m.log.length?m.log.map(x=>`<div class="hrow"><small>${md(x.date)}</small>${esc(x.note)}</div>`).join(''):'<p class="empty">첫 수업 후에 기록이 쌓여요.</p>'}</div>
+ <p class="priv">🔒 이 페이지는 ${esc(m.name)} 회원님만 볼 수 있는 전용 링크예요.</p></div>`;
+ bmCtx={m,who:'member',box:'bmM'};bmRender();
 }
 
 /* ---------- 이벤트 ---------- */
