@@ -1,0 +1,2 @@
+/*! © Juno Studio · 무단 복제 및 상업적 사용 금지 */
+const AUTH=(()=>{let n=()=>{};return{peekUid:()=>null,url:"",key:"",uid:()=>null,start(l){n=l,n("login"),setTimeout(()=>{const n=document.getElementById("lDemo");n&&!n.classList.contains("hide")&&n.click()},0)},signIn(){window.JUNO_DEMO&&JUNO_DEMO.say('포트폴리오 데모에서는 로그인을 막아 두었어요. "둘러보기"로 체험해 보세요.')},signOut(){n("login")},token:async()=>null,loadLic:async()=>null,name:()=>"체험",prov:()=>"",get lic(){return null},get on(){return!1}}})();
